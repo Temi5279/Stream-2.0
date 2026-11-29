@@ -1,4 +1,4 @@
-// Builds movies.json with up to 1,000 verified public-domain films from the Internet Archive.
+// Builds movies.json by keeping all existing entries and appending up to 1,000 new verified public-domain films per run.
 import fs from "node:fs";
 
 const WANT = 1000;
@@ -90,21 +90,33 @@ async function verifyItem(id, fallbackMeta = {}) {
     description,
     rights: RIGHTS,
     auto: true,
+    added: Date.now(),
   };
 }
 
-// 1. Load existing manual movies & extra-ids.txt
-let old = [];
-try {
-  old = JSON.parse(fs.readFileSync("movies.json", "utf8"));
-} catch (e) {}
-const manual = old.filter((m) => !m.auto);
-const seen = new Set(manual.map((m) => m.id));
-const oldMap = new Map(old.map((m) => [m.id, m]));
+// 1. Load ALL existing movies without deleting or modifying any
+let existing = [];
+if (fs.existsSync("movies.json")) {
+  const raw = fs.readFileSync("movies.json", "utf8").trim();
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) {
+        throw new Error("movies.json is not an array");
+      }
+      existing = parsed;
+    } catch (e) {
+      console.error("Existing movies.json is invalid JSON — aborting so nothing gets wiped:", e.message);
+      process.exit(1);
+    }
+  }
+}
 
+const seen = new Set(existing.map((m) => m.id));
+const addedFromExtra = [];
 const found = [];
 
-// Process extra-ids.txt if present
+// 2. Append any new IDs from extra-ids.txt
 if (fs.existsSync("extra-ids.txt")) {
   const extraIds = fs
     .readFileSync("extra-ids.txt", "utf8")
@@ -119,20 +131,20 @@ if (fs.existsSync("extra-ids.txt")) {
       if (r && !seen.has(r.id)) {
         seen.add(r.id);
         r.auto = false;
-        manual.push(r);
+        addedFromExtra.push(r);
       }
     }
   }
 }
 
-// 2. Search Archive.org across multiple pages until we reach WANT (1000)
+// 3. Search Archive.org across pages and append up to WANT (1000) new films
 const queries = [
   "mediatype:movies AND (collection:feature_films OR collection:silent_films) AND year:[1900 TO 1930]",
   "mediatype:movies AND collection:feature_films AND year:[1931 TO 1963]",
 ];
 
 for (const q of queries) {
-  for (let page = 1; page <= 5 && found.length < WANT; page++) {
+  for (let page = 1; page <= 20 && found.length < WANT; page++) {
     const params = new URLSearchParams();
     params.set("q", q);
     ["identifier", "title", "year", "subject", "description", "downloads"].forEach((f) =>
@@ -147,7 +159,7 @@ for (const q of queries) {
     if (!search || !search.response || !search.response.docs.length) break;
 
     const docs = search.response.docs.filter((d) => !seen.has(d.identifier));
-    console.log(`Query page ${page}: checking ${docs.length} candidates...`);
+    console.log(`Query page ${page}: checking ${docs.length} new candidates...`);
 
     for (let i = 0; i < docs.length && found.length < WANT; i += 8) {
       const batch = docs.slice(i, i + 8);
@@ -166,19 +178,14 @@ for (const q of queries) {
           found.push(r);
         }
       }
-      if (i % 40 === 0) console.log(`Found ${found.length} / ${WANT} verified films`);
+      if (i % 40 === 0) console.log(`Found ${found.length} / ${WANT} new verified films`);
     }
   }
 }
 
-if (!found.length && !manual.length) {
-  console.error("No films found, keeping existing movies.json");
-  process.exit(1);
-}
-
-const merged = manual.concat(
-  found.map((m) => Object.assign(m, { added: (oldMap.get(m.id) || {}).added || Date.now() }))
-);
+const merged = [...existing, ...addedFromExtra, ...found];
 
 fs.writeFileSync("movies.json", JSON.stringify(merged, null, 2));
-console.log("movies.json updated with", merged.length, "verified playable films!");
+console.log(
+  `movies.json updated: kept ${existing.length}, added ${addedFromExtra.length + found.length} new films (total: ${merged.length}).`
+);
