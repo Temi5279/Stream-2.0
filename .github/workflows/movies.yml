@@ -1,12 +1,8 @@
 name: Update movie list
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 3 * * *'
-
 permissions:
   contents: write
-
 jobs:
   movies:
     runs-on: ubuntu-latest
@@ -16,8 +12,9 @@ jobs:
         with:
           node-version: 20
       - run: node build-movies.mjs
+      - run: node build-share.mjs
       - run: |
           git config user.name "stream-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add movies.json
-          git diff --cached --quiet || (git commit -m "Update movie list" && git push)
+          git add movies.json f sitemap.xml robots.txt
+          git diff --cached --quiet || (git commit -m "Update movie list, share pages, and sitemap" && git push)
