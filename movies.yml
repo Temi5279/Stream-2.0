@@ -11,10 +11,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node scripts/build-movies.mjs
-      - run: node scripts/build-share.mjs
+      - run: node build-movies.mjs
+      - run: node build-share.mjs
       - run: |
           git config user.name "stream-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add movies.json f
-          git diff --cached --quiet || (git commit -m "Update movie list and share pages" && git push)
+          git add movies.json f sitemap.xml robots.txt
+          git diff --cached --quiet || (git commit -m "Update movie list, share pages, and sitemap" && git push)
