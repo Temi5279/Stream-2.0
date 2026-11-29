@@ -25,30 +25,55 @@
     return [];
   }
 
-  var CHIPS = ["How does stream work?", "Channel won't play", "Won't download", "Privacy policy"];
+  function buildMailto(complaintText) {
+    var pageUrl = window.location ? window.location.href : "watchstream.app";
+    var subject = "stream Support Escalation";
+    var body =
+      "Hello stream support,\n\n" +
+      "I need help with an issue on stream:\n" +
+      (complaintText || "Issue reported via Astra help assistant") + "\n\n" +
+      "Page: " + pageUrl + "\n" +
+      "Time: " + new Date().toISOString();
+    return "mailto:support@watchstream.app?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+
+  var CHIPS = ["How does stream work?", "Channel won't play", "Support stream", "Safety & official emails"];
 
   var KB = [
     // Greetings & Meta
-    { k: ["hi", "hello", "hey", "good morning", "good afternoon", "good evening", "howdy", "sup", "yo"], a: "Hi! 👋 What can I help you with on stream?" },
-    { k: ["thanks", "thank you", "thx", "appreciate", "cheers", "okay thanks", "ok thanks"], a: "You're welcome! 😊 Anything else about stream?" },
-    { k: ["bye", "goodbye", "see you", "good night", "goodnight"], a: "Bye! Enjoy watching on stream. 🍿" },
+    { k: ["hi", "hello", "hey", "good morning", "good afternoon", "good evening", "howdy", "sup", "yo"], a: "Hi! What can I help you with on stream?" },
+    { k: ["thanks", "thank you", "thx", "appreciate", "cheers", "okay thanks", "ok thanks"], a: "You're welcome! Anything else about stream?" },
+    { k: ["bye", "goodbye", "see you", "good night", "goodnight"], a: "Bye! Enjoy watching on stream." },
     { k: ["who are you", "what are you", "are you a bot", "are you human", "are you real", "who made you", "your name", "are you ai", "astra", "who is astra", "what is astra"],
-      a: "I'm Astra, stream's automated help assistant. I only answer questions about stream—accounts, films, live TV, downloads, privacy and playback. For anything else, visit [Help](help/)." },
+      a: "I'm Astra, stream's automated help assistant. I only answer questions about stream—accounts, films, live TV, downloads, donations, privacy and safety. For anything else, visit [Help](help/)." },
     { k: ["help", "need help", "assist", "question", "what can you do", "what do you know", "topics"],
-      a: "I can help with stream films, live TV channels, playback or download issues, profiles, PIN lock, privacy policy and account settings. Pick a topic or ask in your own words.", chips: CHIPS },
+      a: "I can help with stream films, live TV channels, playback or download issues, donations, official email safety, profiles and privacy.", chips: CHIPS },
 
-    // Getting Started & Pricing
+    // Getting Started, Free Access & Donations (Paystack)
     { k: ["what is stream", "how does it work", "how does stream work", "how do i use", "how to use", "dont understand", "confused", "lost", "where do i start", "explain", "get started", "new here", "first time", "what does this do"],
-      a: "stream is a free app for public-domain classic films and live TV. Use Home to continue watching, [Discover](discover/) to browse films, and [Live TV](live/) for live channels." },
+      a: "stream is a completely free app that pulls classic public-domain films from the Internet Archive alongside live TV channels. Use Home to continue watching, [Discover](discover/) to browse films, and [Live TV](live/) for live channels." },
     { k: ["free", "cost", "price", "how much", "pay", "paid", "subscription", "subscribe", "charge", "money", "premium", "plan", "plans", "billing"],
-      a: "stream is completely free—there are no subscriptions or hidden fees. Non-personalized sponsored cards and skippable pre-roll ads help cover running costs, and Kids profiles don't see ads." },
+      a: "stream is 100% free to watch—there are no subscriptions or mandatory fees. Optional donations on [Support stream](donate/) (processed via Paystack) and clearly labelled sponsored placements help cover running costs. Kids profiles never see ads." },
+    { k: ["donate", "donation", "donations", "support stream", "paystack", "tip", "contribute", "fund", "how can i support"],
+      a: "stream is free, and optional donations help keep it running. Visit [Support stream](donate/) to donate securely through Paystack. Remember: watchstream.app will never call or email you asking for money or personal info unless you initiated a request." },
+
+    // Safety, Phishing & Official Emails
+    { k: ["safety & official emails", "official email", "phishing", "scam", "fake email", "real email", "is this real", "someone called", "asked for money", "asked for password", "verify email", "sender"],
+      a: "watchstream.app will NEVER call or email you to ask for personal information, passwords, or money unless you requested support or initiated a transaction yourself. Always check that emails end with @watchstream.app so you know they are genuine." },
+
+    // Advertising
+    { k: ["advertise", "advertising", "promote my business", "put my business", "ad prices", "ad rates", "how much to advertise", "sponsor", "sponsors", "ads@watchstream.app", "book an ad"],
+      a: "You can advertise on stream with flat rates starting from NGN 3,000 for 3 to 90 days (no per-view fees). Choose a Banner ad, Video ad, or Video + Banner bundle on [Advertise](advertise/) or email ads@watchstream.app for advertising enquiries only.",
+      chips: ["Ad formats and payment", "Support stream", "Contact support"] },
+    { k: ["ad formats and payment", "ad rules", "video ad file", "banner ad file", "guarantee views", "charge per view", "how do i pay for ad", "pay for ad"],
+      a: "On [Advertise](advertise/), Banner ads appear on Home, Video ads play before and mid-film, and Video + Banner bundles combine both. We charge a flat rate by days—never per view—and do not guarantee views or sales. Kids profiles never see ads." },
 
     // Live TV & Channel Playback Issues
     { k: ["channel wont play", "channel not playing", "channel not working", "my channel wont play", "channels wont play", "live tv not working", "live tv wont play", "channel offline", "channel wont load", "isnt available right now", "channel is blank", "channel blank", "channel doesnt work", "stream wont play", "m3u8", "live stream broken"],
-      a: "Live channels come from external broadcasters, so some streams go offline, change links or restrict certain regions. Try switching to another channel on [Live TV](live/), or tap **Report a problem with this channel** right under the player so we can fix or replace it.",
+      a: "Some live feeds may go offline, change stream addresses or restrict certain regions. Try another channel on [Live TV](live/), or tap Report a problem with this channel under the player.",
       chips: ["Live TV channels", "Report a problem", "A film won't play"] },
     { k: ["report channel", "report problem", "report a problem", "report broken", "broken stream", "channel broken", "report issue", "flag channel"],
-      a: "Open [Live TV](live/), pick the broken channel, and tap **Report a problem with this channel** right below the video player." },
+      a: "Open [Live TV](live/), select the channel, and tap Report a problem with this channel directly below the video player." },
     { k: ["channels", "channel list", "what channels", "which channels", "live tv", "live tv channels", "tv channels", "categories", "available channels"],
       a: function () {
         var list = getChannels(), cats = [], names = [];
@@ -58,78 +83,78 @@
         });
         return list.length
           ? "We currently have " + list.length + " live channels across " + cats.join(", ") + ": " + names.join(", ") + ". Watch them on [Live TV](live/)."
-          : "Open [Live TV](live/) to browse all available live channels and categories.";
+          : "Open [Live TV](live/) to browse available live channels and categories.";
       } },
     { k: ["schedule", "tv guide", "whats on", "program", "programme", "epg", "now playing", "what is on", "on now", "up next"],
-      a: "On [Live TV](live/), look right under the player to see what's on now and next for channels that include schedule data." },
+      a: "On [Live TV](live/), look under the player to see what's on now and next for channels that include schedule data." },
 
     // Film & General Playback Issues
     { k: ["a film wont play", "film wont play", "movie wont play", "movie not playing", "film not playing", "video wont play", "not playing", "wont play", "cant play", "buffering", "buffer", "loading", "stuck", "freezing", "freeze", "black screen", "blank screen", "lag", "laggy", "keeps stopping", "no sound", "no picture", "playback", "wont load", "wont open"],
-      a: "Try refreshing the page, switching to a stronger Wi-Fi connection, and closing heavy background tabs. Films stream from the Internet Archive and can buffer slowly at peak times. If a live channel fails, test another channel or tap **Report a problem** under the player.",
+      a: "Try refreshing the page, checking your connection (Wi-Fi is steadier than weak mobile data) and closing extra tabs. Films pull from the Internet Archive and can buffer slowly at busy times.",
       chips: ["Channel won't play", "Won't download", "Data usage"] },
-    { k: ["a film", "film problem"], a: "Wait a few seconds for the Internet Archive stream to buffer, then tap Play again. If it stays stuck, refresh the page or try again on Wi-Fi." },
-    { k: ["a live channel", "live channel problem"], a: "Test another channel on [Live TV](live/). If only one channel fails, its broadcast feed may be offline or geo-restricted—tap **Report a problem with this channel** under the player." },
+    { k: ["a film", "film problem"], a: "Wait a few seconds for the Internet Archive stream to buffer, then press play again. If it stays stuck, refresh the page or try again on Wi-Fi." },
+    { k: ["a live channel", "live channel problem"], a: "Try another channel on [Live TV](live/). If only one fails, it may be offline or restricted in your region—tap Report a problem with this channel under the player." },
 
     // Downloads & Offline Mode
     { k: ["wont download", "won t download", "cant download", "download not working", "downloads not working", "download failed", "download error", "download stuck", "download keeps failing", "download wont start", "why cant i download", "no download button", "download missing"],
-      a: "To download films: 1) Install stream to your Home Screen and open it from the installed app icon (the Download button is hidden in normal browser tabs). 2) Make sure you have at least 1.5 GB of free storage. 3) Try Wi-Fi or another network, as some networks block the Internet Archive. Check [Downloads](downloads/) for specific error details.",
+      a: "To download films: open stream from your installed home-screen app icon (the Download button is hidden in standard browser tabs), ensure at least 1.5 GB of free storage, and try Wi-Fi or another network if a connection blocks the Internet Archive. Check [Downloads](downloads/) for error details.",
       chips: ["How to install app", "Offline mode", "Contact support"] },
     { k: ["downloads", "download film", "download films", "download a film", "download a movie", "download movies", "can i download", "downloading", "download to watch offline", "save film offline", "offline films", "download"],
-      a: "Install stream as an app and open it from your home screen to download films. Saved titles appear in [Downloads](downloads/), play inside stream without internet, and typically take a few hundred MB each." },
+      a: "Install stream and open it from your device's app launcher to download films. Downloaded titles appear in [Downloads](downloads/), play inside stream offline and can take several hundred MB each." },
     { k: ["offline", "works offline", "offline mode", "no internet", "without internet", "no network", "airplane mode"],
-      a: "Your saved films in [Downloads](downloads/) work completely offline, along with Profile and Settings. Home, Discover and Live TV require an active internet connection." },
+      a: "Downloaded films in [Downloads](downloads/) play offline along with Profile and Settings. Home, Discover and Live TV require internet access." },
     { k: ["data usage", "how much data", "use data", "mobile data", "save data", "data saver", "low data", "weak network", "poor network", "slow internet"],
-      a: "Streaming or downloading a full-length film can use several hundred MB of data, and live TV uses continuous data. Wi-Fi is recommended whenever possible." },
+      a: "Streaming or downloading a feature film can use several hundred MB, and live TV uses ongoing data. Wi-Fi is best when available." },
 
     // Privacy, Legal, Terms & Ads
     { k: ["privacy policy", "privacy", "my data", "personal information", "personal data", "do you sell", "data collection", "tracking", "analytics", "gdpr", "is my data safe"],
-      a: "We only use your name, email, date of birth and profile preferences to run and sync your account—and we never sell your personal data. Anything you type to me stays on your device. Read the full [Privacy Policy](privacy/)." },
+      a: "We use your name, email, date of birth and profile settings to run and sync your account, and we never sell your personal information. watchstream.app will never call or email you asking for personal info or money unless requested—always check for @watchstream.app. Read the [Privacy Policy](privacy/)." },
     { k: ["cookies", "cookie", "cookie policy", "local storage", "localstorage"],
-      a: "stream uses essential cookies and local storage to keep you signed in, remember your active profile/Kids lock, and store offline downloads. Read the [Cookie Policy](cookies/)." },
+      a: "stream uses essential cookies and browser storage to keep you signed in, save watch progress, manage app caching and pace pre-roll ads. Read the [Cookie Policy](cookies/)." },
     { k: ["terms", "terms of service", "terms and conditions", "conditions", "rules", "user agreement"],
-      a: "Our [Terms of Service](terms/) cover account rules, acceptable use, and service disclaimers." },
+      a: "Our [Terms of Service](terms/) explain the rules for using stream." },
     { k: ["where do films come from", "where from", "source", "legal", "is it legal", "copyright", "public domain", "internet archive", "pirated", "piracy", "illegal", "dmca", "takedown", "licence", "license", "rights"],
-      a: "All films on stream come from the Internet Archive's public-domain collection, and live TV feeds come from public broadcaster streams. stream does not host copyrighted files. See the [Legal notice](legal/) for DMCA and licensing details." },
-    { k: ["ads", "ad", "advert", "advertising", "adverts", "commercials", "sponsor", "sponsored"],
-      a: "stream displays clearly labelled sponsored cards and short skippable pre-roll ads on select streams to keep the service free. Kids profiles never see ads." },
+      a: "Films are pulled from the Internet Archive's public-domain collection, and live channels come from their owners or distributors. See the [Legal notice](legal/) for details." },
+    { k: ["ads", "ad", "advert", "advertising", "adverts", "commercials", "sponsored"],
+      a: "stream is free and supported by optional donations on [Support stream](donate/) alongside clearly labelled sponsored placements from our service. Kids profiles never see ads." },
 
     // Accounts, Sign In & Passwords
     { k: ["sign up", "signup", "create account", "register", "new account", "join", "make an account", "why sign in", "need an account", "guest"],
-      a: "Tap [Get started](signup/) to create a free account with your name, date of birth, email and password—or use Continue with Google. An account syncs your profiles, My List and watch progress." },
+      a: "Tap [Get started](signup/) to register with your name, date of birth, email and a password, or choose Continue with Google. Signing in lets you sync profiles, My List and watch progress." },
     { k: ["forgot password", "forgot my password", "reset password", "lost password", "change password", "password reset", "forgot"],
-      a: "Open [Sign in](signin/), enter your email address, and tap **Forgot password** to receive a reset link (check your spam folder if it doesn't appear right away)." },
+      a: "Go to [Sign in](signin/), enter your email and tap Forgot password to get a reset link (check your spam folder and make sure the email ends with @watchstream.app)." },
     { k: ["sign in", "signin", "log in", "login", "cant log in", "cant sign in", "wrong password", "cant login", "password wrong", "invalid"],
-      a: "Double-check your email and password (tap Show to verify). If you created your account with Google, tap **Continue with Google** instead, or use Forgot password on [Sign in](signin/)." },
+      a: "Check your email and password for typos (tap Show to check). If you signed up with Google, use Continue with Google, or use Forgot password on [Sign in](signin/)." },
     { k: ["google sign in", "continue with google", "google login", "popup", "pop up"],
-      a: "Make sure pop-ups are allowed for watchstream.app and open stream directly in Chrome or Safari rather than an in-app social media browser." },
+      a: "Allow pop-ups for stream and open it in Chrome or Safari rather than inside another app." },
     { k: ["sign out", "log out", "logout", "switch account", "different account"],
-      a: "Go to [Profile](profile/), open Account settings, and tap Sign out." },
+      a: "Open [Profile](profile/), then Account, to sign out or switch accounts." },
     { k: ["delete account", "delete my account", "remove account", "close account", "deactivate", "change name", "change email", "change my name"],
-      a: "Open [Profile](profile/), then Account. You can update your account name there or permanently delete your account after confirmation." },
+      a: "Open [Profile](profile/), then Account, to change your account name or delete your account after confirmation." },
 
     // Profiles, Kids Mode & PIN
     { k: ["kids", "kids mode", "kids profile", "child profile", "children", "child", "age", "how old", "minimum age", "parental", "parental controls", "pin", "pin code", "lock profile"],
-      a: "You must be 13+ to create an account. You can create a Kids profile under [Profile](profile/) to filter films and live channels to kid-safe categories, and set a profile PIN in settings so children can't switch back to an adult profile." },
+      a: "You must be 13+ to create an account, and under 18 need parent/guardian permission. Kids profiles filter content and can be protected with a PIN in profile settings." },
     { k: ["profile", "profiles", "switch profile", "add profile", "create profile", "new profile", "manage profiles", "avatar", "change avatar", "profile picture", "settings"],
-      a: "Open [Profile](profile/) to switch, add (up to 5) or manage profiles and view your My List. Tap your avatar or open [Settings](settings/) to change your profile picture or name." },
+      a: "Open [Profile](profile/) to switch, add or manage profiles and view My List, or open [Settings](settings/) to update profile details and avatar." },
     { k: ["my list", "add to my list", "watchlist", "save film", "save for later", "favorites", "favourites", "bookmark"],
-      a: "Open any film and tap **+ My List** to save it. Each profile has its own My List on Home and [Profile](profile/)." },
+      a: "Open a film and tap + My List to save it. Each profile keeps its own list on Home and [Profile](profile/)." },
     { k: ["continue watching", "resume", "where i stopped", "progress", "history", "watch history", "sync", "synced", "another device"],
-      a: "stream automatically saves where you paused each film under Continue watching on Home and syncs it across devices when you're signed in." },
+      a: "stream saves your watch progress under Continue watching on Home and syncs it to your account across devices." },
 
     // App Installation, Devices, Player & Support
     { k: ["install", "how to install app", "add to home screen", "download app", "apk", "app store", "play store", "get the app", "home screen"],
-      a: "stream installs directly from your browser: on Android Chrome, tap the menu (⋮) → **Install app** or **Add to Home screen**. On iPhone Safari, tap **Share** → **Add to Home Screen**." },
+      a: "On Android: browser menu -> Install app or Add to Home screen. On iPhone: Share -> Add to Home Screen. On a laptop: use the install icon in the address bar." },
     { k: ["tv", "smart tv", "television", "samsung", "lg", "android tv", "fire tv", "firestick", "roku", "chromecast", "cast"],
-      a: "Open watchstream.app in your Smart TV browser and navigate with your remote's arrow keys and OK/Enter. Add `?tv=1` to the URL once if the top navigation bar doesn't switch to TV layout automatically." },
+      a: "Open stream in your TV's web browser and use the remote arrow keys and OK/Enter. Add ?tv=1 to the URL once if the top menu doesn't appear automatically." },
     { k: ["rotate", "landscape", "sideways", "fullscreen", "full screen", "portrait", "auto rotate", "captions", "subtitles", "cc", "quality", "hd", "resolution"],
-      a: "Tap the fullscreen icon to expand the player (on iPhone, unlock screen rotation and turn your phone sideways). Tap **CC** for captions whenever a live channel or film includes them. Stream quality adapts automatically to the source." },
+      a: "Use fullscreen on the player (on iPhone, turn off rotation lock and rotate sideways). Tap CC when captions are provided. Stream quality comes from the source." },
     { k: ["search", "find", "looking for", "where is"],
-      a: "Use the search bar on [Discover](discover/) to search films, or the search bar on [Live TV](live/) to filter channels." },
+      a: "Use the search box on [Discover](discover/) for films and on [Live TV](live/) for channels." },
     { k: ["error", "something went wrong", "failed", "crash", "crashes", "broken", "white screen", "bug"],
-      a: "Refresh the page first. If the issue continues, close all stream tabs, reopen the app, or report the details to support@watchstream.app.", chips: ["Channel won't play", "Won't download", "Contact support"] },
+      a: "Refresh the page, or close all stream tabs and reopen. If the problem continues, we can escalate it to support@watchstream.app.", chips: ["Channel won't play", "Won't download", "Contact support"] },
     { k: ["contact", "contact support", "support", "email", "complain", "feedback", "talk to someone", "human", "real person", "admin", "owner", "developer"],
-      a: "App & playback support: support@watchstream.app · General inquiries: contact@watchstream.app · Privacy: privacy@watchstream.app · DMCA: dmca@watchstream.app · Legal: legal@watchstream.app. More details are on [Help](help/#contact)." }
+      a: "Official emails always end with @watchstream.app. App help: support@watchstream.app · General: contact@watchstream.app · Ads: ads@watchstream.app · Privacy: privacy@watchstream.app · DMCA: dmca@watchstream.app · Legal: legal@watchstream.app. More on [Help](help/#contact)." }
   ];
   KB.forEach(function (e) { e.nk = e.k.map(norm); });
 
@@ -151,16 +176,24 @@
 
   var OFF = {
     math: ["I don't do math or calculations—I only answer questions about stream. Need help with a film, live channel or your account?"],
-    rival: ["I don't know about other apps or streaming platforms. I can only help with stream—want to check what's on here?"],
-    other: ["I don't know about things outside stream. Ask me about stream films, live TV, downloads, privacy or playback."]
+    rival: ["I don't know about other platforms or services. I can only help with stream—want to check what's on here?"],
+    other: ["I don't know about things outside stream. Ask me about stream films, live TV, donations, downloads, privacy or playback."]
   };
+
+  function isSeriousIssue(low) {
+    return /(hack|hacked|stolen|unauthorized|scam|fraud|chargeback|payment issue|refund|data leak|privacy breach|dmca|copyright claim|account locked|cant delete|wont stop crashing|data lost|lost account|serious|urgent|escalate|complaint)/.test(low);
+  }
 
   function reply(raw) {
     var low = raw.toLowerCase();
     if (/(kill myself|suicide|end my life|want to die|hurt myself|self.?harm)/.test(low))
       return { t: "I'm really sorry you're feeling this way. I'm only a simple help assistant, but you deserve real support. Please talk to someone you trust, or contact your local emergency number or a crisis line in your country. You don't have to go through this alone." };
     if (/(stupid bot|idiot|useless|trash|dumb bot|fuck|shit|bitch|hate you|you suck)/.test(low))
-      return { t: "I'm sorry this is frustrating. Tell me what on stream isn't working and I'll point you to the fix.", chips: CHIPS };
+      return {
+        t: "I'm sorry this is frustrating. Would you like me to escalate this complaint to support@watchstream.app with a prefilled email?",
+        escalateText: raw,
+        chips: CHIPS
+      };
 
     var text = norm(raw), toks = text.trim().split(" ").filter(Boolean);
 
@@ -169,7 +202,7 @@
       var m = data.movies[i];
       var tt = norm(m.title || "");
       if (tt.trim().length > 2 && text.indexOf(tt) > -1) {
-        return { t: "Yes! " + m.title + (m.year ? " (" + m.year + ")" : "") + " is available on stream. [Open it](movie/?id=" + encodeURIComponent(m.id) + ")" };
+        return { t: "Yes! " + m.title + (m.year ? " (" + m.year + ")" : "") + " is on stream. [Open it](movie/?id=" + encodeURIComponent(m.id) + ")" };
       }
     }
 
@@ -181,16 +214,17 @@
       if (cn.trim().length > 2 && text.indexOf(cn) > -1) {
         if (/(wont play|not playing|broken|offline|error|not working|blank|buffering)/.test(text)) {
           return {
-            t: "If **" + ch.name + "** isn't playing, its external stream may be temporarily offline or restricted in your region. Try another channel on [Live TV](live/) or tap **Report a problem with this channel** under the player.",
+            t: "If " + ch.name + " isn't playing, its feed may be offline or restricted in your region. Try another channel on [Live TV](live/) or tap Report a problem with this channel under the player.",
+            escalateText: raw,
             chips: ["Live TV channels", "Report a problem"]
           };
         }
-        var catText = ch.category ? " under **" + ch.category + "**" : "";
-        return { t: "Yes! **" + ch.name + "** is on Live TV" + catText + ". Open [Live TV](live/) to watch.", chips: ["Live TV channels", "Channel won't play"] };
+        var catText = ch.category ? " in " + ch.category : "";
+        return { t: "Yes! " + ch.name + " is on Live TV" + catText + ". Open [Live TV](live/) to watch.", chips: ["Live TV channels", "Channel won't play"] };
       }
     }
 
-    // Match category queries dynamically (e.g. "music channels", "news channels", "sports & action")
+    // Match category queries dynamically from channels.json
     if (/\b(channel|channels|live|watch|stream)\b/.test(text) && !/(wont play|not playing|broken|offline|not working)/.test(text)) {
       var matchedCats = [];
       channelList.forEach(function (c) {
@@ -203,23 +237,40 @@
       if (matchedCats.length) {
         var matchingCh = channelList.filter(function (c) { return matchedCats.indexOf(c.category) > -1; }).map(function (c) { return c.name; });
         return {
-          t: "In **" + matchedCats.join(" / ") + "**, we have: " + matchingCh.join(", ") + ". Open [Live TV](live/) to watch.",
+          t: "In " + matchedCats.join(" / ") + ", we have: " + matchingCh.join(", ") + ". Open [Live TV](live/) to watch.",
           chips: ["Live TV channels", "Channel won't play"]
         };
       }
     }
 
-    // 3. Score stream KB entries BEFORE out-of-scope checks
+    // 3. Serious issue escalation check
+    if (isSeriousIssue(low)) {
+      return {
+        t: "That sounds like a serious issue that needs human follow-up. Should I escalate it by opening a prefilled email to support@watchstream.app with your complaint?",
+        escalateText: raw,
+        chips: ["Safety & official emails", "Contact support"]
+      };
+    }
+
+    // 4. Score stream KB entries
     var best = null, bs = 0;
     KB.forEach(function (e) { var s = score(e, text, toks); if (s > bs) { bs = s; best = e; } });
-    if (best && bs >= 2) return { t: typeof best.a === "function" ? best.a() : best.a, chips: best.chips };
+    if (best && bs >= 2) {
+      var ans = typeof best.a === "function" ? best.a() : best.a;
+      var shouldOfferEsc = /(not working|wont play|cant play|download failed|wont download|cant download|error|crash|broken|bug)/.test(low);
+      return { t: ans, escalateText: shouldOfferEsc ? raw : "", chips: best.chips };
+    }
 
-    // 4. Out-of-scope guard (only runs if nothing on stream matched)
+    // 5. Out-of-scope guard (only runs if nothing on stream matched)
     if (/\d+\s*[+\-x×*\/÷]\s*\d+/.test(low) || /(calculate|square root|plus|minus|times|equation|algebra|physics|chemistry)/.test(low)) return { t: pick(OFF.math), chips: CHIPS };
     if (/(netflix|disney|hulu|prime video|amazon prime|hbo|apple tv|peacock|paramount|showmax|dstv|youtube tv|spotify|tiktok|instagram|whatsapp|facebook)/.test(low)) return { t: pick(OFF.rival), chips: CHIPS };
     if (/(joke|weather|president|capital of|recipe|homework|bitcoin|crypto|stock|lottery|girlfriend|boyfriend|marry|meaning of life|favorite|favourite|write (me )?(a|an|some)|poem|sing |sports? score|news today|who won|exam|test)/.test(low)) return { t: pick(OFF.other), chips: CHIPS };
 
-    return { t: "I don't know that—I only answer questions about stream. Ask me about films, live channels, downloads, privacy or playback.", chips: CHIPS };
+    return {
+      t: "I couldn't find an answer for that in stream's help guide. Should I escalate this to support@watchstream.app with a prefilled email?",
+      escalateText: raw,
+      chips: CHIPS
+    };
   }
 
   // ---------- Interface ----------
@@ -247,6 +298,26 @@
   send.type = "submit"; form.appendChild(input); form.appendChild(send);
   panel.appendChild(head); panel.appendChild(msgs); panel.appendChild(chips); panel.appendChild(form);
 
+  function addEscalateBar(complaintText) {
+    if (!complaintText) return;
+    var row = h("div", "hp-chips");
+    var yesBtn = h("button", "", "Yes, email support");
+    yesBtn.type = "button";
+    yesBtn.onclick = function () {
+      window.location.href = buildMailto(complaintText);
+    };
+    var noBtn = h("button", "", "No thanks");
+    noBtn.type = "button";
+    noBtn.onclick = function () {
+      row.remove();
+      addMsg("Okay—let me know if there's anything else on stream you want to check.", "bot");
+    };
+    row.appendChild(yesBtn);
+    row.appendChild(noBtn);
+    msgs.appendChild(row);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
   function addMsg(text, who) {
     var b = h("div", "hp-m " + who); if (who === "bot") richText(b, text); else b.textContent = text;
     msgs.appendChild(b); msgs.scrollTop = msgs.scrollHeight; return b;
@@ -261,13 +332,16 @@
     var typing = addMsg("…", "bot");
     setTimeout(function () {
       var r = reply(text);
-      msgs.removeChild(typing); addMsg(r.t, "bot"); setChips(r.chips || CHIPS);
+      msgs.removeChild(typing);
+      addMsg(r.t, "bot");
+      if (r.escalateText) addEscalateBar(r.escalateText);
+      setChips(r.chips || CHIPS);
     }, 350);
   }
   var started = false;
   function open() {
     panel.hidden = false; fab.hidden = true;
-    if (!started) { started = true; addMsg("Hi! I'm Astra, stream's help assistant 👋 Ask me anything about stream—I don't cover outside topics.", "bot"); setChips(CHIPS); }
+    if (!started) { started = true; addMsg("Hi! I'm Astra, stream's help assistant. Ask me about stream—and if something serious needs human help, I can prefill an email to support@watchstream.app.", "bot"); setChips(CHIPS); }
     setTimeout(function () { input.focus(); }, 50);
   }
   function shut() { panel.hidden = true; fab.hidden = false; }
