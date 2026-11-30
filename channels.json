@@ -1,32 +1,644 @@
 [
-  {
-    "id": "red-bull-tv",
-    "name": "Red Bull TV",
-    "category": "Sports & Action",
-    "src": "https://0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-644-WORBUSENFAST-LG_US/644/lgtv/hls/master/playlist.m3u8"
-  },
-  {
-    "id": "bloomberg",
-    "name": "Bloomberg Originals",
-    "category": "News",
-    "src": "https://86fdc85a.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfQmxvb21iZXJnT3JpZ2luYWxzX0hMUw/playlist.m3u8"
-  },
-  {
-    "id": "cbs-news",
-    "name": "CBS News 24/7",
-    "category": "News",
-    "src": "https://cbsnews.akamaized.net/hls/live/2020607/cbsnlineup_8/master.m3u8"
-  },
-  {
-    "id": "trace-urban",
-    "name": "TRACE Urban",
-    "category": "Music",
-    "src": "https://trace-urban-lg-uk.amagi.tv/playlist.m3u8"
-  },
-  {
-    "id": "trace-sport-stars",
-    "name": "TRACE Sport Stars",
-    "category": "Sports",
-    "src": "https://trace-sportstars-tcl.amagi.tv/playlist.m3u8"
-  }
+ {
+  "id": "al-jazeera-english",
+  "name": "Al Jazeera English",
+  "category": "News",
+  "src": "https://live-hls-web-ajm.getaj.net/AJM/index.m3u8",
+  "logo": "https://upload.wikimedia.org/wikipedia/en/9/90/Al_Jazeera_Mubasher_logo.png",
+  "epg": "AlJazeeraMubasher.qa"
+ },
+ {
+  "id": "france-24-english",
+  "name": "France 24 English",
+  "category": "News",
+  "src": "https://live.france24.com/hls/live/2037220-b/F24_ES_HI_HLS/master_5000.m3u8",
+  "logo": "https://i.imgur.com/61MSiq9.png",
+  "epg": "France24Espanol.fr"
+ },
+ {
+  "id": "dw-news",
+  "name": "DW News",
+  "category": "News",
+  "src": "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8",
+  "logo": "https://i.imgur.com/A1xzjOI.png",
+  "epg": "DWArabic.de"
+ },
+ {
+  "id": "euronews-english",
+  "name": "Euronews English",
+  "category": "News",
+  "src": "https://cdn-euronews.akamaized.net/live/eds/euronews-hu/25075/index.m3u8",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Euronews._2016_logo.png",
+  "epg": "EuronewsHungarian.fr"
+ },
+ {
+  "id": "sky-news",
+  "name": "Sky News",
+  "category": "News",
+  "src": "https://stream.skynewsarabia.com/hls/sna.m3u8",
+  "logo": "https://i.imgur.com/SvjU4h6.png",
+  "epg": "SkyNewsArabia.ae"
+ },
+ {
+  "id": "trt-world",
+  "name": "TRT World",
+  "category": "News",
+  "src": "https://tv-trtworld.medya.trt.com.tr/master.m3u8",
+  "logo": "https://i.imgur.com/JEA2xpv.png",
+  "epg": "TRTWorld.tr"
+ },
+ {
+  "id": "nhk-world-japan",
+  "name": "NHK World-Japan",
+  "category": "News",
+  "src": "https://media-osa.hls.nhkworld.jp/hls/w/live/master.m3u8",
+  "logo": "https://i.imgur.com/Mhw1Ihk.png",
+  "epg": "NHKWorldJapan.jp"
+ },
+ {
+  "id": "cna",
+  "name": "CNA",
+  "category": "News",
+  "src": "https://live1.mediadesk.al/cnatvlive.m3u8",
+  "logo": "https://i.imgur.com/X3ukD5t.png",
+  "epg": "CNA.al"
+ },
+ {
+  "id": "arirang-tv",
+  "name": "Arirang TV",
+  "category": "News",
+  "src": "https://amdlive-ch02-ctnd-com.akamaized.net/arirang_2ch/smil:arirang_2ch.smil/playlist.m3u8",
+  "logo": "https://i.imgur.com/Jdy3WNm.png",
+  "epg": "ArirangUN.kr"
+ },
+ {
+  "id": "cgtn",
+  "name": "CGTN",
+  "category": "News",
+  "src": "https://arabic-liveali.cgtn.com/hls/LSveq57bErWLinBnxosqjisZ220802LSTefTAS9zc9mpU08y3np9TH220802cd/playlist.m3u8",
+  "logo": "https://i.imgur.com/AkFFrS7.png",
+  "epg": "CGTNArabic.cn"
+ },
+ {
+  "id": "africanews",
+  "name": "Africanews",
+  "category": "News",
+  "src": "https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8",
+  "logo": "https://i.imgur.com/5UxU4zc.png",
+  "epg": "AfricanewsEnglish.fr"
+ },
+ {
+  "id": "ora-news",
+  "name": "Ora News",
+  "category": "News",
+  "src": "https://live1.mediadesk.al/oranews.m3u8",
+  "logo": "https://i.imgur.com/ILZY5bJ.png",
+  "epg": "OraNews.al"
+ },
+ {
+  "id": "newsmax-balkans",
+  "name": "Newsmax Balkans",
+  "category": "News",
+  "src": "https://newsmaxadria.mts-si.tv/newsmaxadria/index.m3u8",
+  "logo": "https://i.imgur.com/BXFPz8c.png"
+ },
+ {
+  "id": "record-news",
+  "name": "Record News",
+  "category": "News",
+  "src": "https://rnw-rn.otteravision.com/rnw/rn/rnw_rn.m3u8",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/4/46/Record_News_logo_2023.svg",
+  "epg": "RecordNews.br"
+ },
+ {
+  "id": "tagesschau24",
+  "name": "Tagesschau24",
+  "category": "News",
+  "src": "https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Tagesschau24-2012.svg/500px-Tagesschau24-2012.svg.png",
+  "epg": "tagesschau24.de"
+ },
+ {
+  "id": "motori-tv",
+  "name": "Motori Tv",
+  "category": "Sports",
+  "src": "https://64b16f23efbee.streamlock.net/servizio01/servizio01/playlist.m3u8",
+  "logo": "https://i.imgur.com/NWXQKbl.png"
+ },
+ {
+  "id": "rete-8-sport",
+  "name": "Rete 8 Sport",
+  "category": "Sports",
+  "src": "https://64b16f23efbee.streamlock.net/rete8sport/rete8sport/playlist.m3u8",
+  "logo": "https://i.imgur.com/uUAjWlF.png"
+ },
+ {
+  "id": "tele-golfo-rtg",
+  "name": "Tele Golfo RTG",
+  "category": "Sports",
+  "src": "https://nrvideo1.newradio.it:1936/vmbjrayngd/vmbjrayngd/playlist.m3u8",
+  "logo": "https://hostux.pics/images/2026/09/11/23_tele_golfo_rtg82613af55dc2f27c.png"
+ },
+ {
+  "id": "mnb-sport",
+  "name": "MNB Sport",
+  "category": "Sports",
+  "src": "https://live.mnb.mn/hls/mnb_sport.stream.m3u8",
+  "epg": "MNBSport.mn"
+ },
+ {
+  "id": "n-sports",
+  "name": "N Sports",
+  "category": "Sports",
+  "src": "https://cdn4.skygo.mn/live/disk1/ONTV/HLSv3-FTA/ONTV.m3u8",
+  "epg": "ONTV.mn"
+ },
+ {
+  "id": "as3-sport-tv",
+  "name": "AS3 Sport TV",
+  "category": "Sports",
+  "src": "https://streamtv.as3sport.online:3394/hybrid/play.m3u8",
+  "logo": "https://intervenhosting.net/imagenes/as3sporttv.jpg",
+  "epg": "AS3SportTV.ve"
+ },
+ {
+  "id": "sport2u",
+  "name": "Sport2U",
+  "category": "Sports",
+  "src": "https://stream9.xdevel.com/video0s976916-1685/stream/playlist_dvr.m3u8",
+  "logo": "https://i.imgur.com/WW0lNk1.png"
+ },
+ {
+  "id": "deluxe-music",
+  "name": "Deluxe Music",
+  "category": "Music",
+  "src": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/13456/13456_264_live.m3u8",
+  "logo": "https://i.imgur.com/E65GQN9.png",
+  "epg": "DeluxeMusic.de"
+ },
+ {
+  "id": "mtv3",
+  "name": "MTV3",
+  "category": "Music",
+  "src": "https://live-fi.tvkaista.net/mtv3/live.m3u8?src=freetv",
+  "logo": "https://i.imgur.com/kNbmc8n.png",
+  "epg": "MTV3.fi"
+ },
+ {
+  "id": "mtv-sub",
+  "name": "MTV Sub",
+  "category": "Music",
+  "src": "https://live-fi.tvkaista.net/sub/live.m3u8?src=freetv",
+  "logo": "https://i.imgur.com/VRCuxQt.png",
+  "epg": "Sub.fi"
+ },
+ {
+  "id": "mtv-ava",
+  "name": "MTV Ava",
+  "category": "Music",
+  "src": "https://live-fi.tvkaista.net/ava/live.m3u8?src=freetv",
+  "logo": "https://i.imgur.com/rtyJVgB.png",
+  "epg": "AVA.fi"
+ },
+ {
+  "id": "j-rviradio-tv",
+  "name": "Järviradio TV",
+  "category": "Music",
+  "src": "https://streamer.radiotaajuus.fi/memfs/47f113bf-04ea-493b-a9d4-52945fd9db31.m3u8",
+  "logo": "https://jarviradio.fi/jrtv2/wp-content/uploads/2022/01/jrtv1.jpg",
+  "epg": "JRTVJarviradio.fi"
+ },
+ {
+  "id": "deluxe-music-dance-by-kontor",
+  "name": "DELUXE MUSIC DANCE BY KONTOR",
+  "category": "Music",
+  "src": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/64733/64733_264_live.m3u8",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Deluxe_Dance_by_Kontor_Logo_2023.svg/500px-Deluxe_Dance_by_Kontor_Logo_2023.svg.png",
+  "epg": "DeluxeMusicDanceByKontor.de"
+ },
+ {
+  "id": "deluxe-music-rap",
+  "name": "DELUXE MUSIC RAP",
+  "category": "Music",
+  "src": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/65183/65183_264_live.m3u8",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Deluxe_Rap_Logo_2023.svg/500px-Deluxe_Rap_Logo_2023.svg.png",
+  "epg": "DeLuxeMusicRap.de"
+ },
+ {
+  "id": "oxygen-music",
+  "name": "Oxygen Music",
+  "category": "Music",
+  "src": "https://oxygenmusic.hu:2443/hls/oxygenmusic.m3u8"
+ },
+ {
+  "id": "radioitaliatv",
+  "name": "RadioItaliaTV",
+  "category": "Music",
+  "src": "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioitaliaTV/master.m3u8",
+  "logo": "https://i.imgur.com/4VCEJuJ.png",
+  "epg": "RadioItaliaTV.it"
+ },
+ {
+  "id": "radio-kiss-kiss-tv",
+  "name": "Radio KISS KISS TV",
+  "category": "Music",
+  "src": "https://kk.fluid.stream/KKMulti/smil:KissKissTV.smil/playlist.m3u8",
+  "logo": "https://i.imgur.com/UTStxDW.png",
+  "epg": "KissKissTV.it"
+ },
+ {
+  "id": "radio24-ilsole24oretv",
+  "name": "Radio24-IlSole24OreTV",
+  "category": "Music",
+  "src": "https://ilsole24ore-radiovisual.akamaized.net/hls/live/2035302/persidera/master.m3u8",
+  "logo": "https://i.imgur.com/NTqrdWW.png",
+  "epg": "Radio24TV.it"
+ },
+ {
+  "id": "radiofreccia",
+  "name": "RadioFreccia",
+  "category": "Music",
+  "src": "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S3160845/0tuSetc8UFkF/playlist.m3u8",
+  "logo": "https://i.imgur.com/J5N9F7Z.png",
+  "epg": "RadioFrecciaTV.it"
+ },
+ {
+  "id": "radio-zeta",
+  "name": "Radio ZETA",
+  "category": "Music",
+  "src": "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S9346184/XEx1LqlYbNic/playlist.m3u8",
+  "logo": "https://i.imgur.com/0MgCm1n.png",
+  "epg": "RadioZetaTV.it"
+ },
+ {
+  "id": "deluxe-139",
+  "name": "Deluxe 139",
+  "category": "Music",
+  "src": "https://59d7d6f47d7fc.streamlock.net/pierstyle/pierstyle/playlist.m3u8",
+  "logo": "https://i.imgur.com/kRexw3w.png"
+ },
+ {
+  "id": "giornale-radio-tv",
+  "name": "Giornale Radio Tv",
+  "category": "Music",
+  "src": "https://5f204aff97bee.streamlock.net/GR_tv/livestream/playlist.m3u8",
+  "logo": "https://i.imgur.com/TMtvCLL.jpg"
+ },
+ {
+  "id": "13-kids",
+  "name": "13 Kids",
+  "category": "Kids",
+  "src": "https://origin.dpsgo.com/ssai/event/LhHrVtyeQkKZ-Ye_xEU75g/master.m3u8",
+  "logo": "https://i.imgur.com/m6y9AMe.png",
+  "epg": "13Kids.cl"
+ },
+ {
+  "id": "bejoy-kids",
+  "name": "BeJoy.Kids",
+  "category": "Kids",
+  "src": "https://stream.paroledivita.org/bejoy.m3u8",
+  "logo": "https://i.imgur.com/zuR9Go5.png",
+  "epg": "BeJoyKids.it"
+ },
+ {
+  "id": "nasa-tv",
+  "name": "NASA TV",
+  "category": "Docs & Science",
+  "src": "https://stream.nasatv.com.mk/hls/nasatv_live.m3u8",
+  "logo": "https://i.imgur.com/9rB4VZy.png",
+  "epg": "NasaTV.mk"
+ },
+ {
+  "id": "v-chodocesk-tv",
+  "name": "Východoceská TV",
+  "category": "Docs & Science",
+  "src": "https://stream.polar.cz/vctv/vctvlive-1/playlist.m3u8",
+  "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/czech-republic/tv-v1-cz.png",
+  "epg": "V1.cz"
+ },
+ {
+  "id": "first-channel-1tv",
+  "name": "First Channel (1TV)",
+  "category": "Docs & Science",
+  "src": "https://tv.cdn.xsg.ge/gpb-1tv/index.m3u8",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Pirveli_Arkhi_Logo_2022.svg/500px-Pirveli_Arkhi_Logo_2022.svg.png",
+  "epg": "1TV.ge"
+ },
+ {
+  "id": "first-channel-education-2tv",
+  "name": "First Channel /Education/ (2TV)",
+  "category": "Docs & Science",
+  "src": "https://tv.cdn.xsg.ge/gpb-2tv/index.m3u8",
+  "logo": "https://upload.wikimedia.org/wikipedia/ka/c/c9/2_Tv_Logo.jpg",
+  "epg": "2TV.ge"
+ },
+ {
+  "id": "imedi-tv",
+  "name": "Imedi TV",
+  "category": "Docs & Science",
+  "src": "https://tv.cdn.xsg.ge/imedihd/index.m3u8",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Imlogo_2020.png",
+  "epg": "ImediTV.ge"
+ },
+ {
+  "id": "formula",
+  "name": "Formula",
+  "category": "Docs & Science",
+  "src": "https://c4635.cdn.xsg.ge/c4635/TVFormula/index.m3u8",
+  "logo": "https://i.imgur.com/fsqBn8G.png",
+  "epg": "Formula.ge"
+ },
+ {
+  "id": "discovery-channel",
+  "name": "Discovery Channel",
+  "category": "Docs & Science",
+  "src": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/DISCOVERYCHANNEL/CMAF/index.m3u8",
+  "logo": "https://i.imgur.com/5IxIFJ0.png",
+  "epg": "Discovery.Channel.it"
+ },
+ {
+  "id": "peer-tv-south-tyrol",
+  "name": "Peer TV South Tyrol",
+  "category": "Docs & Science",
+  "src": "https://iptv.peer.biz/live/peertv-en.m3u8",
+  "logo": "https://www.peer.biz/peertv-iptv/peer-tv-south-tyrol.png",
+  "epg": "PeerTV.it"
+ },
+ {
+  "id": "retro-tv",
+  "name": "Retro TV",
+  "category": "USA",
+  "src": "https://lukentvlive.vgcdn.net/v1/master/cef183924f24adfa3d5d7601c3a17769082c0c2b/retro/index.m3u8",
+  "logo": "https://i.imgur.com/PNTYOgg.png",
+  "epg": "RetroTVEast.us"
+ },
+ {
+  "id": "biz-tv",
+  "name": "Biz TV",
+  "category": "USA",
+  "src": "https://2-fss-1.streamhoster.com/pl_154/205722-2251224-1/playlist.m3u8",
+  "logo": "https://i.imgur.com/cbGvXyF.jpg",
+  "epg": "BizTV.us"
+ },
+ {
+  "id": "heartland",
+  "name": "Heartland",
+  "category": "USA",
+  "src": "https://lukentvlive.vgcdn.net/v1/master/cef183924f24adfa3d5d7601c3a17769082c0c2b/heartland/index.m3u8",
+  "logo": "https://i.imgur.com/a67bbag.png",
+  "epg": "HeartlandEastern.us"
+ },
+ {
+  "id": "rev-n",
+  "name": "Rev'n",
+  "category": "USA",
+  "src": "https://lukentvlive.vgcdn.net/v1/master/cef183924f24adfa3d5d7601c3a17769082c0c2b/Revn/index.m3u8",
+  "logo": "https://i.imgur.com/VUhqVgG.png",
+  "epg": "RevnTV.us"
+ },
+ {
+  "id": "bloomberg",
+  "name": "Bloomberg",
+  "category": "USA",
+  "src": "https://bloomberg.com/media-manifest/streams/us.m3u8",
+  "logo": "https://i.imgur.com/VnCcH73.png",
+  "epg": "BloombergTelevision.us"
+ },
+ {
+  "id": "stryk-tv",
+  "name": "Stryk TV",
+  "category": "USA",
+  "src": "https://FFFFFFF110156200.tvustream.com/ryfy.m3u8",
+  "logo": "https://stryktv.com/wp-content/uploads/2021/08/StrykTV-MTS.png",
+  "epg": "StrykTV.us"
+ },
+ {
+  "id": "cheddar",
+  "name": "Cheddar",
+  "category": "USA",
+  "src": "https://hls.livecdn.io/cheddar.com/cheddar/playlist.m3u8",
+  "logo": "https://graph.facebook.com/cheddar/picture?width=200&height=200",
+  "epg": "Cheddar.us"
+ },
+ {
+  "id": "america-teve",
+  "name": "America TeVe",
+  "category": "USA",
+  "src": "https://live.gideo.video/americateve2/master.m3u8",
+  "logo": "https://pbs.twimg.com/profile_images/2067373416173260801/9cUCY5wX_200x200.jpg",
+  "epg": "AmericaTeVe.us"
+ },
+ {
+  "id": "botflix-tv",
+  "name": "Botflix TV",
+  "category": "USA",
+  "src": "https://hls.botflix.tv/tv/index.m3u8",
+  "logo": "https://i.imgur.com/JBEM8lP.png"
+ },
+ {
+  "id": "tjc",
+  "name": "TJC",
+  "category": "UK",
+  "src": "https://cdn-shop-lc-01.akamaized.net/Content/HLS_HLS/Live/channel(TJCOTT)/index.m3u8",
+  "logo": "https://i.imgur.com/fk5rEje.png",
+  "epg": "TJC.uk"
+ },
+ {
+  "id": "jewellery-maker",
+  "name": "Jewellery Maker",
+  "category": "UK",
+  "src": "https://lo3.gemporia.com/abrjewellerymaker/smil:livestreamFullHD.smil/playlist.m3u8",
+  "logo": "https://i.imgur.com/O7SdkBh.png",
+  "epg": "JewelleryMaker.uk"
+ },
+ {
+  "id": "hobby-maker",
+  "name": "Hobby Maker",
+  "category": "UK",
+  "src": "https://lo3.gemporia.com/abrhobbymakerukgfx/smil:livestreamFullHD.smil/playlist.m3u8",
+  "logo": "https://i.imgur.com/VWHp5Tl.png",
+  "epg": "HobbyMaker.uk"
+ },
+ {
+  "id": "bloomberg-tv",
+  "name": "Bloomberg TV",
+  "category": "UK",
+  "src": "https://bloomberg.com/media-manifest/streams/eu.m3u8",
+  "logo": "https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb1074.png",
+  "epg": "BloombergTVEurope.uk"
+ },
+ {
+  "id": "bbc-asian-network",
+  "name": "BBC Asian Network",
+  "category": "UK",
+  "src": "https://lsn.lv/bbcradio.m3u8?station=bbc_asian_network&bitrate=320000",
+  "logo": "https://experiencersinternational.github.io/tvsetup/tvg-ico/bbcasiannet-epg.png",
+  "epg": "BBCRadioAsianNetwork.uk"
+ },
+ {
+  "id": "ici-rdi",
+  "name": "ICI RDI",
+  "category": "Canada",
+  "src": "https://rcavlive.akamaized.net/hls/live/704025/xcanrdi/master.m3u8",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/ICI_RDI_logo.svg/500px-ICI_RDI_logo.svg.png",
+  "epg": "IciRDI.ca"
+ },
+ {
+  "id": "savoir-m-dia",
+  "name": "Savoir Média",
+  "category": "Canada",
+  "src": "https://hls.savoir.media/live/stream.m3u8",
+  "logo": "https://i.imgur.com/pa4wOVY.png",
+  "epg": "CFTUDT.ca"
+ },
+ {
+  "id": "ici-montreal",
+  "name": "ICI Montreal",
+  "category": "Canada",
+  "src": "https://amdici.akamaized.net/hls/live/873426/ICI-Live-Stream/master.m3u8",
+  "logo": "https://i.imgur.com/Z1b2TJD.png",
+  "epg": "CBFTDT.ca"
+ },
+ {
+  "id": "10-bold",
+  "name": "10 Bold",
+  "category": "Australia",
+  "src": "https://dce3793146fef017.mediapackage.us-west-2.amazonaws.com/out/v1/55cdf73af7894775ba6de8f57482b66a/CMAF_HLS/index.m3u8",
+  "logo": "https://i.imgur.com/2cq3fY1.png",
+  "epg": "10Bold.au"
+ },
+ {
+  "id": "c31-melbourne",
+  "name": "C31 Melbourne",
+  "category": "Australia",
+  "src": "https://d1k6kax80wecy5.cloudfront.net/RLnAKY/index.m3u8",
+  "logo": "https://i.imgur.com/dXwkFei.png",
+  "epg": "C31Melbourne.au"
+ },
+ {
+  "id": "tg4",
+  "name": "TG4",
+  "category": "Ireland",
+  "src": "https://fastly.live.brightcove.com/6384196213112/eu-west-1/1555966122001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoieDl2YzlnLmVncmVzcy55ODN1ZWIiLCJhY2NvdW50X2lkIjoiMTU1NTk2NjEyMjAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyIxNTU1OTY2MTIyMDAxIl0sImp0aSI6IjYzODQxOTYyMTMxMTIifQ.Co2xR3kmJBoxTaFTpwU0b37lJ05vNt-y32-SwfM26EA/chunklist.m3u8",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/TG4_logo.svg/960px-TG4_logo.svg.png",
+  "epg": "TG4.ie"
+ },
+ {
+  "id": "ndr-international",
+  "name": "NDR International",
+  "category": "Germany",
+  "src": "https://ndrint.akamaized.net/hls/live/2020766/ndr_int/index.m3u8",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Logo_NDR_Fernsehen_2017.svg/500px-Logo_NDR_Fernsehen_2017.svg.png",
+  "epg": "NDRFernsehenInternational.de"
+ },
+ {
+  "id": "handicap-tv",
+  "name": "Handicap TV",
+  "category": "France",
+  "src": "https://srv.webtvmanager.fr:3697/stream/play.m3u8",
+  "epg": "HandicapTV.fr"
+ },
+ {
+  "id": "air-connect-tv",
+  "name": "Air Connect TV",
+  "category": "France",
+  "src": "https://tv.airconnectradio.com/live.m3u8",
+  "logo": "onnectTV.f"
+ },
+ {
+  "id": "24h",
+  "name": "24h",
+  "category": "Spain",
+  "src": "https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8",
+  "logo": "https://i.imgur.com/ZKR2jKr.png",
+  "epg": "24h.es"
+ },
+ {
+  "id": "rne-para-todos",
+  "name": "RNE para todos",
+  "category": "Spain",
+  "src": "https://rtvelivestream.rtve.es/rtvesec/rne/rne_para_todos_main.m3u8",
+  "logo": "https://graph.facebook.com/radionacionalrne/picture?width=200&height=200",
+  "epg": "RNE.es"
+ },
+ {
+  "id": "el-pa-s",
+  "name": "El País",
+  "category": "Spain",
+  "src": "https://d2epgk1fomaa1g.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-9n8y4tw0bk3an/live/fast-channel-el-pais/fast-channel-el-pais.m3u8",
+  "logo": "https://graph.facebook.com/elpais/picture?width=200&height=200",
+  "epg": "ElPaisTV.es"
+ },
+ {
+  "id": "negocios",
+  "name": "Negocios",
+  "category": "Spain",
+  "src": "https://streaming013.gestec-video.com/hls/negociostv.m3u8",
+  "logo": "https://pbs.twimg.com/profile_images/1321367703731523584/bNMmbetI_200x200.jpg",
+  "epg": "NegociosTV.es"
+ },
+ {
+  "id": "la-8-mediterr-neo",
+  "name": "La 8 Mediterráneo",
+  "category": "Spain",
+  "src": "https://newscript.gestec-video.com/hls/8TVEVENTOS.m3u8",
+  "logo": "https://graph.facebook.com/la8mediterraneo/picture?width=200&height=200",
+  "epg": "La8Mediterraneo.es"
+ },
+ {
+  "id": "canal-extremadura",
+  "name": "Canal Extremadura",
+  "category": "Spain",
+  "src": "https://d2ymuyhevki1a1.cloudfront.net/wct-ddd2992e-86fc-4611-a491-7f392259e9ba/continuous/9be76611-d2cd-474d-bf19-ef702ba31b02/index.m3u8",
+  "logo": "https://i.imgur.com/xBeywIA.png",
+  "epg": "CanalExtremadura.es"
+ },
+ {
+  "id": "etb1",
+  "name": "ETB1",
+  "category": "Spain",
+  "src": "https://multimedia.eitb.eus/live-content/etb1hd-hls/master.m3u8",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/ETB1_2022_logo.svg/500px-ETB1_2022_logo.svg.png",
+  "epg": "ETB1.es"
+ },
+ {
+  "id": "etb2",
+  "name": "ETB2",
+  "category": "Spain",
+  "src": "https://multimedia.eitb.eus/live-content/etb2hd-hls/master.m3u8",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/ETB2_2022_logo.svg/500px-ETB2_2022_logo.svg.png",
+  "epg": "ETB2.es"
+ },
+ {
+  "id": "3-24",
+  "name": "3/24",
+  "category": "Spain",
+  "src": "https://directes-tv-int.3catdirectes.cat/live-origin/canal324-hls/master.m3u8",
+  "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/refs/heads/main/countries/spain/3-24-es.png",
+  "epg": "324.es"
+ },
+ {
+  "id": "bon-dia",
+  "name": "Bon Dia",
+  "category": "Spain",
+  "src": "https://directes-tv-int.3catdirectes.cat/live-content/bondia-hls/master.m3u8",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Logo_Bon_Dia_TV.png",
+  "epg": "BonDiaTV.es"
+ },
+ {
+  "id": "canal-4-tenerife",
+  "name": "Canal 4 Tenerife",
+  "category": "Spain",
+  "src": "https://videoserver.tmcreativos.com:19360/hkbpjryheu/hkbpjryheu.m3u8",
+  "logo": "https://i.imgur.com/Egymir4.png",
+  "epg": "Canal4Tenerife.es"
+ },
+ {
+  "id": "la-2-canarias",
+  "name": "La 2 (Canarias)",
+  "category": "Spain",
+  "src": "https://ztnr.rtve.es/ztnr/5468585.m3u8",
+  "logo": "https://i.imgur.com/DmuTwDw.png",
+  "epg": "La2Canarias.es"
+ }
 ]

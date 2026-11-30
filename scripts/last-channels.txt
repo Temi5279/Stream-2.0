@@ -1,0 +1,23 @@
+Last run: 2026-11-30T14:53:47.131Z
+
+Read 2190 entries from https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8
+Read 11607 entries from https://iptv-org.github.io/iptv/index.m3u
+OK        Al Jazeera English
+OK        France 24 English
+OK        DW News
+OK        Euronews English
+OK        Sky News
+OK        TRT World
+OK        NHK World-Japan
+OK        CNA
+OK        Arirang TV
+OK        CGTN
+NOT FOUND WION
+OK        Africanews
+OK        NASA TV
+NOT FOUND ESA Web TV
+NOT FOUND CGTN Documentary
+OK        Deluxe Music
+Extra candidates: 273
+Extra test results: {"ok":149,"status 503":1,"status 400":13,"blocked for websites (no CORS)":19,"variant status 404":5,"status 404":16,"unreachable":35,"status 403":12,"not an HLS playlist":6,"status 451":3,"segment status 404":2,"segment status 403":8,"status 500":1,"variant status 403":1,"encrypted":2}
+Working channels kept: 82 {"News":15,"Docs & Science":8,"Music":15,"Australia":2,"Canada":3,"Kids":2,"France":2,"Germany":1,"Ireland":1,"Sports":7,"Spain":12,"UK":5,"USA":9}
