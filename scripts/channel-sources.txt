@@ -1,0 +1,5 @@
+# Playlists the channel robot reads. One link per line. Lines starting with # are ignored.
+# A plain link is used for the wanted-channels list AND to fill the rows with extra working channels.
+https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8
+# A link starting with "lookup:" is only searched for the names in scripts/wanted-channels.txt (it is never imported wholesale).
+lookup: https://iptv-org.github.io/iptv/index.m3u
