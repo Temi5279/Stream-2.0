@@ -1,0 +1,22 @@
+name: Update live channels
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1"
+permissions:
+  contents: write
+jobs:
+  channels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/build-channels.mjs
+      - run: |
+          git config user.name "stream-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add channels.json scripts/last-channels.txt
+          git diff --cached --quiet || (git commit -m "Update live channels" && git push)
