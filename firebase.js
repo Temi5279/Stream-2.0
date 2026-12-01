@@ -8,7 +8,7 @@ import {
 import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 // Switch to false to let anyone use the app without signing in (handy for testing).
-export const REQUIRE_LOGIN = true;
+export const REQUIRE_LOGIN = false;
 
 const firebaseConfig = {
   apiKey: "AIzaSyBfkqkhk0z8xuritMgzf4Bhf_N2Na-Co-Y",
