@@ -1,29 +1,31 @@
 # Channels we want, by name. The robot looks each one up in the playlists, tests the stream the way a browser would,
 # and adds the first one that really works. Names it cannot find or that fail the test are listed in scripts/last-channels.txt.
-# Format:  Display name | other names it may be listed under
+# Format:  Display name | other names it may be listed under   [english]
+#   [english]  the stream must say English (Al Jazeera and France 24 also have Arabic and French channels)
+#   [any]      any language is fine (for music)
 # Lines starting with ## set the row (category). Lines starting with a single # are switched off.
 
 ## News
-Al Jazeera English | Al Jazeera
-France 24 English | France 24 | France24
-DW News | DW English | DW
-Euronews English | Euronews
+Al Jazeera English [english]
+France 24 English | France24 English [english]
+DW News | DW English [english]
+Euronews English [english]
 Sky News
 TRT World
 NHK World-Japan | NHK World
 CNA | CNA International | Channel NewsAsia
 Arirang TV | Arirang
-CGTN | CGTN English
+CGTN English | CGTN [english]
 WION
-Africanews | Africanews English
+Africanews English | Africanews [english]
 
 ## Docs & Science
 NASA TV | NASA TV Public | NASA Live
 ESA Web TV | ESA TV
-CGTN Documentary
+CGTN Documentary [english]
 
 ## Music
-Deluxe Music
+Deluxe Music [any]
 
 # ---------------------------------------------------------------------------------------------------------------
 # Switched off on purpose. Turn one on by removing the # at the start of its line, but read this first:
