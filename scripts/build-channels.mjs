@@ -5,10 +5,14 @@
 import fs from "node:fs";
 
 const ORIGIN = "https://watchstream.app";
-const COUNTRIES = ["USA", "UK", "Canada", "Australia", "Ireland", "Germany", "France", "Spain"];
+const COUNTRIES = ["USA", "UK", "Canada", "Australia", "Ireland"];   // English-speaking rows only
 const MAX_PER_CAT = 15, MAX_TOTAL = 150, TRIES = 6;
 const BLOCK = ["pluto.tv", "wurl.com", "samsung", "amagi", "warnermediacdn", "tntendirect", "bozztv", "mjh.nz", "iptvcat", "data-stream", "dai.google", "youtube", "youtu.be", "twitch.tv"];
 const SYMBOLS = /[ⓎⒼⓈⒹ]/;
+// Language checks: keep English channels only
+const NON_EN = /\b(arabic|arabia|arabe|fran[cç]ais|francais|french|espa[nñ]ol|espanol|spanish|deutsch|german|portugu[eê]s|portuguese|russian|turkish|t[uü]rk[cç]e|hindi|urdu|persian|farsi|italiano|italian|chinese|mandarin|korean|japanese|indonesia|swahili)\b|[\u0600-\u06FF\u0400-\u04FF\u4e00-\u9fff]/i;
+const EN_GROUPS = /^(USA|UK|Canada|Australia|Ireland|New Zealand)$|\(EN\)|English/i;
+const isEnglish = (c) => /\benglish\b|\beng\b/i.test(c.rawName) || /\beng(lish)?\b/i.test(c.lang) || /english/i.test(c.group);
 
 const log = [];
 const say = (s) => { console.log(s); log.push(s); };
@@ -23,7 +27,7 @@ function parse(text, rank) {
     let j = i + 1, needsHeaders = false;
     while (j < ls.length && ls[j].startsWith("#")) { if (/^#EXT(VLCOPT|HTTP)/.test(ls[j])) needsHeaders = true; j++; }
     const rawName = ls[i].split(",").pop().trim();
-    out.push({ rawName, name: rawName.replace(/[ⓎⒼⓈⒹ]/g, "").replace(/\s+/g, " ").trim(), group: attrs["group-title"] || "", logo: attrs["tvg-logo"] || "", tvg: attrs["tvg-id"] || "", url: ls[j] || "", needsHeaders, rank });
+    out.push({ rawName, name: rawName.replace(/[ⓎⒼⓈⒹ]/g, "").replace(/\s+/g, " ").trim(), group: attrs["group-title"] || "", logo: attrs["tvg-logo"] || "", tvg: attrs["tvg-id"] || "", lang: attrs["tvg-language"] || "", url: ls[j] || "", needsHeaders, rank });
   }
   return out;
 }
@@ -93,8 +97,14 @@ for (const l of lines("scripts/wanted-channels.txt")) {
   if (!l) continue;
   if (l.startsWith("##")) { section = l.replace(/^#+\s*/, ""); continue; }
   if (l.startsWith("#")) continue;
-  const names = l.split("|").map((s) => s.trim()).filter(Boolean), display = names[0], keys = names.map(norm);
-  const cands = pool.filter((c) => { const n = norm(c.name); return keys.some((k) => n === k || n.startsWith(k + " ")); });
+  let mark = ""; const line = l.replace(/\[(english|any)\]\s*$/i, (m, g) => { mark = g.toLowerCase(); return ""; });
+  const names = line.split("|").map((s) => s.trim()).filter(Boolean), display = names[0], keys = names.map(norm);
+  const cands = pool.filter((c) => {
+    const n = norm(c.name);
+    if (!keys.some((k) => n === k || n.startsWith(k + " "))) return false;
+    if (mark === "any") return true;
+    return !NON_EN.test(c.name) && (mark !== "english" || isEnglish(c));
+  });
   let done = false, why = [];
   for (const c of cands.slice(0, TRIES)) {
     const r = await testStream(c.url);
@@ -110,7 +120,7 @@ for (const l of lines("scripts/wanted-channels.txt")) {
 
 // ---------- 2. fill the rows with extra working channels ----------
 const cands = [], seen = new Set();
-for (const c of generic.filter(usable).sort((a, b) => a.rank - b.rank)) {
+for (const c of generic.filter(usable).filter((c) => EN_GROUPS.test(c.group) && !NON_EN.test(c.name)).sort((a, b) => a.rank - b.rank)) {
   const cat = category(c); if (!cat || usedNames.has(norm(c.name))) continue;
   const key = c.name.toLowerCase() + "|" + c.url; if (seen.has(key)) continue; seen.add(key);
   cands.push(Object.assign(c, { cat }));
