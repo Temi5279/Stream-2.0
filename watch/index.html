@@ -10,6 +10,59 @@
   <script>document.documentElement.classList.add("auth-wait");try{if(localStorage.getItem("stream-kids")==="1")document.documentElement.classList.add("kids")}catch(e){}setTimeout(function(){document.documentElement.classList.remove("auth-wait")},6000)</script>
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" href="../icons/icon-192.png" type="image/png" sizes="192x192">
+  <style>
+    .q-wrap {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
+      z-index: 40;
+      font-family: inherit;
+    }
+    .q-btn {
+      background: rgba(18, 18, 22, 0.82);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+    .q-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 128px;
+      background: rgba(18, 18, 22, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 4px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+    .q-menu.open { display: block; }
+    .q-opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: #eee;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .q-opt:hover { background: rgba(255, 255, 255, 0.1); }
+    .q-opt.active {
+      background: rgba(255, 255, 255, 0.18);
+      font-weight: 700;
+      color: #fff;
+    }
+  </style>
 </head>
 <body class="watch">
   <div id="p"></div>
@@ -20,13 +73,178 @@
   <script>
   (function () {
     var id = new URLSearchParams(location.search).get("id"), curFilm = null;
-    var pl = Player.mount(document.getElementById("p"), {
+    var mountEl = document.getElementById("p");
+    var pl = Player.mount(mountEl, {
       full: true, fullscreenOnPlay: true, keys: true,
       back: "../movie/?id=" + encodeURIComponent(id || ""),
       onProgress: function (t, d) { Stream.save(id, t, d); },
       report: function () { Stream.reportDialog(curFilm ? curFilm.title : "this film", "Film: " + (curFilm ? curFilm.title : "") + "\nID: " + id); }
     });
     if (!id) { pl.say("No movie selected."); return; }
+
+    var base = "https://archive.org/download/" + encodeURIComponent(id) + "/";
+
+    function fileUrl(name) {
+      if (/^https?:\/\//i.test(name)) return name;
+      return base + String(name).replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");
+    }
+
+    function detectHeight(f) {
+      var h = parseInt(f.height, 10);
+      if (!isNaN(h) && h > 0) return h;
+      var text = ((f.name || "") + " " + (f.format || "")).toLowerCase();
+      var m = text.match(/(?:^|[^0-9])(2160|1440|1080|720|480|360|240|144)p?(?:[^0-9]|$)/);
+      if (m) return parseInt(m[1], 10);
+      if (/4k|uhd/.test(text)) return 2160;
+      if (/512kb|ia_orig|mpeg4/.test(text) && f.source === "derivative") return 360;
+      return 0;
+    }
+
+    function buildQualityList(movie, metaFiles) {
+      var list = [];
+      var seen = {};
+
+      function addItem(label, rank, url) {
+        if (!url || seen[url]) return;
+        seen[url] = true;
+        list.push({ label: label, rank: rank, url: url });
+      }
+
+      if (Array.isArray(movie.qualities)) {
+        movie.qualities.forEach(function (q) {
+          if (!q || !q.url) return;
+          var r = parseInt(q.height || q.label, 10) || 500;
+          addItem(q.label || (r + "p"), r, fileUrl(q.url));
+        });
+      }
+
+      var vids = (metaFiles || []).filter(function (f) {
+        return /\.(mp4|m4v|webm)$/i.test(f.name || "") && +f.size > 15e6 && !/sample|trailer/i.test(f.name || "");
+      });
+
+      vids.forEach(function (f) {
+        var h = detectHeight(f);
+        var sizeMb = (+f.size || 0) / 1e6;
+        var rank = h > 0 ? h : Math.min(2160, Math.max(144, Math.round(sizeMb / 2)));
+        var label = h > 0 ? (h + "p") : (f.source === "derivative" ? "SD" : "HD");
+        addItem(label, rank, fileUrl(f.name));
+      });
+
+      if (!list.length && movie.file) {
+        addItem("Default", 720, fileUrl(movie.file));
+      }
+
+      list.sort(function (a, b) { return a.rank - b.rank; });
+
+      // Deduplicate identical quality labels by keeping the cleaner/larger file for that label
+      var byLabel = {};
+      list.forEach(function (item) {
+        byLabel[item.label] = item;
+      });
+      var finalQualities = Object.keys(byLabel).map(function (k) { return byLabel[k]; });
+      finalQualities.sort(function (a, b) { return a.rank - b.rank; });
+      return finalQualities;
+    }
+
+    function createQualityUI(qualities, initialUrl, startTime) {
+      if (!qualities || qualities.length <= 1) return;
+
+      var wrap = document.createElement("div");
+      wrap.className = "q-wrap";
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "q-btn";
+
+      var menu = document.createElement("div");
+      menu.className = "q-menu";
+
+      var selectedMode = "auto";
+      var activeUrl = initialUrl;
+
+      function highestQuality() {
+        return qualities[qualities.length - 1];
+      }
+
+      function pickAutoQuality() {
+        var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        var dl = conn && typeof conn.downlink === "number" ? conn.downlink : null;
+        if (dl === null) return highestQuality();
+        var target = dl < 1.2 ? 240 : dl < 2.5 ? 360 : dl < 5 ? 480 : dl < 10 ? 720 : 1080;
+        var chosen = qualities[0];
+        for (var i = 0; i < qualities.length; i++) {
+          if (qualities[i].rank <= target) chosen = qualities[i];
+        }
+        return chosen;
+      }
+
+      function applyUrl(nextUrl, resumeAt) {
+        var wasPlaying = pl.video && !pl.video.paused;
+        var pos = typeof resumeAt === "number" ? resumeAt : (pl.video ? pl.video.currentTime || 0 : 0);
+        activeUrl = nextUrl;
+        pl.load(nextUrl, pos);
+        if (pl.video && pos > 0) {
+          var onLoaded = function () {
+            pl.video.removeEventListener("loadedmetadata", onLoaded);
+            try { pl.video.currentTime = pos; } catch (e) {}
+            if (wasPlaying) pl.video.play().catch(function () {});
+          };
+          pl.video.addEventListener("loadedmetadata", onLoaded);
+        }
+      }
+
+      function renderOptions() {
+        menu.innerHTML = "";
+        var autoItem = { label: "Auto", rank: 0, url: null };
+        var entries = [autoItem].concat(qualities);
+
+        var currentResolved = selectedMode === "auto" ? pickAutoQuality() : null;
+        btn.textContent = selectedMode === "auto"
+          ? ("Auto (" + currentResolved.label + ")")
+          : selectedMode;
+
+        entries.forEach(function (entry) {
+          var opt = document.createElement("button");
+          opt.type = "button";
+          var isSelected = (selectedMode === "auto" && entry.label === "Auto") ||
+                           (selectedMode !== "auto" && entry.label === selectedMode);
+          opt.className = "q-opt" + (isSelected ? " active" : "");
+          opt.textContent = entry.label === "Auto"
+            ? "Auto (" + currentResolved.label + ")"
+            : entry.label;
+
+          opt.onclick = function (ev) {
+            ev.stopPropagation();
+            menu.classList.remove("open");
+            if (entry.label === "Auto") {
+              selectedMode = "auto";
+              var autoPick = pickAutoQuality();
+              renderOptions();
+              if (autoPick.url !== activeUrl) applyUrl(autoPick.url);
+            } else {
+              selectedMode = entry.label;
+              renderOptions();
+              if (entry.url !== activeUrl) applyUrl(entry.url);
+            }
+          };
+          menu.appendChild(opt);
+        });
+      }
+
+      btn.onclick = function (ev) {
+        ev.stopPropagation();
+        menu.classList.toggle("open");
+      };
+
+      document.addEventListener("click", function () {
+        menu.classList.remove("open");
+      });
+
+      wrap.appendChild(btn);
+      wrap.appendChild(menu);
+      mountEl.appendChild(wrap);
+      renderOptions();
+    }
 
     Stream.movies().then(function (all) {
       var m = all.filter(function (x) { return x.id === id; })[0];
@@ -48,28 +266,42 @@
         var play = document.createElement("a"); play.className = "btn sm"; play.textContent = "Play now"; play.href = Stream.watchUrl(nxt.id);
         var cl = document.createElement("button"); cl.type = "button"; cl.className = "btn sm ghost"; cl.textContent = "Close"; cl.onclick = function () { if (box.parentNode) box.parentNode.removeChild(box); };
         row.appendChild(play); row.appendChild(cl); info.appendChild(s1); info.appendChild(b); info.appendChild(row); box.appendChild(info);
-        document.getElementById("p").appendChild(box);
+        mountEl.appendChild(box);
       });
       pl.poster(Stream.thumb(id));
       var s = Stream.progress()[id], at = s && s.t > 5 && s.t < s.d - 30 ? s.t : 0;
       pl.setStart(at ? "Resume from " + Player.fmt(at) : "Tap to play");
-      if (window.StreamAds) StreamAds.attach(pl, document.getElementById("p"), { kids: Stream.isKids(), startAt: at });
+      if (window.StreamAds) StreamAds.attach(pl, mountEl, { kids: Stream.isKids(), startAt: at });
 
-      var base = "https://archive.org/download/" + encodeURIComponent(id) + "/";
       return Stream.dl.has(id).then(function (has) {
-      if (has) { pl.load(Stream.dl.url(id), at); return; }
-      if (m.file) { pl.load(base + m.file.split("/").map(encodeURIComponent).join("/"), at); return; }
+        if (has) {
+          pl.load(Stream.dl.url(id), at);
+          return;
+        }
 
-      // No file listed in movies.json: ask the Internet Archive and pick the smallest normal video
-      return fetch("https://archive.org/metadata/" + encodeURIComponent(id)).then(function (r) { return r.json(); }).then(function (meta) {
-        var vids = (meta.files || []).filter(function (f) {
-          return /\.(mp4|m4v|webm)$/i.test(f.name) && +f.size > 15e6 && !/sample|trailer/i.test(f.name);
-        }).sort(function (a, b) {
-          return (a.source === "derivative" ? 0 : 1) - (b.source === "derivative" ? 0 : 1) || +a.size - +b.size;
-        });
-        if (!vids.length) { pl.say("This film has no playable file yet."); return; }
-        pl.load(base + vids[0].name.split("/").map(encodeURIComponent).join("/"), at);
-      });
+        return fetch("https://archive.org/metadata/" + encodeURIComponent(id))
+          .then(function (r) { return r.json(); })
+          .then(function (meta) {
+            var qualities = buildQualityList(m, meta.files || []);
+            if (qualities.length) {
+              var startItem = qualities[qualities.length - 1];
+              pl.load(startItem.url, at);
+              createQualityUI(qualities, startItem.url, at);
+              return;
+            }
+            if (m.file) {
+              pl.load(fileUrl(m.file), at);
+              return;
+            }
+            pl.say("This film has no playable file yet.");
+          })
+          .catch(function () {
+            if (m.file) {
+              pl.load(fileUrl(m.file), at);
+              return;
+            }
+            pl.say("Could not load this film. Check your connection.");
+          });
       });
     }).catch(function () { pl.say("Could not load this film. Check your connection."); });
   })();
