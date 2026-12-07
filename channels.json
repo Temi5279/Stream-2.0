@@ -223,14 +223,6 @@
   "epg": "BloombergTelevision.us"
  },
  {
-  "id": "stryk-tv",
-  "name": "Stryk TV",
-  "category": "USA",
-  "src": "https://FFFFFFF110156200.tvustream.com/ryfy.m3u8",
-  "logo": "https://stryktv.com/wp-content/uploads/2021/08/StrykTV-MTS.png",
-  "epg": "StrykTV.us"
- },
- {
   "id": "cheddar",
   "name": "Cheddar",
   "category": "USA",
