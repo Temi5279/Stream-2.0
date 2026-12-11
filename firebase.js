@@ -12,7 +12,7 @@ export const REQUIRE_LOGIN = false;
 
 const firebaseConfig = {
   apiKey: "AIzaSyBfkqkhk0z8xuritMgzf4Bhf_N2Na-Co-Y",
-  authDomain: "stream-2o.firebaseapp.com",
+  authDomain: "watchstream.app",
   projectId: "stream-2o",
   storageBucket: "stream-2o.firebasestorage.app",
   messagingSenderId: "6845983758",
