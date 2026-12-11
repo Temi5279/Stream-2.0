@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#040a22">
+  <title>Admin · str▶eam</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .ad { max-width: 980px; margin: 0 auto; padding: 14px 16px 50px; }
+    .ad h1 { margin: 8px 0 4px; } .ad h2 { font-size: 1.1rem; margin: 28px 0 10px; }
+    .sub { color: var(--muted); font-size: .9rem; margin-bottom: 14px; line-height: 1.5; }
+    .grid4 { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .stat { padding: 16px; border-radius: 20px; } .stat b { display: block; font-size: 2rem; line-height: 1.1; } .stat span { color: var(--muted); font-size: .85rem; } .stat small { display: block; color: var(--muted); font-size: .75rem; margin-top: 4px; }
+    .chart { padding: 16px; border-radius: 22px; } .bars { display: flex; align-items: flex-end; gap: 6px; height: 130px; margin-top: 10px; }
+    .bars div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; min-width: 0; }
+    .bars i { display: block; width: 100%; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, #8fa6ff, #1d3fd8); min-height: 2px; } .bars i.alt { background: linear-gradient(180deg, #ffd166, #ff9f43); }
+    .bars em { font-style: normal; font-size: .65rem; color: var(--muted); margin-top: 4px; } .bars strong { font-size: .7rem; margin-bottom: 3px; }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; } th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--glass-edge); word-break: break-word; } th { color: var(--muted); font-weight: 600; }
+    .tbl { padding: 10px 14px; border-radius: 20px; overflow-x: auto; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; } .links a { padding: 10px 16px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid var(--glass-edge); text-decoration: none; font-size: .9rem; }
+    .box { max-width: 520px; margin: 40px auto; padding: 24px; border-radius: 24px; text-align: center; } .box .btn { align-self: auto; margin-top: 12px; } .box code { display: block; margin-top: 12px; padding: 10px; border-radius: 12px; background: rgba(4,10,34,.6); word-break: break-all; user-select: all; }
+  </style>
+</head>
+<body class="plain">
+<main class="ad" id="app"><div class="box glass"><p>Loading…</p></div></main>
+
+<script type="module">
+  import { auth, onAuthStateChanged, googleSignIn, signOut, db } from "../firebase.js";
+  import { collection, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+  // 1) Sign in once, open this page, and it shows your account ID.
+  // 2) Paste that ID here AND into the Firestore rules (see the instructions), then save.
+  const ADMIN_UID = "PASTE_YOUR_ADMIN_UID_HERE";
+
+  const app = document.getElementById("app");
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const esc = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const utc = (d) => d.toISOString().slice(0, 10);
+  const daysBack = (n) => { const out = []; for (let i = n - 1; i >= 0; i--) out.push(utc(new Date(Date.now() - i * 864e5))); return out; };
+
+  function box(html) { app.innerHTML = ""; const b = el("div", "box glass", html); app.appendChild(b); return b; }
+
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      const b = box("<h1>Admin</h1><p class='sub'>Sign in with your own account to continue.</p><button class='btn' id='g' type='button'>Continue with Google</button><p class='sub' style='margin-top:12px'>Signed up with email? <a href='../signin/'>Sign in here</a> and come back.</p>");
+      b.querySelector("#g").onclick = () => googleSignIn().catch(() => {});
+      return;
+    }
+    if (user.uid !== ADMIN_UID) {
+      box("<h1>Not allowed</h1><p class='sub'>This account can't open the admin page. If this is your own account and you are setting it up, copy the ID below into the page and the rules.</p><code>" + esc(user.uid) + "</code><button class='btn ghost' id='o' type='button'>Sign out</button>")
+        .querySelector("#o").onclick = () => signOut(auth);
+      return;
+    }
+    load(user);
+  });
+
+  async function load(user) {
+    box("<p>Loading your numbers…</p>");
+    try {
+      const [us, st, movies, chans, ads] = await Promise.all([
+        getDocs(collection(db, "users")), getDocs(collection(db, "stats")),
+        fetch("../movies.json?t=" + Date.now()).then((r) => r.json()).catch(() => []),
+        fetch("../channels.json?t=" + Date.now()).then((r) => r.json()).catch(() => []),
+        fetch("../ads.json?t=" + Date.now()).then((r) => r.json()).catch(() => [])
+      ]);
+      render(user, us, st, movies, chans, ads);
+    } catch (e) {
+      box("<h1>Can't read the data</h1><p class='sub'>The Firestore rules probably haven't been updated yet, or the ID in this page doesn't match the one in the rules.</p><code>" + esc(e.code || e.message) + "</code>");
+    }
+  }
+
+  function render(user, us, st, movies, chans, ads) {
+    const users = []; us.forEach((d) => users.push(Object.assign({ id: d.id }, d.data())));
+    const stats = {}; st.forEach((d) => { stats[d.id] = d.data(); });
+    const today = utc(new Date()), d14 = daysBack(14), d7 = d14.slice(-7), d30 = daysBack(30);
+    const joinedDay = (u) => { const j = u.joined || u.createdAt; return j ? String(j).slice(0, 10) : null; };
+    const newBy = {}; let noDate = 0;
+    users.forEach((u) => { const j = joinedDay(u); if (!j) noDate++; else newBy[j] = (newBy[j] || 0) + 1; });
+    const sum = (arr, f) => arr.reduce((a, d) => a + (f(d) || 0), 0);
+    const newToday = newBy[today] || 0, new7 = sum(d7, (d) => newBy[d]), new30 = sum(d30, (d) => newBy[d]);
+    const active = (days) => users.filter((u) => u.lastSeen && days.indexOf(u.lastSeen) > -1).length;
+    const sess = (d) => (stats[d] && stats[d].sessions) || 0, signed = (d) => (stats[d] && stats[d].signedIn) || 0;
+
+    app.innerHTML = "";
+    app.appendChild(el("div", "", "<h1>Admin</h1><p class='sub'>Signed in as " + esc(user.email || user.uid) + ". Dates are in UTC. <button class='linkbtn' id='r' type='button'>Refresh</button> · <button class='linkbtn' id='o' type='button'>Sign out</button></p>"));
+    app.querySelector("#r").onclick = () => load(user); app.querySelector("#o").onclick = () => signOut(auth);
+
+    const stat = (v, label, note) => "<div class='stat glass'><b>" + v + "</b><span>" + label + "</span>" + (note ? "<small>" + note + "</small>" : "") + "</div>";
+    app.appendChild(el("div", "grid4",
+      stat(users.length, "Total members") + stat(newToday, "New today") + stat(new7, "New in 7 days") + stat(new30, "New in 30 days") +
+      stat(active([today]), "Members seen today") + stat(active(d7), "Members seen in 7 days") +
+      stat(sess(today), "Visits today", "all visitors") + stat(sum(d7, sess), "Visits in 7 days")));
+    if (noDate) app.appendChild(el("p", "sub", "<br>" + noDate + " member(s) have no join date yet. It fills in the next time they open stream."));
+
+    function chart(title, key, cls) {
+      const vals = d14.map(key), max = Math.max.apply(null, vals.concat(1));
+      const c = el("div", "chart glass", "<b>" + title + "</b>");
+      const bars = el("div", "bars");
+      d14.forEach((d, i) => { bars.appendChild(el("div", "", "<strong>" + (vals[i] || "") + "</strong><i class='" + (cls || "") + "' style='height:" + Math.max(2, vals[i] / max * 100) + "%'></i><em>" + d.slice(8) + "</em>")); });
+      c.appendChild(bars); return c;
+    }
+    app.appendChild(el("h2", "", "Last 14 days"));
+    app.appendChild(chart("New members per day", (d) => newBy[d] || 0));
+    app.appendChild(el("div", "", "<br>"));
+    app.appendChild(chart("Visits per day", sess, "alt"));
+
+    app.appendChild(el("h2", "", "Day by day"));
+    let rows = "<tr><th>Date</th><th>New members</th><th>Visits</th><th>Signed-in visits</th></tr>";
+    d14.slice().reverse().forEach((d) => { rows += "<tr><td>" + d + "</td><td>" + (newBy[d] || 0) + "</td><td>" + sess(d) + "</td><td>" + (sess(d) ? Math.round(signed(d) / sess(d) * 100) + "%" : "-") + "</td></tr>"; });
+    app.appendChild(el("div", "tbl glass", "<table>" + rows + "</table>"));
+
+    app.appendChild(el("h2", "", "Latest members"));
+    const latest = users.filter(joinedDay).sort((a, b) => String(b.joined || b.createdAt).localeCompare(String(a.joined || a.createdAt))).slice(0, 10);
+    let lr = "<tr><th>Name</th><th>Email</th><th>Joined</th></tr>";
+    latest.forEach((u) => { lr += "<tr><td>" + esc(u.name || "-") + "</td><td>" + esc(u.email || "-") + "</td><td>" + esc(joinedDay(u)) + "</td></tr>"; });
+    app.appendChild(el("div", "tbl glass", latest.length ? "<table>" + lr + "</table>" : "<p class='sub'>No join dates yet.</p>"));
+
+    const today10 = today;
+    const adsOn = ads.filter((a) => (!a.start || today10 >= a.start) && (!a.end || today10 <= a.end)).length;
+    app.appendChild(el("h2", "", "Content"));
+    app.appendChild(el("div", "grid4", stat(movies.length, "Films") + stat(chans.length, "Live channels") + stat(adsOn, "Ads running now")));
+
+    app.appendChild(el("h2", "", "More numbers (open these)"));
+    app.appendChild(el("p", "sub", "Page views, countries, devices and where visitors came from are not counted here. Cloudflare and Google show them."));
+    app.appendChild(el("div", "links",
+      "<a href='https://dash.cloudflare.com/' target='_blank' rel='noopener'>Cloudflare Analytics</a><a href='https://analytics.google.com/' target='_blank' rel='noopener'>Google Analytics</a><a href='https://console.firebase.google.com/project/stream-2o/authentication/users' target='_blank' rel='noopener'>Firebase users</a><a href='https://dashboard.paystack.com/' target='_blank' rel='noopener'>Paystack</a><a href='https://github.com/' target='_blank' rel='noopener'>GitHub</a>"));
+    app.appendChild(el("p", "sub", "<br>A visit is one session in one browser tab, counted once. It includes your own visits, and some bots, so treat it as a guide, not an exact count of people."));
+  }
+</script>
+</body>
+</html>
