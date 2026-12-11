@@ -28,12 +28,8 @@
 <main class="ad" id="app"><div class="box glass"><p>Loading…</p></div></main>
 
 <script type="module">
-  import { auth, onAuthStateChanged, googleSignIn, signOut, db } from "../firebase.js";
+  import { auth, onAuthStateChanged, signOut, db } from "../firebase.js";
   import { collection, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-  // 1) Sign in once, open this page, and it shows your account ID.
-  // 2) Paste that ID here AND into the Firestore rules (see the instructions), then save.
-  const ADMIN_UID = "k5pDZk06Js09BxdbbHsU095fXP12";
 
   const app = document.getElementById("app");
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -43,18 +39,11 @@
 
   function box(html) { app.innerHTML = ""; const b = el("div", "box glass", html); app.appendChild(b); return b; }
 
+  let loadedOnce = false;
   onAuthStateChanged(auth, (user) => {
-    if (!user) {
-      const b = box("<h1>Admin</h1><p class='sub'>Sign in with your own account to continue.</p><button class='btn' id='g' type='button'>Continue with Google</button><p class='sub' style='margin-top:12px'>Signed up with email? <a href='../signin/'>Sign in here</a> and come back.</p>");
-      b.querySelector("#g").onclick = () => googleSignIn().catch(() => {});
-      return;
-    }
-    if (user.uid !== ADMIN_UID) {
-      box("<h1>Not allowed</h1><p class='sub'>This account can't open the admin page. If this is your own account and you are setting it up, copy the ID below into the page and the rules.</p><code>" + esc(user.uid) + "</code><button class='btn ghost' id='o' type='button'>Sign out</button>")
-        .querySelector("#o").onclick = () => signOut(auth);
-      return;
-    }
-    load(user);
+    if (loadedOnce) return;
+    loadedOnce = true;
+    load(user || { email: "Open Admin" });
   });
 
   async function load(user) {
@@ -68,7 +57,7 @@
       ]);
       render(user, us, st, movies, chans, ads);
     } catch (e) {
-      box("<h1>Can't read the data</h1><p class='sub'>The Firestore rules probably haven't been updated yet, or the ID in this page doesn't match the one in the rules.</p><code>" + esc(e.code || e.message) + "</code>");
+      box("<h1>Can't read the data</h1><p class='sub'>The Firestore rules probably haven't been updated yet.</p><code>" + esc(e.code || e.message) + "</code>");
     }
   }
 
@@ -85,8 +74,9 @@
     const sess = (d) => (stats[d] && stats[d].sessions) || 0, signed = (d) => (stats[d] && stats[d].signedIn) || 0;
 
     app.innerHTML = "";
-    app.appendChild(el("div", "", "<h1>Admin</h1><p class='sub'>Signed in as " + esc(user.email || user.uid) + ". Dates are in UTC. <button class='linkbtn' id='r' type='button'>Refresh</button> · <button class='linkbtn' id='o' type='button'>Sign out</button></p>"));
-    app.querySelector("#r").onclick = () => load(user); app.querySelector("#o").onclick = () => signOut(auth);
+    app.appendChild(el("div", "", "<h1>Admin</h1><p class='sub'>Viewing as " + esc((user && (user.email || user.uid)) || "Open Admin") + ". Dates are in UTC. <button class='linkbtn' id='r' type='button'>Refresh</button> · <button class='linkbtn' id='o' type='button'>Sign out</button></p>"));
+    app.querySelector("#r").onclick = () => load(user);
+    app.querySelector("#o").onclick = () => signOut(auth).catch(() => {});
 
     const stat = (v, label, note) => "<div class='stat glass'><b>" + v + "</b><span>" + label + "</span>" + (note ? "<small>" + note + "</small>" : "") + "</div>";
     app.appendChild(el("div", "grid4",
