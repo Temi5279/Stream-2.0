@@ -58,7 +58,10 @@
     <section class="set-sec hide-kids">
       <h2>Notifications</h2>
       <p class="empty" id="notifStatus">Get alerts when new movies or live channels are added.</p>
-      <div class="acct-row"><button class="btn" type="button" id="notifBtn">Enable push notifications</button></div>
+      <div class="acct-row">
+        <button class="btn" type="button" id="notifBtn">Enable push notifications</button>
+        <button class="btn ghost" type="button" id="copyTokenBtn" hidden>Copy test token</button>
+      </div>
     </section>
 
     <section class="set-sec hide-kids" id="privsec" hidden>
@@ -87,7 +90,25 @@
     import { requestNotificationToken } from "../firebase.js";
     var VAPID_KEY = "BDPQ_Ch0U_oREf9adfqEmc1R5BIG4mbtYvYKmKknIWTmDvgvy9yo37cibajYaldI7hC_83zjuhYjmkEaqydpzmU";
     var notifBtn = document.getElementById("notifBtn");
+    var copyTokenBtn = document.getElementById("copyTokenBtn");
     var notifStatus = document.getElementById("notifStatus");
+    var currentToken = "";
+
+    async function loadToken() {
+      try {
+        var token = await requestNotificationToken(VAPID_KEY);
+        if (token) {
+          currentToken = token;
+          notifStatus.textContent = "Push notifications are enabled on this device.";
+          notifBtn.hidden = true;
+          copyTokenBtn.hidden = false;
+        } else {
+          notifStatus.textContent = "Permission granted, but token failed. Check that /firebase-messaging-sw.js exists.";
+        }
+      } catch (err) {
+        notifStatus.textContent = "Error: " + (err && err.message ? err.message : err);
+      }
+    }
 
     function syncNotifUI() {
       if (!("Notification" in window) || !("serviceWorker" in navigator)) {
@@ -96,8 +117,9 @@
         return;
       }
       if (Notification.permission === "granted") {
-        notifStatus.textContent = "Push notifications are enabled on this device.";
+        notifStatus.textContent = "Checking device token...";
         notifBtn.hidden = true;
+        loadToken();
       } else if (Notification.permission === "denied") {
         notifStatus.textContent = "Notifications are blocked in your browser settings for watchstream.app.";
         notifBtn.hidden = true;
@@ -110,23 +132,23 @@
       notifBtn.addEventListener("click", async function () {
         notifBtn.disabled = true;
         notifBtn.textContent = "Enabling...";
-        try {
-          var token = await requestNotificationToken(VAPID_KEY);
-          if (token) {
-            notifStatus.textContent = "Push notifications are enabled on this device.";
-            notifBtn.hidden = true;
-            if (window.Stream && Stream.toast) Stream.toast("Notifications enabled");
-          } else {
-            syncNotifUI();
-            notifBtn.disabled = false;
-            notifBtn.textContent = "Enable push notifications";
-          }
-        } catch (err) {
-          console.warn("Notification setup error:", err);
+        await loadToken();
+        if (!currentToken) {
           notifBtn.disabled = false;
           notifBtn.textContent = "Enable push notifications";
-          if (window.Stream && Stream.toast) Stream.toast("Could not enable notifications");
+        } else if (window.Stream && Stream.toast) {
+          Stream.toast("Notifications enabled");
         }
+      });
+    }
+
+    if (copyTokenBtn) {
+      copyTokenBtn.addEventListener("click", function () {
+        if (!currentToken) return;
+        navigator.clipboard.writeText(currentToken).then(function () {
+          if (window.Stream && Stream.toast) Stream.toast("Token copied!");
+          else alert("Token copied!");
+        });
       });
     }
   </script>
