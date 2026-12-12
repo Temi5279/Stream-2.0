@@ -57,7 +57,8 @@
 
     <section class="set-sec hide-kids">
       <h2>Notifications</h2>
-      <p class="empty">Push notifications are coming soon.</p>
+      <p class="empty" id="notifStatus">Get alerts when new movies or live channels are added.</p>
+      <div class="acct-row"><button class="btn" type="button" id="notifBtn">Enable push notifications</button></div>
     </section>
 
     <section class="set-sec hide-kids" id="privsec" hidden>
@@ -82,6 +83,53 @@
   </main>
 
   <script src="../app.js"></script>
+  <script type="module">
+    import { requestNotificationToken } from "../firebase.js";
+    var VAPID_KEY = "BDPQ_Ch0U_oREf9adfqEmc1R5BIG4mbtYvYKmKknIWTmDvgvy9yo37cibajYaldI7hC_83zjuhYjmkEaqydpzmU";
+    var notifBtn = document.getElementById("notifBtn");
+    var notifStatus = document.getElementById("notifStatus");
+
+    function syncNotifUI() {
+      if (!("Notification" in window) || !("serviceWorker" in navigator)) {
+        notifStatus.textContent = "Push notifications aren't supported on this browser.";
+        notifBtn.hidden = true;
+        return;
+      }
+      if (Notification.permission === "granted") {
+        notifStatus.textContent = "Push notifications are enabled on this device.";
+        notifBtn.hidden = true;
+      } else if (Notification.permission === "denied") {
+        notifStatus.textContent = "Notifications are blocked in your browser settings for watchstream.app.";
+        notifBtn.hidden = true;
+      }
+    }
+
+    syncNotifUI();
+
+    if (notifBtn) {
+      notifBtn.addEventListener("click", async function () {
+        notifBtn.disabled = true;
+        notifBtn.textContent = "Enabling...";
+        try {
+          var token = await requestNotificationToken(VAPID_KEY);
+          if (token) {
+            notifStatus.textContent = "Push notifications are enabled on this device.";
+            notifBtn.hidden = true;
+            if (window.Stream && Stream.toast) Stream.toast("Notifications enabled");
+          } else {
+            syncNotifUI();
+            notifBtn.disabled = false;
+            notifBtn.textContent = "Enable push notifications";
+          }
+        } catch (err) {
+          console.warn("Notification setup error:", err);
+          notifBtn.disabled = false;
+          notifBtn.textContent = "Enable push notifications";
+          if (window.Stream && Stream.toast) Stream.toast("Could not enable notifications");
+        }
+      });
+    }
+  </script>
   <script>
   Stream.whenUser(function () {
     var P = Stream.profiles, cur = P.active(), $ = function (id) { return document.getElementById(id); };
