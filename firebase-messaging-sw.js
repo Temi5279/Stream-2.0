@@ -14,12 +14,16 @@ const messaging = firebase.messaging();
 
 messaging.onBackgroundMessage((payload) => {
   const title = payload.notification?.title || "WatchStream";
+  const targetUrl =
+    payload.data?.url ||
+    payload.data?.link ||
+    payload.fcmOptions?.link ||
+    "https://watchstream.app";
+
   const options = {
     body: payload.notification?.body || "New update on WatchStream.",
     icon: payload.notification?.icon || "/icon-192.png",
-    data: {
-      url: payload.fcmOptions?.link || "https://watchstream.app"
-    }
+    data: { url: targetUrl }
   };
 
   self.registration.showNotification(title, options);
@@ -32,8 +36,12 @@ self.addEventListener("notificationclick", (event) => {
   event.waitUntil(
     clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
       for (const client of clientList) {
-        if (client.url.startsWith("https://watchstream.app") && "focus" in client) {
-          return client.focus();
+        if ("focus" in client) {
+          client.focus();
+          if ("navigate" in client && client.url !== targetUrl) {
+            return client.navigate(targetUrl);
+          }
+          return;
         }
       }
       if (clients.openWindow) {
