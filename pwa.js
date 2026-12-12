@@ -57,4 +57,36 @@
     btn.hidden = true;
     try { if (window.gtag) window.gtag("event", "pwa_install"); } catch (e) {}
   });
+
+  // Push notifications opt-in button (0 Firestore reads/writes)
+  var VAPID_KEY = "BDPQ_Ch0U_oREf9adfqEmc1R5BIG4mbtYvYKmKknIWTmDvgvy9yo37cibajYaldI7hC_83zjuhYjmkEaqydpzmU";
+  if ("Notification" in window && "serviceWorker" in navigator && Notification.permission === "default") {
+    var notifyBtn = document.createElement("button");
+    notifyBtn.className = "install-btn glass";
+    notifyBtn.textContent = "Notify me";
+    notifyBtn.style.bottom = "4.25rem";
+
+    document.addEventListener("DOMContentLoaded", function () {
+      document.body.appendChild(notifyBtn);
+    });
+
+    notifyBtn.addEventListener("click", async function () {
+      notifyBtn.disabled = true;
+      notifyBtn.textContent = "Enabling...";
+      try {
+        var mod = await import(new URL("firebase.js", base).href);
+        var token = await mod.requestNotificationToken(VAPID_KEY);
+        if (token) {
+          notifyBtn.textContent = "Notifications on!";
+          setTimeout(function () { notifyBtn.hidden = true; }, 1800);
+        } else {
+          notifyBtn.hidden = true;
+        }
+      } catch (err) {
+        console.warn("Notification setup error:", err);
+        notifyBtn.disabled = false;
+        notifyBtn.textContent = "Notify me";
+      }
+    });
+  }
 })();
