@@ -6,6 +6,7 @@ import {
   deleteUser, reauthenticateWithPopup, reauthenticateWithCredential, EmailAuthProvider
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getMessaging, getToken } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging.js";
 
 // Switch to false to let anyone use the app without signing in (handy for testing).
 export const REQUIRE_LOGIN = false;
@@ -23,8 +24,24 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
+export const messaging = getMessaging(app);
 export { onAuthStateChanged, signOut, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, updateProfile,
   deleteUser, reauthenticateWithPopup, reauthenticateWithCredential, EmailAuthProvider, GoogleAuthProvider, doc, setDoc, getDoc, updateDoc, deleteDoc };
+
+export async function requestNotificationToken(vapidKey) {
+  if (!("Notification" in window) || !("serviceWorker" in navigator)) {
+    return null;
+  }
+  const permission = await Notification.requestPermission();
+  if (permission !== "granted") {
+    return null;
+  }
+  const swReg = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
+  return await getToken(messaging, {
+    vapidKey,
+    serviceWorkerRegistration: swReg
+  });
+}
 
 // Saves name, email and date of birth in Firestore. Sign-in still works if this fails.
 export async function saveProfile(user, extra) {
