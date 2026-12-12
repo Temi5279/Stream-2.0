@@ -3,7 +3,7 @@ importScripts("https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-com
 
 firebase.initializeApp({
   apiKey: "AIzaSyBfkqkhk0z8xuritMgzf4Bhf_N2Na-Co-Y",
-  authDomain: "stream-2o.firebaseapp.com",
+  authDomain: "auth.watchstream.app",
   projectId: "stream-2o",
   storageBucket: "stream-2o.firebasestorage.app",
   messagingSenderId: "6845983758",
