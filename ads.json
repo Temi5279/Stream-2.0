@@ -47,5 +47,31 @@
     "start": "2026-11-01",
     "end": "2026-12-31",
     "where": ["home", "discover"]
+  },
+{
+    "type": "banner",
+    "id": "example-card-4",
+    "name": "Can't Find Your Movie",
+    "headline": "get your movie on stream now by requesting it",
+    "cta": "Come now",
+    "color1": "#1d3fd8",
+    "color2": "#7b2ff7",
+    "link": "https://watchstream.app/help",
+    "start": "2026-11-01",
+    "end": "2026-12-31",
+    "where": ["home", "discover"]
+  },
+{
+    "type": "banner",
+    "id": "example-card-5",
+    "name": "FIFA+",
+    "headline": "more sports more action more FIFA",
+    "cta": "Coming January",
+    "color1": "#1d3fd8",
+    "color2": "#7b2ff7",
+    "link": "https://watchstream.app/live",
+    "start": "2026-11-01",
+    "end": "2026-12-31",
+    "where": ["home", "discover"]
   }
 ]
