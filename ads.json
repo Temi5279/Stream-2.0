@@ -12,12 +12,12 @@
   {
     "type": "banner",
     "id": "example-card-1",
-    "name": "Ada's Bakery",
-    "headline": "Fresh bread every morning",
-    "cta": "Order now",
+    "name": "Stream",
+    "headline": "It's not just a dream, it's a lifestyle",
+    "cta": "watch now",
     "color1": "#ff5d8f",
     "color2": "#ffb703",
-    "link": "https://watchstream.app/advertise/",
+    "link": "https://watchstream.app/",
     "start": "2026-11-01",
     "end": "2026-12-31",
     "where": ["home", "discover"]
@@ -38,12 +38,12 @@
   {
     "type": "banner",
     "id": "example-card-3",
-    "name": "The Keyframe Awards",
-    "headline": "vote for all your faves at the keyframe awards",
-    "cta": "Advertise",
+    "name": "Quicktokengen",
+    "headline": "make password generate or read QR codes and many more free",
+    "cta": "Come now",
     "color1": "#1d3fd8",
     "color2": "#7b2ff7",
-    "link": "https://vote.keyframe-awards.com",
+    "link": "https://quicktokengen.dev",
     "start": "2026-11-01",
     "end": "2026-12-31",
     "where": ["home", "discover"]
