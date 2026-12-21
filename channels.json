@@ -112,6 +112,14 @@
   "epg": "BBCRadio1.uk"
  },
  {
+  "id": "bbc-radio-2",
+  "name": "BBC Radio 2",
+  "category": "Music",
+  "src": "https://lsn.lv/bbcradio.m3u8?station=bbc_radio_two&bitrate=320000",
+  "logo": "https://experiencersinternational.github.io/tvsetup/tvg-ico/bbcrd2-epg.png",
+  "epg": "BBCRadio2.uk"
+ },
+ {
   "id": "bbc-radio-3",
   "name": "BBC Radio 3",
   "category": "Music",
@@ -158,6 +166,13 @@
   "src": "https://lsn.lv/bbcradio.m3u8?station=bbc_radio_four_extra&bitrate=320000",
   "logo": "https://experiencersinternational.github.io/tvsetup/tvg-ico/bbcrd4x-epg.png",
   "epg": "BBCRadio4Extra.uk"
+ },
+ {
+  "id": "botflix-radioo",
+  "name": "Botflix Radioo",
+  "category": "Music",
+  "src": "https://hls.botflix.tv/radioo/index.m3u8",
+  "logo": "https://i.imgur.com/JBEM8lP.png"
  },
  {
   "id": "nasa-tv",
@@ -230,6 +245,13 @@
   "src": "https://live.gideo.video/americateve2/master.m3u8",
   "logo": "https://pbs.twimg.com/profile_images/2067373416173260801/9cUCY5wX_200x200.jpg",
   "epg": "AmericaTeVe.us"
+ },
+ {
+  "id": "botflix-tv",
+  "name": "Botflix TV",
+  "category": "USA",
+  "src": "https://hls.botflix.tv/tv/index.m3u8",
+  "logo": "https://i.imgur.com/JBEM8lP.png"
  },
  {
   "id": "tjc",
