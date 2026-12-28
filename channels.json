@@ -11,7 +11,7 @@
   "id": "france-24-english",
   "name": "France 24 English",
   "category": "News",
-  "src": "https://freem3u.xyz/api/live/play.m3u8?vid=96",
+  "src": "https://france24.lls.pbs.org/index.m3u8",
   "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_FRANCE_24/images/LOGO_HD/image.png",
   "epg": "France24.fr"
  },
@@ -59,7 +59,7 @@
   "id": "arirang-tv",
   "name": "Arirang TV",
   "category": "News",
-  "src": "https://freem3u.xyz/api/live/play.m3u8?vid=111",
+  "src": "https://amdlive-ch04-ctnd-com.akamaized.net/arirang_4ch/smil:arirang_4ch.smil/playlist.m3u8",
   "logo": "https://i.imgur.com/Asu5pE9.png",
   "epg": "ArirangTV.kr"
  },

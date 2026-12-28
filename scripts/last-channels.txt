@@ -1,7 +1,7 @@
-Last run: 2026-12-21T11:20:37.031Z
+Last run: 2026-12-28T12:39:00.702Z
 
 Read 2202 entries from https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8
-Read 11593 entries from https://iptv-org.github.io/iptv/index.m3u
+Read 11124 entries from https://iptv-org.github.io/iptv/index.m3u
 OK        Al Jazeera English
 OK        France 24 English
 NOT FOUND DW News
@@ -19,5 +19,5 @@ NOT FOUND ESA Web TV
 NOT FOUND CGTN Documentary
 OK        Deluxe Music
 Extra candidates: 70
-Extra test results: {"status 503":1,"ok":32,"status 400":5,"status 404":2,"blocked for websites (no CORS)":13,"status 403":1,"variant status 404":3,"variant status 403":1,"unreachable":10,"encrypted":1,"segments blocked (no CORS)":1}
+Extra test results: {"status 503":1,"ok":32,"status 400":5,"variant status 404":3,"status 404":2,"status 403":1,"blocked for websites (no CORS)":13,"variant status 403":1,"unreachable":10,"encrypted":1,"segments blocked (no CORS)":1}
 Working channels kept: 43 {"News":12,"Docs & Science":2,"Music":10,"Australia":2,"Canada":3,"Ireland":1,"UK":5,"USA":8}
