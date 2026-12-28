@@ -3,182 +3,182 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#040a22">
+  <meta name="theme-color" content="#070b1e">
   <title>WatchStream — Free Movies &amp; Live TV</title>
-  <meta name="description" content="Watch free public-domain movies and live TV on WatchStream. Continue as a guest, create an account, or sign in.">
+  <meta name="description" content="Watch free public-domain movies and live TV on WatchStream.">
   <meta property="og:site_name" content="WatchStream">
   <meta property="og:title" content="WatchStream — Free Movies &amp; Live TV">
-  <meta property="og:description" content="Watch free public-domain movies and live TV on WatchStream. Continue as a guest, create an account, or sign in.">
+  <meta property="og:description" content="Watch free public-domain movies and live TV on WatchStream.">
   <meta property="og:image" content="https://watchstream.app/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="stylesheet" href="./style.css">
   <link rel="icon" href="./favicon.ico" sizes="any">
-  <link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192">
-  <style>
-    .welcome { max-width: 960px; margin: 0 auto; padding: 18px 18px 36px; }
-    .w-hero {
-      padding: clamp(32px, 7vw, 62px) clamp(22px, 5vw, 48px);
-      border-radius: 30px;
-      text-align: center;
-      margin: 18px 0 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 25, 0.52);
-    }
-    .w-hero h1 { font-size: clamp(2.1rem, 7vw, 3.6rem); line-height: 1.06; letter-spacing: -0.02em; margin-bottom: 14px; }
-    .w-hero h1 span { color: var(--accent); }
-    .w-hero p { color: rgba(234, 240, 255, 0.88); max-width: 54ch; margin: 0 auto 28px; font-size: 1.06rem; line-height: 1.55; }
-    .w-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-    .w-actions .btn { padding: 14px 28px; min-width: 190px; }
-    .w-features { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-    .w-feat { padding: 20px; border-radius: 22px; }
-    .w-feat h2 { font-size: 1.05rem; margin-bottom: 6px; }
-    .w-feat p { color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
-    .w-top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
-    .dlg-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-    .dlg-tabs button { flex: 1; padding: 9px 12px; border-radius: 999px; font: inherit; font-weight: 600; color: var(--muted); background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glass-edge); cursor: pointer; }
-    .dlg-tabs button[aria-pressed="true"] { color: #fff; background: rgba(91, 125, 255, 0.36); border-color: rgba(255, 255, 255, 0.4); }
-  </style>
+  <script>
+    try {
+      if (localStorage.getItem("stream-kids") === "1") document.documentElement.classList.add("kids");
+      if (localStorage.getItem("hasVisitedWelcome") !== "true") {
+        location.replace("./welcome/");
+      }
+    } catch (e) {}
+  </script>
 </head>
-<body class="plain">
-  <header class="w-top">
-    <a class="logo" href="./" aria-label="WatchStream home">Watch<span>Stream</span></a>
-    <div class="w-top-actions">
-      <a class="btn sm ghost" href="https://plus.watchstream.app" target="_blank" rel="noopener">WatchStream Plus</a>
-      <button class="btn sm" type="button" id="topSignIn">Sign in</button>
+<body>
+  <header class="ws-header">
+    <div class="ws-header-inner">
+      <a class="logo" href="./" aria-label="WatchStream home" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}">Watch<span>Stream</span></a>
+      <nav class="ws-desktop-nav" aria-label="Main">
+        <a href="./" aria-current="page" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}">Home</a>
+        <a href="./live/">Live TV</a>
+        <a href="./downloads/">Downloads</a>
+        <a href="./discover/">Discover</a>
+        <a href="./profile/">Profile</a>
+      </nav>
+      <a class="ws-plus-link" href="https://plus.watchstream.app" target="_blank" rel="noopener">WatchStream Plus</a>
     </div>
   </header>
 
-  <main class="welcome">
-    <section class="w-hero glass">
-      <span class="hero-eyebrow">Welcome to WatchStream</span>
-      <h1>Classic films &amp; live TV, <span>free for everyone</span></h1>
-      <p>Discover hundreds of public-domain movies, build your watchlist, create family and kids profiles, and stream right in your browser.</p>
-      <div class="w-actions">
-        <button class="btn" type="button" id="guestBtn">Continue as guest</button>
-        <button class="btn ghost" type="button" id="signupBtn">Create an account</button>
-        <button class="btn ghost" type="button" id="signinBtn">Sign in</button>
+  <main>
+    <section class="hero" id="hero" style="background-image:url('/src/assets/images/watchstream_featured_backdrop_1798491882388.jpg')">
+      <div class="hero-inner">
+        <span class="hero-kicker">Featured tonight</span>
+        <h1 id="heroTitle">WatchStream Classics</h1>
+        <div class="hero-meta" id="heroMeta">Public domain cinema · Free to watch</div>
+        <p id="heroDesc">Browse curated silent films, science fiction, documentaries, and comedy classics.</p>
+        <div class="hero-actions">
+          <a class="btn" id="heroPlay" href="./discover/">Browse films</a>
+          <button class="btn ghost" type="button" id="heroInfo" hidden>Details</button>
+        </div>
       </div>
     </section>
 
-    <section class="w-features" aria-label="Highlights">
-      <div class="w-feat glass">
-        <h2>Curated Classics</h2>
-        <p>Browse silent films, sci-fi, comedy, drama, adventure, and documentaries with instant search and genre filters.</p>
+    <div id="rows"></div>
+
+    <section class="live-spotlight" style="background-image:url('/src/assets/images/watchstream_livetv_studio_1798491882933.jpg')">
+      <div>
+        <h2>Live TV, streaming now</h2>
+        <p>Tune into 43 international news, music, science, and entertainment broadcasts with our custom HLS player.</p>
       </div>
-      <div class="w-feat glass">
-        <h2>Family &amp; Kids Friendly</h2>
-        <p>Switch profiles anytime with dedicated kid-safe browsing and optional parent PIN protection.</p>
-      </div>
-      <div class="w-feat glass">
-        <h2>WatchStream Plus</h2>
-        <p>Explore more from WatchStream at <a href="https://plus.watchstream.app" target="_blank" rel="noopener">plus.watchstream.app</a>.</p>
-      </div>
+      <a class="btn" href="./live/">Open Live TV</a>
     </section>
   </main>
 
-  <div class="dlg" id="authDlg" hidden>
-    <div class="dlg-box glass" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-      <div class="dlg-tabs" role="tablist">
-        <button type="button" id="tabSignIn" aria-pressed="true">Sign in</button>
-        <button type="button" id="tabSignUp" aria-pressed="false">Create account</button>
-      </div>
-      <h2 id="authTitle">Sign in to WatchStream</h2>
-      <p id="authSub">Pick up your watchlist and profiles right where you left off.</p>
-      <form id="authForm">
-        <div class="field" id="nameField" hidden>
-          <label for="authName">Your name</label>
-          <input id="authName" type="text" maxlength="40" autocomplete="name" placeholder="Enter your name">
-        </div>
-        <div class="field">
-          <label for="authEmail">Email address</label>
-          <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
-        </div>
-        <div class="field">
-          <label for="authPass">Password</label>
-          <input id="authPass" type="password" autocomplete="current-password" minlength="4" placeholder="Enter your password" required>
-        </div>
-        <p class="msg" id="authMsg"></p>
-        <div class="dlg-row">
-          <button class="btn ghost" type="button" id="authCancel">Cancel</button>
-          <button class="btn" type="submit" id="authSubmit">Sign in</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <footer class="w-foot">
-    <nav class="w-links" aria-label="Links">
+    <nav class="w-links" aria-label="Footer">
+      <a href="./" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}">Home</a>
+      <a href="./live/">Live TV</a>
+      <a href="./downloads/">Downloads</a>
       <a href="./discover/">Discover</a>
+      <a href="./profile/">Profile</a>
       <a href="https://plus.watchstream.app" target="_blank" rel="noopener">WatchStream Plus</a>
+      <a href="./privacy/">Privacy Policy</a>
+      <a href="./terms/">Terms of Service</a>
       <a href="./cookies/">Cookie Policy</a>
+      <a href="./legal/">Legal Notice</a>
+      <a href="./help/">Help Center</a>
       <a href="./donate/">Support WatchStream</a>
       <a href="./advertise/">Advertise</a>
     </nav>
-    <div class="foot-line"></div>
-    <p>© 2026 WatchStream, operated by Temiloluwa Durojaiye. All rights reserved.</p>
+    <p>© 2026 WatchStream. All rights reserved.</p>
   </footer>
 
-  <script type="module">
-    import { signInLocal } from "./firebase.js";
+  <!-- Mobile floating bottom glass bar: STRICTLY 5 items -->
+  <nav class="nav" aria-label="Bottom navigation">
+    <ul>
+      <li><a href="./" aria-current="page" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</a></li>
+      <li><a href="./live/"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 2l4 4 4-4"/></svg>Live TV</a></li>
+      <li><a href="./downloads/"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>Downloads</a></li>
+      <li><a href="./discover/"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Discover</a></li>
+      <li><a href="./profile/"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profile</a></li>
+    </ul>
+  </nav>
 
-    const $ = (id) => document.getElementById(id);
-    let mode = "signin";
-
-    function openAuth(nextMode) {
-      mode = nextMode;
-      const isUp = mode === "signup";
-      $("tabSignIn").setAttribute("aria-pressed", String(!isUp));
-      $("tabSignUp").setAttribute("aria-pressed", String(isUp));
-      $("authTitle").textContent = isUp ? "Create your WatchStream account" : "Sign in to WatchStream";
-      $("authSub").textContent = isUp
-        ? "Create an account to keep your profiles and watchlist ready."
-        : "Pick up your watchlist and profiles right where you left off.";
-      $("nameField").hidden = !isUp;
-      $("authName").required = isUp;
-      $("authPass").autocomplete = isUp ? "new-password" : "current-password";
-      $("authSubmit").textContent = isUp ? "Create account" : "Sign in";
-      $("authMsg").textContent = "";
-      $("authDlg").hidden = false;
-      setTimeout(() => (isUp ? $("authName") : $("authEmail")).focus(), 20);
-    }
-
-    $("guestBtn").onclick = () => {
-      try { localStorage.setItem("stream-uid", "guest"); } catch {}
-      location.href = "./discover/";
-    };
-    $("signupBtn").onclick = () => openAuth("signup");
-    $("signinBtn").onclick = () => openAuth("signin");
-    $("topSignIn").onclick = () => openAuth("signin");
-    $("tabSignIn").onclick = () => openAuth("signin");
-    $("tabSignUp").onclick = () => openAuth("signup");
-    $("authCancel").onclick = () => { $("authDlg").hidden = true; };
-    $("authDlg").addEventListener("click", (e) => {
-      if (e.target === $("authDlg")) $("authDlg").hidden = true;
-    });
-
-    $("authForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = $("authEmail").value.trim();
-      const name = $("authName").value.trim();
-      if (!email) {
-        $("authMsg").textContent = "Please enter your email address.";
-        return;
+  <script src="./app.js"></script>
+  <script src="./ads.js"></script>
+  <script>
+    (function () {
+      function addRow(parent, title, list, linkHref, progMap) {
+        if (!list || !list.length) return null;
+        var sec = document.createElement("section");
+        sec.className = "row-sec";
+        var head = document.createElement("div");
+        head.className = "row-head";
+        var h2 = document.createElement("h2");
+        h2.textContent = title;
+        head.appendChild(h2);
+        if (linkHref) {
+          var a = document.createElement("a");
+          a.href = linkHref;
+          a.textContent = "See all";
+          head.appendChild(a);
+        }
+        var row = document.createElement("div");
+        row.className = "row";
+        list.forEach(function (m) {
+          var p = progMap && progMap[m.id];
+          var pct = p && p.d ? Math.min(100, Math.round((p.t / p.d) * 100)) : 0;
+          row.appendChild(Stream.card(m, pct));
+        });
+        sec.appendChild(head);
+        sec.appendChild(row);
+        parent.appendChild(sec);
+        return row;
       }
-      if (mode === "signup" && !name) {
-        $("authMsg").textContent = "Please enter your name.";
-        return;
-      }
-      $("authSubmit").disabled = true;
-      try {
-        await signInLocal({ name, email });
-        location.href = "./discover/";
-      } catch {
-        $("authMsg").textContent = "Could not complete sign in. Please try again.";
-        $("authSubmit").disabled = false;
-      }
-    });
+
+      Stream.guardOnline(function () {
+        Stream.movies().then(function (all) {
+          if (!all || !all.length) return;
+          var byId = {};
+          all.forEach(function (m) { byId[m.id] = m; });
+
+          var featured = all.find(function (m) { return m.rating && m.description && m.description.length > 40; }) ||
+                         all.find(function (m) { return m.rating; }) || all[0];
+          var hero = document.getElementById("hero");
+          var thumbUrl = Stream.thumb(featured.id);
+          var img = new Image();
+          img.onload = function () { hero.style.backgroundImage = "url(" + thumbUrl + ")"; };
+          img.src = thumbUrl;
+
+          document.getElementById("heroTitle").textContent = featured.title;
+          document.getElementById("heroMeta").textContent = [featured.year, featured.runtime, featured.genre, featured.rating ? "IMDb " + featured.rating : ""].filter(Boolean).join(" · ");
+          document.getElementById("heroDesc").textContent = featured.description || "Stream this public-domain classic free on WatchStream.";
+          var playBtn = document.getElementById("heroPlay");
+          playBtn.textContent = "Play now";
+          playBtn.href = Stream.watchUrl(featured.id);
+          var infoBtn = document.getElementById("heroInfo");
+          infoBtn.hidden = false;
+          infoBtn.onclick = function () { Stream.openMovie(featured.id); };
+
+          var rowsEl = document.getElementById("rows");
+          rowsEl.innerHTML = "";
+          var prog = Stream.progress();
+          var cont = Object.keys(prog)
+            .filter(function (id) { return byId[id] && prog[id].t > 5 && prog[id].t < prog[id].d - 30; })
+            .sort(function (a, b) { return (prog[b].ts || 0) - (prog[a].ts || 0); })
+            .map(function (id) { return byId[id]; });
+          addRow(rowsEl, "Continue watching", cont.slice(0, 14), null, prog);
+
+          var myIds = Stream.mylist.ids().filter(function (id) { return byId[id]; });
+          addRow(rowsEl, "My List", myIds.map(function (id) { return byId[id]; }).slice(0, 14));
+
+          var topRated = all.filter(function (m) { return m.rating; }).slice(0, 18);
+          var firstRow = addRow(rowsEl, "Featured classics", topRated.length ? topRated : all.slice(0, 18), "./discover/");
+
+          var genres = ["Comedy", "Sci-Fi", "Horror", "Drama", "Adventure", "Documentary"];
+          genres.forEach(function (g) {
+            var list = all.filter(function (m) { return m.genre === g; }).slice(0, 14);
+            if (list.length >= 4) addRow(rowsEl, g, list, "./discover/");
+          });
+
+          if (firstRow && window.StreamAds && !Stream.isKids()) {
+            StreamAds.placeNative("home", [{ c: firstRow, i: 4 }]);
+          }
+        });
+      });
+    })();
   </script>
   <script src="./pwa.js"></script>
+  <script type="module" src="./guard.js"></script>
 </body>
 </html>

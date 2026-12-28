@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#040a22">
+  <meta name="theme-color" content="#070b1e">
   <title>Page not found · WatchStream</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px;
-      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif; color: #eaf0ff;
-      background: radial-gradient(900px 500px at 85% -5%, rgba(29,63,216,.55), transparent 70%), radial-gradient(700px 500px at -10% 40%, rgba(91,125,255,.22), transparent 70%), #040a22; }
-    .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: .02em; margin-bottom: 26px; }
-    .logo span { color: #5b7dff; font-size: .85em; }
-    .code { font-size: clamp(4.5rem, 24vw, 8rem); font-weight: 800; line-height: 1; background: linear-gradient(180deg, #8fa6ff, #1d3fd8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif; color: #f0f4ff;
+      background: radial-gradient(960px 520px at 85% -5%, rgba(37,72,224,.38), transparent 70%), radial-gradient(700px 500px at -10% 40%, rgba(99,132,255,.16), transparent 70%), #070b1e; }
+    .logo { font-size: 1.45rem; font-weight: 800; letter-spacing: -.02em; margin-bottom: 24px; }
+    .logo span { color: #8aa4ff; }
+    .code { font-size: clamp(4.5rem, 22vw, 7.5rem); font-weight: 800; line-height: 1; background: linear-gradient(180deg, #9db4ff, #2548e0); -webkit-background-clip: text; background-clip: text; color: transparent; }
     h1 { font-size: 1.5rem; margin: 10px 0 8px; }
-    p { color: #94a3d9; max-width: 34ch; margin: 0 auto 26px; line-height: 1.5; }
+    p { color: #93a3cf; max-width: 34ch; margin: 0 auto 26px; line-height: 1.55; }
     .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .btn { display: inline-block; padding: 13px 28px; border-radius: 999px; font: inherit; font-weight: 700; color: #fff; text-decoration: none; cursor: pointer;
-      background: linear-gradient(180deg, #7f98ff, #1d3fd8); border: 1px solid rgba(255,255,255,.35); box-shadow: 0 8px 22px rgba(29,63,216,.5); }
-    .btn.ghost { background: rgba(20,40,120,.38); box-shadow: none; border-color: rgba(150,175,255,.28); }
+    .btn { display: inline-block; padding: 12px 26px; border-radius: 11px; font: inherit; font-weight: 600; color: #fff; text-decoration: none; cursor: pointer;
+      background: linear-gradient(180deg, #5d7fff, #2548e0); border: 1px solid rgba(255,255,255,.22); box-shadow: 0 8px 22px rgba(37,72,224,.35); }
+    .btn.ghost { background: rgba(255,255,255,.06); box-shadow: none; border-color: rgba(164,188,255,.26); }
     .small { margin-top: 26px; font-size: .9rem; }
-    .small a { color: #5b7dff; }
+    .small a { color: #8aa4ff; }
   </style>
   <script>
     // A shared film link (/f/<film>/) opens the film even before its preview page exists
@@ -36,7 +36,7 @@
     <h1>This page can't be found</h1>
     <p>The page you're looking for doesn't exist, or it has moved.</p>
     <div class="row">
-      <a class="btn" href="/">Go to Home</a>
+      <a class="btn" href="/" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}">Go to Home</a>
       <button class="btn ghost" type="button" onclick="history.length > 1 ? history.back() : location.href = '/'">Go back</button>
     </div>
     <p class="small"><a href="/help/">Help Center</a> · <a href="https://plus.watchstream.app" target="_blank" rel="noopener">WatchStream Plus</a></p>

@@ -3,68 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#040a22">
-  <title>Help · str▶eam</title>
+  <meta name="theme-color" content="#070b1e">
+  <title>Help Center · WatchStream</title>
   <link rel="manifest" href="../manifest.json">
-  <link rel="apple-touch-icon" href="../icons/icon-192.png">
   <link rel="stylesheet" href="../style.css">
   <link rel="icon" href="../favicon.ico" sizes="any">
-  <link rel="icon" href="../icons/icon-192.png" type="image/png" sizes="192x192">
 </head>
 <body class="plain">
-  <header class="w-top">
-    <a class="logo" href="../" aria-label="stream home">str<span>▶</span>eam</a>
-    <button class="btn sm ghost" type="button" onclick="history.length > 1 ? history.back() : location.href = '../'">Back</button>
+  <header class="ws-header">
+    <div class="ws-header-inner">
+      <a class="logo" href="../" aria-label="WatchStream home" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}">Watch<span>Stream</span></a>
+      <nav class="ws-desktop-nav" aria-label="Main">
+        <a href="../" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}">Home</a>
+        <a href="../live/">Live TV</a>
+        <a href="../downloads/">Downloads</a>
+        <a href="../discover/">Discover</a>
+        <a href="../profile/">Profile</a>
+      </nav>
+      <a class="ws-plus-link" href="https://plus.watchstream.app" target="_blank" rel="noopener">WatchStream Plus</a>
+    </div>
   </header>
+
   <main class="doc">
     <article class="glass">
-      <h1>Help</h1>
+      <h1>Help Center</h1>
+      <p class="meta">Answers to common questions about watching on WatchStream.</p>
 
-      <p>Find quick answers below. If you can’t find what you need, email <a href="mailto:support@watchstream.app">support@watchstream.app</a>.</p>
-      <h2>Getting started</h2>
-      <details class="glass"><summary>What is stream?</summary><p>A free app that pulls classic public-domain films from the Internet Archive alongside live TV channels. It runs in your browser and can be installed on your phone, tablet or laptop.</p></details>
-      <details class="glass"><summary>Is it really free?</summary><p>Yes. You don't pay to watch. Optional donations on our <a href="../donate/">Support stream</a> page (processed via Paystack) and clearly labelled, non-personalized sponsored placements from our service help cover running costs. Kids profiles don't see ads.</p></details>
-      <details class="glass"><summary>How do I install it?</summary><p>On Android, open the browser menu and tap Install app or Add to Home screen. On iPhone, tap Share, then Add to Home Screen. On a laptop, use the install icon in Chrome’s address bar.</p></details>
-      <h2>Your account</h2>
-      <details class="glass"><summary>How do I sign up?</summary><p>Tap Get started, then enter your name, date of birth, email and a password, or choose Continue with Google.</p></details>
-      <details class="glass"><summary>I forgot my password.</summary><p>Go to the sign-in page, type your email, then tap Forgot password. We’ll email you a reset link.</p></details>
-      <details class="glass"><summary>Can I change my name or delete my account?</summary><p>Yes. Open Profile, then Account. You can change your account name or delete your account there. To rename a profile or change its avatar, use Settings.</p></details>
-      <details class="glass"><summary>Is my information safe?</summary><p>Your password is handled by Google Firebase and we can’t see it. Read our <a href="../privacy/">Privacy Policy</a> to see what we collect and why.</p></details>
-      <h2>Watching films</h2>
-      <details class="glass"><summary>A film won’t play or keeps buffering.</summary><p>Films are pulled from the Internet Archive, which can be slow at busy times. Check your connection, refresh the page, or try again a little later. Wi-Fi usually works better than weak mobile data.</p></details>
-      <details class="glass"><summary>Where do the films come from?</summary><p>They are pulled from the Internet Archive’s public-domain collection. See our <a href="../legal/">Legal and content notice</a>.</p></details>
-      <details class="glass"><summary>Does it remember where I stopped?</summary><p>Yes, it saves your place in each film on your device and syncs with your profile when signed in.</p></details>
-      <details class="glass"><summary>Why doesn’t my iPhone turn sideways when I press play?</summary><p>On Android, fullscreen turns the screen sideways automatically. iPhones don’t allow websites to do that, so rotate your phone yourself.</p></details>
-      <h2>Live TV</h2>
-      <details class="glass"><summary>A channel doesn’t work.</summary><p>Some live channels only work in certain regions or go offline or change their stream address. Try another channel, tap Report a problem with this channel under the player, or come back later.</p></details>
-      <details class="glass"><summary>How do I turn on captions?</summary><p>Tap the CC button in the player. It only appears when the channel provides captions, and most films don’t have them.</p></details>
-      <details class="glass"><summary>Why is there no schedule for some channels?</summary><p>Schedules come from available programme guides, which don’t cover every channel.</p></details>
-      <h2>Legal</h2>
-      <details class="glass"><summary>Something on stream is mine and I want it removed.</summary><p>Please follow the steps in our <a href="../legal/">Legal and content notice</a>.</p></details>
+      <h2>A film won't play or buffers slowly</h2>
+      <p>Use the <strong>Fallback player</strong> button below the video to switch to the embedded Internet Archive player. Older titles can also take a few extra seconds to begin streaming over slower connections.</p>
 
-      <h2 id="contact">Contact us</h2>
-      <p><strong>Official email &amp; safety check:</strong> watchstream.app will never call or email you to ask for personal information, passwords or money unless you requested it yourself. Always check that any email from us ends with <strong>@watchstream.app</strong> so you know it is authentic.</p>
-      <p>Please send your message to the address that matches its topic:</p>
-      <ul>
-        <li><strong>Help with the app, your account or playback:</strong> <a href="mailto:support@watchstream.app">support@watchstream.app</a></li>
-        <li><strong>General questions and feedback:</strong> <a href="mailto:contact@watchstream.app">contact@watchstream.app</a></li>
-        <li><strong>Advertising enquiries:</strong> <a href="mailto:ads@watchstream.app">ads@watchstream.app</a></li>
-        <li><strong>Press and media:</strong> <a href="mailto:media@watchstream.app">media@watchstream.app</a></li>
-        <li><strong>Privacy and data requests:</strong> <a href="mailto:privacy@watchstream.app">privacy@watchstream.app</a></li>
-        <li><strong>Copyright notices:</strong> <a href="mailto:dmca@watchstream.app">dmca@watchstream.app</a></li>
-        <li><strong>Legal matters:</strong> <a href="mailto:legal@watchstream.app">legal@watchstream.app</a></li>
-      </ul>
-      <p>Each address is for its own topic only. Emails sent to the wrong address may be ignored or rejected.</p>
-      <p>Read our <a href="../privacy/">Privacy Policy</a>, <a href="../terms/">Terms of Service</a>, <a href="../cookies/">Cookie Policy</a> and <a href="../legal/">Legal notice</a>.</p>
+      <h2>A live TV channel is offline</h2>
+      <p>Public HLS live streams occasionally change servers or restrict certain regions. Tap <strong>Reload live stream</strong> inside the player or select <strong>Next channel</strong> to keep watching.</p>
 
-      <p><button class="btn sm" type="button" onclick="StreamHelper &amp;&amp; StreamHelper.open()">Ask Astra</button></p>
+      <h2>Profiles &amp; Kids Mode</h2>
+      <p>Open the <a href="../profile/">Profile</a> page to switch or create profiles. Kids profiles filter the catalog to kid-friendly titles and can be protected with a 4-digit Parent PIN.</p>
+
+      <h2 id="contact">Contact Support</h2>
+      <p>Need help or want to report a broken stream? Email <a href="mailto:support@watchstream.app">support@watchstream.app</a>. For general inquiries or film requests, write to <a href="mailto:contact@watchstream.app">contact@watchstream.app</a>.</p>
     </article>
   </main>
+
   <footer class="w-foot">
-    <nav class="w-links" aria-label="Legal"><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms of Service</a><a href="../cookies/">Cookie Policy</a><a href="../legal/">Legal notice</a><a href="../help/">Help Center</a><a href="../help/#contact">Contact Support</a><a href="../donate/">Support stream</a><a href="../advertise/">Advertise</a></nav>
-    <div class="foot-line"></div>
-    <p>© 2026 str▶eam. All rights reserved.</p>
+    <nav class="w-links" aria-label="Footer">
+      <a href="../" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}">Home</a>
+      <a href="../live/">Live TV</a>
+      <a href="../downloads/">Downloads</a>
+      <a href="../discover/">Discover</a>
+      <a href="../profile/">Profile</a>
+      <a href="https://plus.watchstream.app" target="_blank" rel="noopener">WatchStream Plus</a>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Service</a>
+      <a href="../cookies/">Cookie Policy</a>
+      <a href="../legal/">Legal Notice</a>
+      <a href="../help/">Help Center</a>
+      <a href="../donate/">Support WatchStream</a>
+      <a href="../advertise/">Advertise</a>
+    </nav>
+    <p>© 2026 WatchStream. All rights reserved.</p>
   </footer>
-  <script src="../helper.js"></script>
 </body>
 </html>

@@ -3,147 +3,210 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#040a22">
-  <title>Live TV · str▶eam</title>
+  <meta name="theme-color" content="#070b1e">
+  <title>Live TV · WatchStream</title>
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../icons/icon-192.png">
   <link rel="stylesheet" href="../style.css">
-  <script>document.documentElement.classList.add("auth-wait");try{if(localStorage.getItem("stream-kids")==="1")document.documentElement.classList.add("kids")}catch(e){}setTimeout(function(){document.documentElement.classList.remove("auth-wait")},6000)</script>
   <link rel="icon" href="../favicon.ico" sizes="any">
-  <link rel="icon" href="../icons/icon-192.png" type="image/png" sizes="192x192">
+  <script>try{if(localStorage.getItem("stream-kids")==="1")document.documentElement.classList.add("kids")}catch(e){}</script>
 </head>
 <body>
+  <header class="ws-header">
+    <div class="ws-header-inner">
+      <a class="logo" href="../" aria-label="WatchStream home" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}">Watch<span>Stream</span></a>
+      <nav class="ws-desktop-nav" aria-label="Main">
+        <a href="../" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}">Home</a>
+        <a href="../live/" aria-current="page">Live TV</a>
+        <a href="../downloads/">Downloads</a>
+        <a href="../discover/">Discover</a>
+        <a href="../profile/">Profile</a>
+      </nav>
+      <a class="ws-plus-link" href="https://plus.watchstream.app" target="_blank" rel="noopener">WatchStream Plus</a>
+    </div>
+  </header>
 
-  <nav class="nav glass" aria-label="Main">
-    <a class="logo" href="../" aria-label="stream home">str<span>▶</span>eam</a>
+  <main>
+    <h1 class="page-title">Live TV</h1>
+    <p class="page-lead">Stream free international news, music, science, and entertainment channels live via HLS.</p>
+
+    <section class="live-layout">
+      <div>
+        <div id="livePlayer"></div>
+        <div class="live-bar glass">
+          <div>
+            <h2 id="nowName">Select a channel</h2>
+            <small id="nowCat">Tap any channel below to start watching</small>
+          </div>
+          <div class="watch-actions">
+            <button class="btn sm ghost" type="button" id="nextChBtn">Next channel</button>
+            <button class="btn sm ghost" type="button" id="reportChBtn">Report</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <input class="search glass" id="chSearch" type="search" placeholder="Search live channels" aria-label="Search live channels">
+        <div class="chips" id="chCats"></div>
+        <div class="ch-grid" id="chGrid"></div>
+        <p class="empty" id="chEmpty" hidden>No channels match your filter.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="w-foot">
+    <nav class="w-links" aria-label="Footer">
+      <a href="../" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}">Home</a>
+      <a href="../live/">Live TV</a>
+      <a href="../downloads/">Downloads</a>
+      <a href="../discover/">Discover</a>
+      <a href="../profile/">Profile</a>
+      <a href="https://plus.watchstream.app" target="_blank" rel="noopener">WatchStream Plus</a>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Service</a>
+      <a href="../cookies/">Cookie Policy</a>
+      <a href="../legal/">Legal Notice</a>
+      <a href="../help/">Help Center</a>
+      <a href="../donate/">Support WatchStream</a>
+      <a href="../advertise/">Advertise</a>
+    </nav>
+    <p>© 2026 WatchStream. All rights reserved.</p>
+  </footer>
+
+  <!-- Mobile floating bottom glass bar: STRICTLY 5 items -->
+  <nav class="nav" aria-label="Bottom navigation">
     <ul>
-      <li><a href="../"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</a></li>
+      <li><a href="../" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</a></li>
       <li><a href="../live/" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 2l4 4 4-4"/></svg>Live TV</a></li>
-      <li>
-        <a href="../downloads/">
-          <svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>
-          Downloads
-        </a>
-      </li>
+      <li><a href="../downloads/"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>Downloads</a></li>
       <li><a href="../discover/"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Discover</a></li>
       <li><a href="../profile/"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profile</a></li>
     </ul>
   </nav>
 
-  <main>
-    <h1 class="page-title">Live TV</h1>
-    <div id="lp"></div>
-    <div class="ytw" id="ytw" hidden><iframe id="yt" title="Live channel" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <p class="live-now" id="now"></p>
-    <p class="empty" style="margin:6px 4px 0"><button class="linkbtn" type="button" id="rep">Report a problem with this channel</button></p>
-    <ul class="sched" id="sched"></ul>
-
-    <input class="search glass" id="q" type="search" placeholder="Search channels" aria-label="Search channels" style="margin-top:22px">
-    <div id="rows"></div>
-    <p class="empty" id="none" hidden>No channels match your search.</p>
-  </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <script src="../app.js"></script>
   <script src="../player.js"></script>
   <script>
-  Stream.guardOnline(function () {
-  (function () {
-    var $ = function (id) { return document.getElementById(id); };
-    var pl = Player.mount($("lp"), { live: true, fullscreenOnPlay: false });
-    var channels = [], epg = null, cur = null;
+    (function () {
+      var channels = [];
+      var activeCat = "All";
+      var activeCh = null;
 
-    function hm(sec) { return new Date(sec * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
-    function list(c) { return epg && c.epg && epg.programmes && epg.programmes[c.epg] || []; }
-    function nowNext(c) {
-      var p = list(c), t = Date.now() / 1000;
-      for (var i = 0; i < p.length; i++) if (p[i][0] <= t && t < p[i][1]) return { now: p[i], next: p[i + 1], i: i };
-      return null;
-    }
-
-    function drawInfo() {
-      if (!cur) return;
-      var s = $("sched"), n = nowNext(cur);
-      $("now").textContent = "Now showing: " + cur.name;
-      s.innerHTML = "";
-      if (!n) {
-        var li = document.createElement("li"); li.className = "glass";
-        li.textContent = epg ? "No schedule available for this channel right now." : "Schedule isn't set up yet.";
-        s.appendChild(li); return;
-      }
-      list(cur).slice(n.i, n.i + 6).forEach(function (p, k) {
-        var li = document.createElement("li"); li.className = k ? "glass" : "glass now";
-        var t = document.createElement("time"); t.textContent = hm(p[0]);
-        var d = document.createElement("span"); d.textContent = p[2] || "Programme";
-        li.appendChild(t); li.appendChild(d); s.appendChild(li);
+      var player = WatchStreamPlayer.create(document.getElementById("livePlayer"), {
+        live: true,
+        title: "WatchStream Live TV",
+        poster: "/src/assets/images/watchstream_livetv_studio_1798491882933.jpg",
+        onErrorActions: function (actionsEl) {
+          var nextBtn = document.createElement("button");
+          nextBtn.type = "button";
+          nextBtn.className = "btn sm ghost";
+          nextBtn.textContent = "Next channel";
+          nextBtn.onclick = function () { playNext(); };
+          actionsEl.appendChild(nextBtn);
+        }
       });
-    }
 
-    function pick(c) {
-      cur = c;
-      if (c.yt) {
-        try { pl.video.pause(); } catch (e) {}
-        $("lp").hidden = true; $("ytw").hidden = false;
-        $("yt").src = "https://www.youtube-nocookie.com/embed/live_stream?channel=" + encodeURIComponent(c.yt) + "&rel=0&playsinline=1";
-      } else {
-        $("ytw").hidden = true; $("yt").src = "about:blank"; $("lp").hidden = false;
-        pl.setTitle(c.name); pl.setStart("Tap to watch live"); pl.load(c.src);
+      function initials(name) {
+        return (name || "TV").split(/\s+/).slice(0, 2).map(function (w) { return w[0]; }).join("").toUpperCase();
       }
-      drawInfo(); mark();
-    }
-    function mark() {
-      Array.prototype.forEach.call($("rows").querySelectorAll(".chan"), function (b) { b.setAttribute("aria-pressed", !!cur && b.dataset.id === cur.id); });
-    }
 
-    function draw() {
-      var q = $("q").value.trim().toLowerCase(), rows = $("rows"), any = false;
-      rows.innerHTML = "";
-      var cats = [];
-      channels.forEach(function (c) { if (cats.indexOf(c.category) < 0) cats.push(c.category); });
-      cats.forEach(function (cat) {
-        var mine = channels.filter(function (c) { return c.category === cat && (!q || (c.name + " " + cat).toLowerCase().indexOf(q) > -1); });
-        if (!mine.length) return;
-        any = true;
-        var sec = document.createElement("section"); sec.className = "row";
-        var h = document.createElement("h2"); h.textContent = cat; sec.appendChild(h);
-        var box = document.createElement("div"); box.className = "cards"; sec.appendChild(box);
-        mine.forEach(function (c) {
-          var b = document.createElement("button");
-          b.className = "card chan glass"; b.dataset.id = c.id; b.setAttribute("aria-pressed", "false");
-          var logo;
-          if (c.logo) {
-            logo = document.createElement("img"); logo.src = c.logo; logo.alt = ""; logo.loading = "lazy";
-            logo.onerror = function () { var ph = document.createElement("div"); ph.className = "ph"; ph.textContent = c.name.charAt(0); logo.replaceWith(ph); };
-          } else { logo = document.createElement("div"); logo.className = "ph"; logo.textContent = c.name.charAt(0); }
-          var name = document.createElement("b"); name.textContent = c.name;
-          var sub = document.createElement("small"), n = nowNext(c);
-          sub.textContent = n ? n.now[2] : "Live";
-          b.appendChild(logo); b.appendChild(name); b.appendChild(sub);
-          b.onclick = function () { pick(c); window.scrollTo({ top: 0, behavior: "smooth" }); };
-          box.appendChild(b);
+      function tune(ch, autoplay) {
+        activeCh = ch;
+        document.getElementById("nowName").textContent = ch.name;
+        document.getElementById("nowCat").textContent = ch.category + " · Live HLS";
+        player.load([ch.src], {
+          title: ch.name,
+          poster: "/src/assets/images/watchstream_livetv_studio_1798491882933.jpg",
+          autoplay: autoplay !== false
         });
-        rows.appendChild(sec);
-      });
-      $("none").hidden = any;
-      mark();
-    }
-
-    Promise.all([Stream.channels(), Stream.epg()]).then(function (r) {
-      channels = r[0]; epg = r[1];
-      if (Stream.isKids()) {
-        channels = channels.filter(function (c) { return c.category === "Kids" || c.category === "Docs & Science"; });
-        if (!channels.length) { $("lp").hidden = true; $("now").textContent = "No kids channels are available right now. Check back soon!"; }
+        Array.prototype.forEach.call(document.querySelectorAll(".ch-card"), function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-id") === ch.id ? "true" : "false");
+        });
       }
-      draw();
-      if (channels.length) pick(channels[0]);
-    });
-    $("q").addEventListener("input", draw);
-    $("rep").onclick = function () { if (cur) Stream.reportDialog(cur.name, "Channel: " + cur.name + "\nStream: " + (cur.yt ? "YouTube channel " + cur.yt : cur.src)); else Stream.toast("Pick a channel first"); };
-    setInterval(function () { drawInfo(); }, 60000);
-  })();
-  });
+
+      function playNext() {
+        if (!channels.length) return;
+        var idx = activeCh ? channels.findIndex(function (c) { return c.id === activeCh.id; }) : -1;
+        tune(channels[(idx + 1) % channels.length], true);
+      }
+
+      document.getElementById("nextChBtn").onclick = playNext;
+      document.getElementById("reportChBtn").onclick = function () {
+        if (activeCh) Stream.reportDialog(activeCh.name, "Channel URL: " + activeCh.src);
+      };
+
+      function drawGrid() {
+        var q = document.getElementById("chSearch").value.trim().toLowerCase();
+        var grid = document.getElementById("chGrid");
+        var list = channels.filter(function (c) {
+          return (activeCat === "All" || c.category === activeCat) &&
+                 (!q || (c.name + " " + c.category).toLowerCase().indexOf(q) > -1);
+        });
+        grid.innerHTML = "";
+        list.forEach(function (ch) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "ch-card glass";
+          b.setAttribute("data-id", ch.id);
+          b.setAttribute("aria-pressed", activeCh && activeCh.id === ch.id ? "true" : "false");
+
+          var logoWrap = document.createElement("div");
+          logoWrap.className = "ch-logo";
+          if (ch.logo) {
+            var im = document.createElement("img");
+            im.src = ch.logo;
+            im.alt = ch.name;
+            im.referrerPolicy = "no-referrer";
+            im.onerror = function () { logoWrap.textContent = initials(ch.name); };
+            logoWrap.appendChild(im);
+          } else {
+            logoWrap.textContent = initials(ch.name);
+          }
+
+          var meta = document.createElement("div");
+          meta.className = "ch-meta";
+          var title = document.createElement("b");
+          title.textContent = ch.name;
+          var cat = document.createElement("small");
+          cat.textContent = ch.category;
+          meta.appendChild(title);
+          meta.appendChild(cat);
+
+          b.appendChild(logoWrap);
+          b.appendChild(meta);
+          b.onclick = function () { tune(ch, true); window.scrollTo({ top: 0, behavior: "smooth" }); };
+          grid.appendChild(b);
+        });
+        document.getElementById("chEmpty").hidden = list.length > 0;
+      }
+
+      Stream.guardOnline(function () {
+        Stream.channels().then(function (list) {
+          channels = list || [];
+          var catsEl = document.getElementById("chCats");
+          ["All"].concat(channels.map(function (c) { return c.category; }).filter(function (g, i, a) { return g && a.indexOf(g) === i; }))
+            .forEach(function (g) {
+              var chip = document.createElement("button");
+              chip.type = "button";
+              chip.className = "chip";
+              chip.textContent = g;
+              chip.setAttribute("aria-pressed", g === activeCat ? "true" : "false");
+              chip.onclick = function () {
+                activeCat = g;
+                Array.prototype.forEach.call(catsEl.children, function (x) {
+                  x.setAttribute("aria-pressed", x === chip ? "true" : "false");
+                });
+                drawGrid();
+              };
+              catsEl.appendChild(chip);
+            });
+          document.getElementById("chSearch").addEventListener("input", drawGrid);
+          drawGrid();
+          if (channels.length) tune(channels[0], false);
+        });
+      });
+    })();
   </script>
-  <script src="../helper.js"></script>
   <script src="../pwa.js"></script>
   <script type="module" src="../guard.js"></script>
 </body>

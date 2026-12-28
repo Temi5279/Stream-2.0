@@ -12,18 +12,24 @@
   <link rel="icon" href="../icons/icon-192.png" type="image/png" sizes="192x192">
 </head>
 <body class="plain">
-  <header class="w-top">
-    <a class="logo" href="../" aria-label="WatchStream home">Watch<span>Stream</span></a>
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end">
-      <a class="btn sm ghost" href="https://plus.watchstream.app" target="_blank" rel="noopener">WatchStream Plus</a>
-      <button class="btn sm ghost" type="button" onclick="history.length > 1 ? history.back() : location.href = '../'">Back</button>
+  <header class="ws-header">
+    <div class="ws-header-inner">
+      <a class="logo" href="../" aria-label="WatchStream home" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}">Watch<span>Stream</span></a>
+      <nav class="ws-desktop-nav" aria-label="Main">
+        <a href="../" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}">Home</a>
+        <a href="../live/">Live TV</a>
+        <a href="../downloads/">Downloads</a>
+        <a href="../discover/">Discover</a>
+        <a href="../profile/">Profile</a>
+      </nav>
+      <a class="ws-plus-link" href="https://plus.watchstream.app" target="_blank" rel="noopener">WatchStream Plus</a>
     </div>
   </header>
   <main class="doc">
     <article class="glass">
       <h1>Cookie Policy</h1>
-      <p class="meta">Last updated: November 29, 2026</p>
-      <p>Cookies are small files stored on your device. Similar technologies, such as browser local storage and app caches, do the same job. This page explains what WatchStream (operated by Temiloluwa Durojaiye) uses and why.</p>
+      <p class="meta">Last updated: December 28, 2026</p>
+      <p>Cookies are small files stored on your device. Similar technologies, such as browser local storage and app caches, do the same job. This page explains what WatchStream uses and why.</p>
 
       <h2>1. What we use</h2>
       <div class="tbl"><table>
@@ -55,9 +61,22 @@
     </article>
   </main>
   <footer class="w-foot">
-    <nav class="w-links" aria-label="Legal"><a href="https://plus.watchstream.app" target="_blank" rel="noopener">WatchStream Plus</a><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms of Service</a><a href="../cookies/">Cookie Policy</a><a href="../legal/">Legal notice</a><a href="../help/">Help Center</a><a href="../help/#contact">Contact Support</a><a href="../donate/">Support WatchStream</a><a href="../advertise/">Advertise</a></nav>
-    <div class="foot-line"></div>
-    <p>© 2026 WatchStream, operated by Temiloluwa Durojaiye. All rights reserved.</p>
+    <nav class="w-links" aria-label="Footer">
+      <a href="../" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}">Home</a>
+      <a href="../live/">Live TV</a>
+      <a href="../downloads/">Downloads</a>
+      <a href="../discover/">Discover</a>
+      <a href="../profile/">Profile</a>
+      <a href="https://plus.watchstream.app" target="_blank" rel="noopener">WatchStream Plus</a>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Service</a>
+      <a href="../cookies/">Cookie Policy</a>
+      <a href="../legal/">Legal Notice</a>
+      <a href="../help/">Help Center</a>
+      <a href="../donate/">Support WatchStream</a>
+      <a href="../advertise/">Advertise</a>
+    </nav>
+    <p>© 2026 WatchStream. All rights reserved.</p>
   </footer>
 </body>
 </html>

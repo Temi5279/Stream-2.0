@@ -16,6 +16,16 @@ app.get("/api/health", (_req, res) => {
   res.json({ ok: true });
 });
 
+app.get(["/home", "/home/"], (_req, res) => {
+  res.redirect(302, "/");
+});
+
+app.get(["/movie", "/movie/"], (req, res) => {
+  const id = typeof req.query.id === "string" ? req.query.id : "";
+  if (id) return res.redirect(302, `/watch/?id=${encodeURIComponent(id)}`);
+  return res.redirect(302, "/discover/");
+});
+
 // Redirect /f/<id> without trailing slash or fallback to /movie/?id=<id>
 app.get("/f/:id", (req, res, next) => {
   const safeId = req.params.id;

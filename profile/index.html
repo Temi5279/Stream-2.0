@@ -3,107 +3,352 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#040a22">
-  <title>Profile · str▶eam</title>
+  <meta name="theme-color" content="#070b1e">
+  <title>Profile · WatchStream</title>
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../icons/icon-192.png">
   <link rel="stylesheet" href="../style.css">
-  <script>document.documentElement.classList.add("auth-wait");try{if(localStorage.getItem("stream-kids")==="1")document.documentElement.classList.add("kids")}catch(e){}setTimeout(function(){document.documentElement.classList.remove("auth-wait")},6000)</script>
   <link rel="icon" href="../favicon.ico" sizes="any">
-  <link rel="icon" href="../icons/icon-192.png" type="image/png" sizes="192x192">
+  <script>try{if(localStorage.getItem("stream-kids")==="1")document.documentElement.classList.add("kids")}catch(e){}</script>
 </head>
 <body>
+  <header class="ws-header">
+    <div class="ws-header-inner">
+      <a class="logo" href="../" aria-label="WatchStream home" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}">Watch<span>Stream</span></a>
+      <nav class="ws-desktop-nav" aria-label="Main">
+        <a href="../" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}">Home</a>
+        <a href="../live/">Live TV</a>
+        <a href="../downloads/">Downloads</a>
+        <a href="../discover/">Discover</a>
+        <a href="../profile/" aria-current="page">Profile</a>
+      </nav>
+      <a class="ws-plus-link" href="https://plus.watchstream.app" target="_blank" rel="noopener">WatchStream Plus</a>
+    </div>
+  </header>
 
-  <nav class="nav glass" aria-label="Main">
-    <a class="logo" href="../" aria-label="stream home">str<span>▶</span>eam</a>
-    <ul>
-      <li><a href="../"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</a></li>
-      <li><a href="../live/"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 2l4 4 4-4"/></svg>Live TV</a></li>
-      <li>
-        <a href="../downloads/">
-          <svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>
-          Downloads
+  <main>
+    <h1 class="page-title">Profile</h1>
+
+    <section class="pf-hero glass">
+      <div class="pf-identity">
+        <div id="userAvSlot"></div>
+        <div>
+          <h2 id="userName">Guest viewer</h2>
+          <p id="userMeta">Browsing as guest · Watchlist &amp; progress saved on this device</p>
+        </div>
+      </div>
+      <div class="acct-row" id="authButtons"></div>
+    </section>
+
+    <section class="set-sec">
+      <div class="row-head">
+        <h2>Profiles</h2>
+        <button class="btn sm ghost" type="button" id="addPfBtn">Add profile</button>
+      </div>
+      <div class="pf-grid" id="pfGrid"></div>
+    </section>
+
+    <section class="pf-plus-card">
+      <div>
+        <h3>WatchStream Plus</h3>
+        <p>Explore additional WatchStream experiences, updates, and features at plus.watchstream.app.</p>
+      </div>
+      <a class="btn sm" href="https://plus.watchstream.app" target="_blank" rel="noopener">Open WatchStream Plus</a>
+    </section>
+
+    <section class="row-sec" id="listSec" hidden>
+      <div class="row-head">
+        <h2>My List</h2>
+        <a href="../discover/">Add more</a>
+      </div>
+      <div class="row" id="listRow"></div>
+    </section>
+
+    <section class="row-sec" id="histSec" hidden>
+      <div class="row-head">
+        <h2>Watch history</h2>
+        <button class="linkbtn" type="button" id="clearHistTop">Clear</button>
+      </div>
+      <div class="row" id="histRow"></div>
+    </section>
+
+    <section class="set-sec">
+      <h2>App settings &amp; shortcuts</h2>
+      <div class="pf-list glass">
+        <a class="pf-item" href="../account/" id="acctLink">
+          <div class="pf-item-text"><b>Account settings</b><small>Update display name, switch account, or delete data</small></div>
+          <span>›</span>
         </a>
-      </li>
+        <a class="pf-item" href="../downloads/">
+          <div class="pf-item-text"><b>Downloads</b><small>Manage offline films stored inside WatchStream</small></div>
+          <span>›</span>
+        </a>
+        <button class="pf-item" type="button" id="pinBtn">
+          <div class="pf-item-text"><b>Parent PIN</b><small id="pinDesc">Lock adult profiles so kids stay in Kids Mode</small></div>
+          <span id="pinAction">Set PIN</span>
+        </button>
+        <button class="pf-item" type="button" id="wifiBtn">
+          <div class="pf-item-text"><b>Download on Wi-Fi only</b><small id="wifiDesc">Off · Downloads allowed on any connection</small></div>
+          <span id="wifiState">Off</span>
+        </button>
+        <button class="pf-item" type="button" id="clearListBtn">
+          <div class="pf-item-text"><b>Clear My List</b><small>Remove all saved films from this profile</small></div>
+          <span>›</span>
+        </button>
+        <button class="pf-item" type="button" id="clearHistBtn">
+          <div class="pf-item-text"><b>Clear watch history</b><small>Reset Continue Watching and resume timestamps</small></div>
+          <span>›</span>
+        </button>
+        <a class="pf-item" href="https://plus.watchstream.app" target="_blank" rel="noopener">
+          <div class="pf-item-text"><b>WatchStream Plus</b><small>Visit plus.watchstream.app</small></div>
+          <span>↗</span>
+        </a>
+        <a class="pf-item" href="../help/">
+          <div class="pf-item-text"><b>Help Center &amp; support</b><small>Playback guides, feedback, and policies</small></div>
+          <span>›</span>
+        </a>
+        <a class="pf-item" href="../check/">
+          <div class="pf-item-text"><b>Install check</b><small>Verify offline &amp; app install readiness</small></div>
+          <span>›</span>
+        </a>
+        <a class="pf-item" href="../welcome/">
+          <div class="pf-item-text"><b>Welcome page</b><small>Revisit the WatchStream overview screen</small></div>
+          <span>›</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="dlg" id="authDlg" hidden>
+    <div class="dlg-box glass" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <div class="dlg-tabs" role="tablist">
+        <button type="button" id="tabSignIn" aria-pressed="true">Sign in</button>
+        <button type="button" id="tabSignUp" aria-pressed="false">Create account</button>
+      </div>
+      <h2 id="authTitle">Sign in to WatchStream</h2>
+      <p id="authSub">Save profiles, My List, and watch progress.</p>
+      <form id="authForm">
+        <div class="field" id="nameField" hidden>
+          <label for="authName">Your name</label>
+          <input id="authName" type="text" maxlength="40" autocomplete="name" placeholder="Enter your name">
+        </div>
+        <div class="field">
+          <label for="authEmail">Email address</label>
+          <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="authPass">Password</label>
+          <input id="authPass" type="password" autocomplete="current-password" minlength="4" placeholder="Enter your password" required>
+        </div>
+        <p class="msg" id="authMsg"></p>
+        <div class="dlg-row">
+          <button class="btn ghost" type="button" id="authCancel">Cancel</button>
+          <button class="btn" type="submit" id="authSubmit">Sign in</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="w-foot">
+    <nav class="w-links" aria-label="Footer">
+      <a href="../" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}">Home</a>
+      <a href="../live/">Live TV</a>
+      <a href="../downloads/">Downloads</a>
+      <a href="../discover/">Discover</a>
+      <a href="../profile/">Profile</a>
+      <a href="https://plus.watchstream.app" target="_blank" rel="noopener">WatchStream Plus</a>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Service</a>
+      <a href="../cookies/">Cookie Policy</a>
+      <a href="../legal/">Legal Notice</a>
+      <a href="../help/">Help Center</a>
+      <a href="../donate/">Support WatchStream</a>
+      <a href="../advertise/">Advertise</a>
+    </nav>
+    <p>© 2026 WatchStream. All rights reserved.</p>
+  </footer>
+
+  <!-- Mobile floating bottom glass bar: STRICTLY 5 items -->
+  <nav class="nav" aria-label="Bottom navigation">
+    <ul>
+      <li><a href="../" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</a></li>
+      <li><a href="../live/"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 2l4 4 4-4"/></svg>Live TV</a></li>
+      <li><a href="../downloads/"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>Downloads</a></li>
       <li><a href="../discover/"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Discover</a></li>
       <li><a href="../profile/" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profile</a></li>
     </ul>
   </nav>
 
-  <main>
-    <div class="pf-card glass">
-      <div id="pfAv"></div>
-      <a class="pf-edit" id="pfEdit" href="../profiles/" aria-label="Edit profile">✎</a>
-      <h2 id="pfName"></h2>
-      <p data-user-email></p>
-    </div>
-    <div class="pf-row" id="pfOthers"></div>
-    <a class="btn ghost hide-kids" href="../profiles/?manage=1" style="display:block;text-align:center;margin:0 auto 8px;max-width:260px">Manage profiles</a>
-
-    <section class="row" id="mlsec" aria-labelledby="ml1">
-      <h2 id="ml1">My List</h2>
-      <div class="cards" id="mlist"></div>
-      <p class="empty" id="mlnone" hidden>Open a film and tap + My List to save it here.</p>
-    </section>
-
-    <ul class="list" style="margin-top:18px">
-      <li><a class="glass" href="../settings/">App settings <span aria-hidden="true">›</span></a></li>
-      <li class="hide-kids"><a class="glass" href="../account/">Account <span aria-hidden="true">›</span></a></li>
-      <li><button class="glass plain" type="button" onclick="StreamHelper &amp;&amp; StreamHelper.open()">Ask Astra, our help assistant <span aria-hidden="true">›</span></button></li>
-    </ul>
-
-    <h2 class="list-title">Help and legal</h2>
-    <ul class="list">
-      <li><a class="glass" href="../help/">Help and FAQ <span aria-hidden="true">›</span></a></li>
-      <li><a class="glass" href="../privacy/">Privacy Policy <span aria-hidden="true">›</span></a></li>
-      <li><a class="glass" href="../terms/">Terms of Service <span aria-hidden="true">›</span></a></li>
-      <li><a class="glass" href="../cookies/">Cookie Policy <span aria-hidden="true">›</span></a></li>
-      <li><a class="glass" href="../legal/">Legal and content notice <span aria-hidden="true">›</span></a></li>
-      <li><a class="glass" href="../donate/">Support stream <span aria-hidden="true">›</span></a></li>
-      <li><a class="glass" href="../advertise/">Advertise with us<span aria-hidden="true">›</span></a></li>
-    </ul>
-
-    <ul class="list" style="margin-top:22px">
-      <li><button class="glass" type="button" data-signout>Sign out</button></li>
-    </ul>
-    <p class="ver">str▶eam · Version 1.1 · © 2026</p>
-  </main>
-
   <script src="../app.js"></script>
-  <script>
-  Stream.whenUser(function () {
-    var P = Stream.profiles, cur = P.active();
-    if (!cur) { Stream.profileSetup(); return; }
-    var $ = function (id) { return document.getElementById(id); };
-    $("pfAv").appendChild(P.avatar(cur, "lg"));
-    $("pfAv").onclick = function () { location.href = $("pfEdit").href; };
-    $("pfName").textContent = cur.name;
-    if (cur.kids) { var k = document.createElement("span"); k.className = "badge"; k.textContent = "Kids"; $("pfName").appendChild(document.createTextNode(" ")); $("pfName").appendChild(k); }
-    $("pfEdit").href = "../profiles/?edit=" + encodeURIComponent(cur.id);
-    P.list().filter(function (p) { return p.id !== cur.id; }).forEach(function (p) {
-      var b = document.createElement("button"); b.className = "pf-mini"; b.type = "button";
-      b.appendChild(P.avatar(p, "sm")); var s = document.createElement("span"); s.textContent = p.name; b.appendChild(s);
-      b.onclick = function () { Stream.switchProfile(p.id, function () { location.reload(); }); };
-      $("pfOthers").appendChild(b);
-    });
-    if (P.list().length < 5) {
-      var add = document.createElement("a"); add.className = "pf-mini hide-kids"; add.href = "../profiles/?new=1";
-      var plus = document.createElement("div"); plus.className = "av sm add"; plus.textContent = "+";
-      add.appendChild(plus); var t = document.createElement("span"); t.textContent = "Add"; add.appendChild(t);
-      $("pfOthers").appendChild(add);
+  <script type="module">
+    import { auth, onAuthStateChanged, signOut, signInLocal } from "../firebase.js";
+
+    const $ = (id) => document.getElementById(id);
+    let mode = "signin";
+
+    function openAuth(nextMode) {
+      mode = nextMode;
+      const isUp = mode === "signup";
+      $("tabSignIn").setAttribute("aria-pressed", String(!isUp));
+      $("tabSignUp").setAttribute("aria-pressed", String(isUp));
+      $("authTitle").textContent = isUp ? "Create your WatchStream account" : "Sign in to WatchStream";
+      $("authSub").textContent = isUp ? "Save profiles, My List, and watch progress." : "Sign in to manage your WatchStream experience.";
+      $("nameField").hidden = !isUp;
+      $("authName").required = isUp;
+      $("authSubmit").textContent = isUp ? "Create account" : "Sign in";
+      $("authMsg").textContent = "";
+      $("authDlg").hidden = false;
     }
-    Stream.movies().then(function (all) {
-      var n = 0;
-      Stream.mylist.ids().forEach(function (id) {
-        var m = all.filter(function (x) { return x.id === id; })[0];
-        if (m) { $("mlist").appendChild(Stream.card(m)); n++; }
-      });
-      $("mlnone").hidden = n > 0;
+
+    $("tabSignIn").onclick = () => openAuth("signin");
+    $("tabSignUp").onclick = () => openAuth("signup");
+    $("authCancel").onclick = () => { $("authDlg").hidden = true; };
+    $("authDlg").addEventListener("click", (e) => { if (e.target === $("authDlg")) $("authDlg").hidden = true; });
+    $("authForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = $("authEmail").value.trim();
+      const name = $("authName").value.trim();
+      if (!email) { $("authMsg").textContent = "Please enter your email."; return; }
+      if (mode === "signup" && !name) { $("authMsg").textContent = "Please enter your name."; return; }
+      await signInLocal({ name, email });
+      $("authDlg").hidden = true;
+      Stream.toast("Signed in");
     });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-soon]"), function (b) { b.onclick = function () { Stream.toast("Coming soon"); }; });
-  });
+
+    function renderUser(user) {
+      const slot = $("userAvSlot");
+      slot.innerHTML = "";
+      const active = Stream.profiles.active() || { name: user ? user.displayName : "Guest", a: 3 };
+      slot.appendChild(Stream.profiles.avatar(active));
+
+      const btns = $("authButtons");
+      btns.innerHTML = "";
+      if (user) {
+        $("userName").textContent = user.displayName || (user.email || "").split("@")[0] || "Viewer";
+        $("userMeta").textContent = user.email ? user.email + " · Signed in" : "Signed in";
+        const manage = document.createElement("a");
+        manage.className = "btn sm ghost";
+        manage.href = "../account/";
+        manage.textContent = "Manage account";
+        const out = document.createElement("button");
+        out.type = "button";
+        out.className = "btn sm ghost";
+        out.textContent = "Sign out";
+        out.onclick = () => signOut(auth).then(() => Stream.toast("Signed out"));
+        btns.appendChild(manage);
+        btns.appendChild(out);
+      } else {
+        $("userName").textContent = active && active.name ? active.name : "Guest viewer";
+        $("userMeta").textContent = "Guest session · Saved on this device";
+        const si = document.createElement("button");
+        si.type = "button";
+        si.className = "btn sm";
+        si.textContent = "Sign in";
+        si.onclick = () => openAuth("signin");
+        const su = document.createElement("button");
+        su.type = "button";
+        su.className = "btn sm ghost";
+        su.textContent = "Create account";
+        su.onclick = () => openAuth("signup");
+        btns.appendChild(si);
+        btns.appendChild(su);
+      }
+      renderProfiles();
+      renderPinAndWifi();
+      renderLibraryRows();
+    }
+
+    function renderProfiles() {
+      const grid = $("pfGrid");
+      grid.innerHTML = "";
+      const list = Stream.profiles.list();
+      const active = Stream.profiles.active();
+      if (!list.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = "No custom profiles yet. Add one to separate watchlists or turn on Kids Mode.";
+        grid.appendChild(empty);
+        return;
+      }
+      list.forEach((p) => {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "pf-tile glass" + (active && active.id === p.id ? " active" : "");
+        tile.appendChild(Stream.profiles.avatar(p));
+        const b = document.createElement("b");
+        b.textContent = p.name;
+        const sm = document.createElement("small");
+        sm.textContent = p.kids ? "Kids profile" : (active && active.id === p.id ? "Active" : "Switch");
+        tile.appendChild(b);
+        tile.appendChild(sm);
+        tile.onclick = () => Stream.switchProfile(p.id, () => {
+          Stream.toast("Switched to " + p.name);
+          renderUser(auth.currentUser);
+        });
+        grid.appendChild(tile);
+      });
+    }
+
+    function renderPinAndWifi() {
+      const hasPin = Stream.pin.has();
+      $("pinAction").textContent = hasPin ? "Change" : "Set PIN";
+      $("pinDesc").textContent = hasPin ? "Parent PIN is active" : "Lock adult profiles so kids stay in Kids Mode";
+      const wifiOn = localStorage.getItem("stream-wifi-only") === "1";
+      $("wifiState").textContent = wifiOn ? "On" : "Off";
+      $("wifiDesc").textContent = wifiOn ? "On · Downloads wait for Wi-Fi" : "Off · Downloads allowed on any connection";
+    }
+
+    function renderLibraryRows() {
+      Stream.movies().then((all) => {
+        const byId = {};
+        all.forEach((m) => { byId[m.id] = m; });
+
+        const listIds = Stream.mylist.ids().filter((id) => byId[id]);
+        const listRow = $("listRow");
+        listRow.innerHTML = "";
+        listIds.slice(0, 12).forEach((id) => listRow.appendChild(Stream.card(byId[id])));
+        $("listSec").hidden = listIds.length === 0;
+
+        const prog = Stream.progress();
+        const histIds = Object.keys(prog)
+          .filter((id) => byId[id] && prog[id].t > 5)
+          .sort((a, b) => (prog[b].ts || 0) - (prog[a].ts || 0));
+        const histRow = $("histRow");
+        histRow.innerHTML = "";
+        histIds.slice(0, 12).forEach((id) => {
+          const pct = prog[id].d ? Math.min(100, Math.round((prog[id].t / prog[id].d) * 100)) : 0;
+          histRow.appendChild(Stream.card(byId[id], pct));
+        });
+        $("histSec").hidden = histIds.length === 0;
+      }).catch(() => {});
+    }
+
+    $("addPfBtn").onclick = () => Stream.profileSetup();
+    $("pinBtn").onclick = () => {
+      if (Stream.pin.has()) Stream.pin.change(renderPinAndWifi);
+      else Stream.pin.setup(renderPinAndWifi);
+    };
+    $("wifiBtn").onclick = () => {
+      const next = localStorage.getItem("stream-wifi-only") === "1" ? "0" : "1";
+      try { localStorage.setItem("stream-wifi-only", next); } catch {}
+      renderPinAndWifi();
+      Stream.toast(next === "1" ? "Wi-Fi only downloads enabled" : "Wi-Fi only downloads disabled");
+    };
+    $("clearListBtn").onclick = () => {
+      Stream.clearList();
+      renderLibraryRows();
+      Stream.toast("My List cleared");
+    };
+    function doClearHist() {
+      Stream.clearProgress();
+      renderLibraryRows();
+      Stream.toast("Watch history cleared");
+    }
+    $("clearHistBtn").onclick = doClearHist;
+    $("clearHistTop").onclick = doClearHist;
+
+    onAuthStateChanged(auth, renderUser);
   </script>
-  <script src="../helper.js"></script>
   <script src="../pwa.js"></script>
   <script type="module" src="../guard.js"></script>
 </body>

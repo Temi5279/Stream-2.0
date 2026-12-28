@@ -3,309 +3,212 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
-  <title>Watch · str▶eam</title>
+  <meta name="theme-color" content="#070b1e">
+  <title>Watch · WatchStream</title>
   <link rel="manifest" href="../manifest.json">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
   <link rel="stylesheet" href="../style.css">
-  <script>document.documentElement.classList.add("auth-wait");try{if(localStorage.getItem("stream-kids")==="1")document.documentElement.classList.add("kids")}catch(e){}setTimeout(function(){document.documentElement.classList.remove("auth-wait")},6000)</script>
   <link rel="icon" href="../favicon.ico" sizes="any">
-  <link rel="icon" href="../icons/icon-192.png" type="image/png" sizes="192x192">
-  <style>
-    .q-wrap {
-      position: fixed;
-      top: max(14px, env(safe-area-inset-top));
-      right: max(14px, env(safe-area-inset-right));
-      z-index: 40;
-      font-family: inherit;
-    }
-    .q-btn {
-      background: rgba(18, 18, 22, 0.82);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-    }
-    .q-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 6px);
-      right: 0;
-      min-width: 128px;
-      background: rgba(18, 18, 22, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 10px;
-      padding: 4px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
-    }
-    .q-menu.open { display: block; }
-    .q-opt {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      background: transparent;
-      border: 0;
-      color: #eee;
-      padding: 7px 10px;
-      border-radius: 7px;
-      font-size: 12px;
-      text-align: left;
-      cursor: pointer;
-    }
-    .q-opt:hover { background: rgba(255, 255, 255, 0.1); }
-    .q-opt.active {
-      background: rgba(255, 255, 255, 0.18);
-      font-weight: 700;
-      color: #fff;
-    }
-  </style>
+  <script>try{if(localStorage.getItem("stream-kids")==="1")document.documentElement.classList.add("kids")}catch(e){}</script>
 </head>
-<body class="watch">
-  <div id="p"></div>
+<body>
+  <header class="ws-header">
+    <div class="ws-header-inner">
+      <a class="logo" href="../" aria-label="WatchStream home" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}">Watch<span>Stream</span></a>
+      <nav class="ws-desktop-nav" aria-label="Main">
+        <a href="../" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}">Home</a>
+        <a href="../live/">Live TV</a>
+        <a href="../downloads/">Downloads</a>
+        <a href="../discover/">Discover</a>
+        <a href="../profile/">Profile</a>
+      </nav>
+      <a class="ws-plus-link" href="https://plus.watchstream.app" target="_blank" rel="noopener">WatchStream Plus</a>
+    </div>
+  </header>
+
+  <main class="watch-shell">
+    <div id="playerRoot"></div>
+
+    <div class="watch-meta-bar">
+      <div>
+        <h1 id="filmTitle">Loading film…</h1>
+        <p class="watch-sub" id="filmMeta"></p>
+      </div>
+      <div class="watch-actions">
+        <button class="btn sm ghost" type="button" id="listBtn">+ My List</button>
+        <button class="btn sm ghost" type="button" id="embedBtn" hidden>Fallback player</button>
+        <button class="btn sm ghost" type="button" id="shareBtn">Share</button>
+        <button class="btn sm ghost" type="button" id="reportBtn">Report</button>
+      </div>
+    </div>
+
+    <p id="filmDesc" class="m-desc"></p>
+    <p id="filmSrc" class="empty"></p>
+
+    <section class="row-sec" id="upNextSec" hidden style="margin-top:34px">
+      <div class="row-head">
+        <h2>More like this</h2>
+        <a href="../discover/">Discover more</a>
+      </div>
+      <div class="row" id="upNextRow"></div>
+    </section>
+  </main>
+
+  <footer class="w-foot">
+    <nav class="w-links" aria-label="Footer">
+      <a href="../" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}">Home</a>
+      <a href="../live/">Live TV</a>
+      <a href="../downloads/">Downloads</a>
+      <a href="../discover/">Discover</a>
+      <a href="../profile/">Profile</a>
+      <a href="https://plus.watchstream.app" target="_blank" rel="noopener">WatchStream Plus</a>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Service</a>
+      <a href="../cookies/">Cookie Policy</a>
+      <a href="../legal/">Legal Notice</a>
+      <a href="../help/">Help Center</a>
+      <a href="../donate/">Support WatchStream</a>
+      <a href="../advertise/">Advertise</a>
+    </nav>
+    <p>© 2026 WatchStream. All rights reserved.</p>
+  </footer>
+
+  <!-- Mobile floating bottom glass bar: STRICTLY 5 items -->
+  <nav class="nav" aria-label="Bottom navigation">
+    <ul>
+      <li><a href="../" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</a></li>
+      <li><a href="../live/"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 2l4 4 4-4"/></svg>Live TV</a></li>
+      <li><a href="../downloads/"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>Downloads</a></li>
+      <li><a href="../discover/"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Discover</a></li>
+      <li><a href="../profile/"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profile</a></li>
+    </ul>
+  </nav>
 
   <script src="../app.js"></script>
-  <script src="../player.js"></script>
   <script src="../ads.js"></script>
+  <script src="../player.js"></script>
   <script>
-  (function () {
-    var id = new URLSearchParams(location.search).get("id"), curFilm = null;
-    var mountEl = document.getElementById("p");
-    var pl = Player.mount(mountEl, {
-      full: true, fullscreenOnPlay: true, keys: true,
-      back: "../movie/?id=" + encodeURIComponent(id || ""),
-      onProgress: function (t, d) { Stream.save(id, t, d); },
-      report: function () { Stream.reportDialog(curFilm ? curFilm.title : "this film", "Film: " + (curFilm ? curFilm.title : "") + "\nID: " + id); }
-    });
-    if (!id) { pl.say("No movie selected."); return; }
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var id = params.get("id");
+      var root = document.getElementById("playerRoot");
+      var lastSave = 0;
 
-    var base = "https://archive.org/download/" + encodeURIComponent(id) + "/";
-
-    function fileUrl(name) {
-      if (/^https?:\/\//i.test(name)) return name;
-      return base + String(name).replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");
-    }
-
-    function detectHeight(f) {
-      var h = parseInt(f.height, 10);
-      if (!isNaN(h) && h > 0) return h;
-      var text = ((f.name || "") + " " + (f.format || "")).toLowerCase();
-      var m = text.match(/(?:^|[^0-9])(2160|1440|1080|720|480|360|240|144)p?(?:[^0-9]|$)/);
-      if (m) return parseInt(m[1], 10);
-      if (/4k|uhd/.test(text)) return 2160;
-      if (/512kb|ia_orig|mpeg4/.test(text) && f.source === "derivative") return 360;
-      return 0;
-    }
-
-    function buildQualityList(movie, metaFiles) {
-      var list = [];
-      var seen = {};
-
-      function addItem(label, rank, url) {
-        if (!url || seen[url]) return;
-        seen[url] = true;
-        list.push({ label: label, rank: rank, url: url });
+      if (!id) {
+        location.replace("../discover/");
+        return;
       }
 
-      if (Array.isArray(movie.qualities)) {
-        movie.qualities.forEach(function (q) {
-          if (!q || !q.url) return;
-          var r = parseInt(q.height || q.label, 10) || 500;
-          addItem(q.label || (r + "p"), r, fileUrl(q.url));
-        });
-      }
+      var embedUrl = "https://archive.org/embed/" + encodeURIComponent(id);
+      var saved = Stream.progress()[id];
+      var startAt = saved && saved.t > 5 && saved.t < saved.d - 20 ? saved.t : 0;
 
-      var vids = (metaFiles || []).filter(function (f) {
-        return /\.(mp4|m4v|webm)$/i.test(f.name || "") && +f.size > 15e6 && !/sample|trailer/i.test(f.name || "");
-      });
-
-      vids.forEach(function (f) {
-        var h = detectHeight(f);
-        var sizeMb = (+f.size || 0) / 1e6;
-        var rank = h > 0 ? h : Math.min(2160, Math.max(144, Math.round(sizeMb / 2)));
-        var label = h > 0 ? (h + "p") : (f.source === "derivative" ? "SD" : "HD");
-        addItem(label, rank, fileUrl(f.name));
-      });
-
-      if (!list.length && movie.file) {
-        addItem("Default", 720, fileUrl(movie.file));
-      }
-
-      list.sort(function (a, b) { return a.rank - b.rank; });
-
-      // Deduplicate identical quality labels by keeping the cleaner/larger file for that label
-      var byLabel = {};
-      list.forEach(function (item) {
-        byLabel[item.label] = item;
-      });
-      var finalQualities = Object.keys(byLabel).map(function (k) { return byLabel[k]; });
-      finalQualities.sort(function (a, b) { return a.rank - b.rank; });
-      return finalQualities;
-    }
-
-    function createQualityUI(qualities, initialUrl, startTime) {
-      if (!qualities || qualities.length <= 1) return;
-
-      var wrap = document.createElement("div");
-      wrap.className = "q-wrap";
-
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "q-btn";
-
-      var menu = document.createElement("div");
-      menu.className = "q-menu";
-
-      var selectedMode = "auto";
-      var activeUrl = initialUrl;
-
-      function highestQuality() {
-        return qualities[qualities.length - 1];
-      }
-
-      function pickAutoQuality() {
-        var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-        var dl = conn && typeof conn.downlink === "number" ? conn.downlink : null;
-        if (dl === null) return highestQuality();
-        var target = dl < 1.2 ? 240 : dl < 2.5 ? 360 : dl < 5 ? 480 : dl < 10 ? 720 : 1080;
-        var chosen = qualities[0];
-        for (var i = 0; i < qualities.length; i++) {
-          if (qualities[i].rank <= target) chosen = qualities[i];
+      var player = WatchStreamPlayer.create(root, {
+        title: "WatchStream",
+        poster: Stream.thumb(id),
+        embedUrl: embedUrl,
+        startAt: startAt,
+        onProgress: function (t, d) {
+          var now = Date.now();
+          if (now - lastSave > 5000) {
+            lastSave = now;
+            Stream.save(id, t, d);
+          }
         }
-        return chosen;
+      });
+
+      var embedBtn = document.getElementById("embedBtn");
+      embedBtn.hidden = false;
+      embedBtn.onclick = function () { player.openEmbed(embedUrl); };
+
+      function rankVideoFiles(files, preferred) {
+        return (files || [])
+          .filter(function (f) { return /\.(mp4|m4v|webm|ogv)$/i.test(f.name) && !/sample|trailer/i.test(f.name); })
+          .sort(function (a, b) {
+            if (preferred && a.name === preferred) return -1;
+            if (preferred && b.name === preferred) return 1;
+            var aMp4 = /\.(mp4|m4v)$/i.test(a.name) ? 0 : 1;
+            var bMp4 = /\.(mp4|m4v)$/i.test(b.name) ? 0 : 1;
+            if (aMp4 !== bMp4) return aMp4 - bMp4;
+            var aDer = a.source === "derivative" ? 0 : 1;
+            var bDer = b.source === "derivative" ? 0 : 1;
+            if (aDer !== bDer) return aDer - bDer;
+            return (Number(a.size) || 0) - (Number(b.size) || 0);
+          })
+          .map(function (f) {
+            return "https://archive.org/download/" + encodeURIComponent(id) + "/" + f.name.split("/").map(encodeURIComponent).join("/");
+          });
       }
 
-      function applyUrl(nextUrl, resumeAt) {
-        var wasPlaying = pl.video && !pl.video.paused;
-        var pos = typeof resumeAt === "number" ? resumeAt : (pl.video ? pl.video.currentTime || 0 : 0);
-        activeUrl = nextUrl;
-        pl.load(nextUrl, pos);
-        if (pl.video && pos > 0) {
-          var onLoaded = function () {
-            pl.video.removeEventListener("loadedmetadata", onLoaded);
-            try { pl.video.currentTime = pos; } catch (e) {}
-            if (wasPlaying) pl.video.play().catch(function () {});
-          };
-          pl.video.addEventListener("loadedmetadata", onLoaded);
+      function setupButtons(film) {
+        var listBtn = document.getElementById("listBtn");
+        function drawList() {
+          listBtn.textContent = Stream.mylist.has(id) ? "In My List" : "+ My List";
         }
+        drawList();
+        listBtn.onclick = function () {
+          var on = Stream.mylist.toggle(id);
+          drawList();
+          Stream.toast(on ? "Added to My List" : "Removed from My List");
+        };
+        document.getElementById("shareBtn").onclick = function () {
+          var url = Stream.shareUrl(id);
+          if (navigator.share) navigator.share({ title: film.title + " · WatchStream", url: url }).catch(function () {});
+          else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { Stream.toast("Link copied"); });
+          else prompt("Copy this link", url);
+        };
+        document.getElementById("reportBtn").onclick = function () {
+          Stream.reportDialog(film.title, "Film ID: " + id);
+        };
       }
 
-      function renderOptions() {
-        menu.innerHTML = "";
-        var autoItem = { label: "Auto", rank: 0, url: null };
-        var entries = [autoItem].concat(qualities);
+      Promise.all([Stream.movies(), Stream.dl.has(id).catch(function () { return false; })]).then(function (res) {
+        var all = res[0] || [];
+        var isDownloaded = res[1];
+        var film = all.filter(function (m) { return m.id === id; })[0] || { id: id, title: id };
 
-        var currentResolved = selectedMode === "auto" ? pickAutoQuality() : null;
-        btn.textContent = selectedMode === "auto"
-          ? ("Auto (" + currentResolved.label + ")")
-          : selectedMode;
+        document.title = film.title + " · WatchStream";
+        document.getElementById("filmTitle").textContent = film.title;
+        document.getElementById("filmMeta").textContent = [film.year, film.runtime, film.genre, film.rating ? "IMDb " + film.rating : ""].filter(Boolean).join(" · ");
+        document.getElementById("filmDesc").textContent = film.description || "";
+        document.getElementById("filmSrc").innerHTML = 'Public-domain source: <a style="color:var(--accent-bright)" href="https://archive.org/details/' + encodeURIComponent(id) + '" target="_blank" rel="noopener">Internet Archive</a>';
+        player.setTitle(film.title);
+        setupButtons(film);
 
-        entries.forEach(function (entry) {
-          var opt = document.createElement("button");
-          opt.type = "button";
-          var isSelected = (selectedMode === "auto" && entry.label === "Auto") ||
-                           (selectedMode !== "auto" && entry.label === selectedMode);
-          opt.className = "q-opt" + (isSelected ? " active" : "");
-          opt.textContent = entry.label === "Auto"
-            ? "Auto (" + currentResolved.label + ")"
-            : entry.label;
+        // Related row
+        var related = all.filter(function (m) { return m.id !== id && (!film.genre || m.genre === film.genre); }).slice(0, 14);
+        if (related.length) {
+          var row = document.getElementById("upNextRow");
+          related.forEach(function (m) { row.appendChild(Stream.card(m)); });
+          document.getElementById("upNextSec").hidden = false;
+        }
 
-          opt.onclick = function (ev) {
-            ev.stopPropagation();
-            menu.classList.remove("open");
-            if (entry.label === "Auto") {
-              selectedMode = "auto";
-              var autoPick = pickAutoQuality();
-              renderOptions();
-              if (autoPick.url !== activeUrl) applyUrl(autoPick.url);
-            } else {
-              selectedMode = entry.label;
-              renderOptions();
-              if (entry.url !== activeUrl) applyUrl(entry.url);
-            }
-          };
-          menu.appendChild(opt);
-        });
-      }
+        if (window.StreamAds) {
+          StreamAds.attach(player, root, { kids: Stream.isKids(), startAt: startAt });
+        }
 
-      btn.onclick = function (ev) {
-        ev.stopPropagation();
-        menu.classList.toggle("open");
-      };
-
-      document.addEventListener("click", function () {
-        menu.classList.remove("open");
-      });
-
-      wrap.appendChild(btn);
-      wrap.appendChild(menu);
-      mountEl.appendChild(wrap);
-      renderOptions();
-    }
-
-    Stream.movies().then(function (all) {
-      var m = all.filter(function (x) { return x.id === id; })[0];
-      if (!m) { pl.say("Film not found."); return; }
-      document.title = m.title + " · str▶eam";
-      pl.setTitle(m.title); curFilm = m;
-      var pa = Stream.progress();
-      var nxt = all.filter(function (x) { return x.id !== id && !(pa[x.id] && pa[x.id].d && pa[x.id].t > pa[x.id].d - 30); })
-        .sort(function (a, b) { return (b.genre === m.genre ? 1 : 0) - (a.genre === m.genre ? 1 : 0); })[0];
-      pl.video.addEventListener("ended", function () {
-        if (pl.video.duration) Stream.save(id, pl.video.duration, pl.video.duration);
-        if (!nxt) return;
-        var box = document.createElement("div"); box.className = "upnext glass";
-        box.appendChild(Stream.poster(nxt, "un-poster"));
-        var info = document.createElement("div"); info.className = "un-info";
-        var s1 = document.createElement("small"); s1.textContent = "Up next";
-        var b = document.createElement("b"); b.textContent = nxt.title;
-        var row = document.createElement("div"); row.className = "un-row";
-        var play = document.createElement("a"); play.className = "btn sm"; play.textContent = "Play now"; play.href = Stream.watchUrl(nxt.id);
-        var cl = document.createElement("button"); cl.type = "button"; cl.className = "btn sm ghost"; cl.textContent = "Close"; cl.onclick = function () { if (box.parentNode) box.parentNode.removeChild(box); };
-        row.appendChild(play); row.appendChild(cl); info.appendChild(s1); info.appendChild(b); info.appendChild(row); box.appendChild(info);
-        mountEl.appendChild(box);
-      });
-      pl.poster(Stream.thumb(id));
-      var s = Stream.progress()[id], at = s && s.t > 5 && s.t < s.d - 30 ? s.t : 0;
-      pl.setStart(at ? "Resume from " + Player.fmt(at) : "Tap to play");
-      if (window.StreamAds) StreamAds.attach(pl, mountEl, { kids: Stream.isKids(), startAt: at });
-
-      return Stream.dl.has(id).then(function (has) {
-        if (has) {
-          pl.load(Stream.dl.url(id), at);
+        if (isDownloaded) {
+          player.load([Stream.dl.url(id)], { title: film.title, poster: Stream.thumb(id), startAt: startAt, autoplay: false });
           return;
         }
 
-        return fetch("https://archive.org/metadata/" + encodeURIComponent(id))
+        fetch("https://archive.org/metadata/" + encodeURIComponent(id))
           .then(function (r) { return r.json(); })
           .then(function (meta) {
-            var qualities = buildQualityList(m, meta.files || []);
-            if (qualities.length) {
-              var startItem = qualities[qualities.length - 1];
-              pl.load(startItem.url, at);
-              createQualityUI(qualities, startItem.url, at);
+            var ranked = rankVideoFiles(meta && meta.files, film.file);
+            if (!ranked.length) {
+              player.openEmbed(embedUrl);
               return;
             }
-            if (m.file) {
-              pl.load(fileUrl(m.file), at);
-              return;
-            }
-            pl.say("This film has no playable file yet.");
+            player.load(ranked, { title: film.title, poster: Stream.thumb(id), embedUrl: embedUrl, startAt: startAt, autoplay: false });
           })
           .catch(function () {
-            if (m.file) {
-              pl.load(fileUrl(m.file), at);
-              return;
-            }
-            pl.say("Could not load this film. Check your connection.");
+            player.openEmbed(embedUrl);
           });
       });
-    }).catch(function () { pl.say("Could not load this film. Check your connection."); });
-  })();
+    })();
   </script>
+  <script src="../pwa.js"></script>
   <script type="module" src="../guard.js"></script>
 </body>
 </html>
