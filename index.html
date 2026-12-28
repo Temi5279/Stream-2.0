@@ -4,151 +4,181 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#040a22">
-  <title>str▶eam</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add("auth-wait");try{if(localStorage.getItem("stream-kids")==="1")document.documentElement.classList.add("kids")}catch(e){}setTimeout(function(){document.documentElement.classList.remove("auth-wait")},6000)</script>
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
-  <meta name="description" content="Classic films and free live TV. Watch free on your phone, tablet, laptop and TV.">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="stream">
-  <meta property="og:title" content="stream · Classic films and free live TV">
-  <meta property="og:description" content="Silent classics, golden-age horror, news, sports and more. Free to watch on your phone, tablet, laptop and TV.">
+  <title>WatchStream — Free Movies &amp; Live TV</title>
+  <meta name="description" content="Watch free public-domain movies and live TV on WatchStream. Continue as a guest, create an account, or sign in.">
+  <meta property="og:site_name" content="WatchStream">
+  <meta property="og:title" content="WatchStream — Free Movies &amp; Live TV">
+  <meta property="og:description" content="Watch free public-domain movies and live TV on WatchStream. Continue as a guest, create an account, or sign in.">
   <meta property="og:image" content="https://watchstream.app/og.png">
-  <meta property="og:url" content="https://watchstream.app/">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192">
+  <style>
+    .welcome { max-width: 960px; margin: 0 auto; padding: 18px 18px 36px; }
+    .w-hero {
+      padding: clamp(32px, 7vw, 62px) clamp(22px, 5vw, 48px);
+      border-radius: 30px;
+      text-align: center;
+      margin: 18px 0 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 25, 0.52);
+    }
+    .w-hero h1 { font-size: clamp(2.1rem, 7vw, 3.6rem); line-height: 1.06; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .w-hero h1 span { color: var(--accent); }
+    .w-hero p { color: rgba(234, 240, 255, 0.88); max-width: 54ch; margin: 0 auto 28px; font-size: 1.06rem; line-height: 1.55; }
+    .w-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .w-actions .btn { padding: 14px 28px; min-width: 190px; }
+    .w-features { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .w-feat { padding: 20px; border-radius: 22px; }
+    .w-feat h2 { font-size: 1.05rem; margin-bottom: 6px; }
+    .w-feat p { color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+    .w-top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .dlg-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .dlg-tabs button { flex: 1; padding: 9px 12px; border-radius: 999px; font: inherit; font-weight: 600; color: var(--muted); background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glass-edge); cursor: pointer; }
+    .dlg-tabs button[aria-pressed="true"] { color: #fff; background: rgba(91, 125, 255, 0.36); border-color: rgba(255, 255, 255, 0.4); }
+  </style>
 </head>
-<body>
-
-  <nav class="nav glass" aria-label="Main">
-    <a class="logo" href="./" aria-label="stream home">str<span>▶</span>eam</a>
-    <ul>
-      <li>
-        <a href="./" aria-current="page">
-          <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>
-          Home
-        </a>
-      </li>
-      <li>
-        <a href="live/">
-          <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 2l4 4 4-4"/></svg>
-          Live TV
-        </a>
-      </li>
-      <li>
-        <a href="downloads/">
-          <svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>
-          Downloads
-        </a>
-      </li>
-      <li>
-        <a href="discover/">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
-          Discover
-        </a>
-      </li>
-      <li>
-        <a href="profile/">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
-          Profile
-        </a>
-      </li>
-    </ul>
-  </nav>
-
-  <main>
-    <div class="top">
-      <a class="logo" href="./">str<span>▶</span>eam</a>
+<body class="plain">
+  <header class="w-top">
+    <a class="logo" href="./" aria-label="WatchStream home">Watch<span>Stream</span></a>
+    <div class="w-top-actions">
+      <a class="btn sm ghost" href="https://plus.watchstream.app" target="_blank" rel="noopener">WatchStream Plus</a>
+      <button class="btn sm" type="button" id="topSignIn">Sign in</button>
     </div>
+  </header>
 
-    <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">Classic films, free to watch</h1>
-      <p>Silent films, old cartoons and golden-age movies, all in one place.</p>
-      <a class="btn" href="discover/">Start watching</a>
+  <main class="welcome">
+    <section class="w-hero glass">
+      <span class="hero-eyebrow">Welcome to WatchStream</span>
+      <h1>Classic films &amp; live TV, <span>free for everyone</span></h1>
+      <p>Discover hundreds of public-domain movies, build your watchlist, create family and kids profiles, and stream right in your browser.</p>
+      <div class="w-actions">
+        <button class="btn" type="button" id="guestBtn">Continue as guest</button>
+        <button class="btn ghost" type="button" id="signupBtn">Create an account</button>
+        <button class="btn ghost" type="button" id="signinBtn">Sign in</button>
+      </div>
     </section>
 
-    <section class="row" id="cwrow" aria-labelledby="r1" hidden>
-      <h2 id="r1">Continue watching</h2>
-      <div class="cards" id="cw"></div>
+    <section class="w-features" aria-label="Highlights">
+      <div class="w-feat glass">
+        <h2>Curated Classics</h2>
+        <p>Browse silent films, sci-fi, comedy, drama, adventure, and documentaries with instant search and genre filters.</p>
+      </div>
+      <div class="w-feat glass">
+        <h2>Family &amp; Kids Friendly</h2>
+        <p>Switch profiles anytime with dedicated kid-safe browsing and optional parent PIN protection.</p>
+      </div>
+      <div class="w-feat glass">
+        <h2>WatchStream Plus</h2>
+        <p>Explore more from WatchStream at <a href="https://plus.watchstream.app" target="_blank" rel="noopener">plus.watchstream.app</a>.</p>
+      </div>
     </section>
-
-    <section class="row" id="mlrow" aria-labelledby="ml1" hidden>
-      <h2 id="ml1">My List</h2>
-      <div class="cards" id="mlist"></div>
-    </section>
-
-    <div id="rows"></div>
   </main>
 
-  <script src="app.js"></script>
-  <script src="ads.js"></script>
-  <script>
-  Stream.guardOnline(function () { Stream.whenUser(function () {
-    if (Stream.isKids()) {
-      var kh = document.querySelector(".hero h1"), kp = document.querySelector(".hero p");
-      if (kh) kh.textContent = "Fun time! 🎈"; if (kp) kp.textContent = "Cartoons, adventures and family favourites, just for you.";
+  <div class="dlg" id="authDlg" hidden>
+    <div class="dlg-box glass" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <div class="dlg-tabs" role="tablist">
+        <button type="button" id="tabSignIn" aria-pressed="true">Sign in</button>
+        <button type="button" id="tabSignUp" aria-pressed="false">Create account</button>
+      </div>
+      <h2 id="authTitle">Sign in to WatchStream</h2>
+      <p id="authSub">Pick up your watchlist and profiles right where you left off.</p>
+      <form id="authForm">
+        <div class="field" id="nameField" hidden>
+          <label for="authName">Your name</label>
+          <input id="authName" type="text" maxlength="40" autocomplete="name" placeholder="Enter your name">
+        </div>
+        <div class="field">
+          <label for="authEmail">Email address</label>
+          <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="authPass">Password</label>
+          <input id="authPass" type="password" autocomplete="current-password" minlength="4" placeholder="Enter your password" required>
+        </div>
+        <p class="msg" id="authMsg"></p>
+        <div class="dlg-row">
+          <button class="btn ghost" type="button" id="authCancel">Cancel</button>
+          <button class="btn" type="submit" id="authSubmit">Sign in</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="w-foot">
+    <nav class="w-links" aria-label="Links">
+      <a href="./discover/">Discover</a>
+      <a href="https://plus.watchstream.app" target="_blank" rel="noopener">WatchStream Plus</a>
+      <a href="./cookies/">Cookie Policy</a>
+      <a href="./donate/">Support WatchStream</a>
+      <a href="./advertise/">Advertise</a>
+    </nav>
+    <div class="foot-line"></div>
+    <p>© 2026 WatchStream, operated by Temiloluwa Durojaiye. All rights reserved.</p>
+  </footer>
+
+  <script type="module">
+    import { signInLocal } from "./firebase.js";
+
+    const $ = (id) => document.getElementById(id);
+    let mode = "signin";
+
+    function openAuth(nextMode) {
+      mode = nextMode;
+      const isUp = mode === "signup";
+      $("tabSignIn").setAttribute("aria-pressed", String(!isUp));
+      $("tabSignUp").setAttribute("aria-pressed", String(isUp));
+      $("authTitle").textContent = isUp ? "Create your WatchStream account" : "Sign in to WatchStream";
+      $("authSub").textContent = isUp
+        ? "Create an account to keep your profiles and watchlist ready."
+        : "Pick up your watchlist and profiles right where you left off.";
+      $("nameField").hidden = !isUp;
+      $("authName").required = isUp;
+      $("authPass").autocomplete = isUp ? "new-password" : "current-password";
+      $("authSubmit").textContent = isUp ? "Create account" : "Sign in";
+      $("authMsg").textContent = "";
+      $("authDlg").hidden = false;
+      setTimeout(() => (isUp ? $("authName") : $("authEmail")).focus(), 20);
     }
-    var prof = Stream.profiles.active(), top = document.querySelector(".top");
-    if (prof && top) {
-      var pa = document.createElement("a"); pa.href = "profile/"; pa.setAttribute("aria-label", "Profile");
-      pa.appendChild(Stream.profiles.avatar(prof, "sm")); top.appendChild(pa);
-    }
-    Stream.movies().then(function (all) {
-      var prog = Stream.progress(), byId = {}, rows = document.getElementById("rows");
-      all.forEach(function (m, i) { m._i = i; byId[m.id] = m; });
-      function addRow(title, list) {
-        if (!list.length) return;
-        var sec = document.createElement("section"); sec.className = "row";
-        var h2 = document.createElement("h2"); h2.textContent = title; sec.appendChild(h2);
-        var box = document.createElement("div"); box.className = "cards";
-        list.forEach(function (m) { box.appendChild(Stream.card(m)); });
-        sec.appendChild(box); rows.appendChild(sec);
+
+    $("guestBtn").onclick = () => {
+      try { localStorage.setItem("stream-uid", "guest"); } catch {}
+      location.href = "./discover/";
+    };
+    $("signupBtn").onclick = () => openAuth("signup");
+    $("signinBtn").onclick = () => openAuth("signin");
+    $("topSignIn").onclick = () => openAuth("signin");
+    $("tabSignIn").onclick = () => openAuth("signin");
+    $("tabSignUp").onclick = () => openAuth("signup");
+    $("authCancel").onclick = () => { $("authDlg").hidden = true; };
+    $("authDlg").addEventListener("click", (e) => {
+      if (e.target === $("authDlg")) $("authDlg").hidden = true;
+    });
+
+    $("authForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = $("authEmail").value.trim();
+      const name = $("authName").value.trim();
+      if (!email) {
+        $("authMsg").textContent = "Please enter your email address.";
+        return;
       }
-      var watched = Object.keys(prog).filter(function (id) { return byId[id] && prog[id].t > 5; })
-        .sort(function (a, b) { return prog[b].ts - prog[a].ts; });
-      var cw = document.getElementById("cw");
-      watched.filter(function (id) { return prog[id].t < prog[id].d - 30; }).forEach(function (id) {
-        cw.appendChild(Stream.card(byId[id], Math.round(prog[id].t / prog[id].d * 100)));
-      });
-      if (cw.children.length) document.getElementById("cwrow").hidden = false;
-
-      var ml = document.getElementById("mlist");
-      Stream.mylist.ids().forEach(function (id) { if (byId[id]) ml.appendChild(Stream.card(byId[id])); });
-      if (ml.children.length) document.getElementById("mlrow").hidden = false;
-
-      var fresh = all.filter(function (m) { return m.added && Date.now() - m.added < 14 * 864e5; }).sort(function (a, b) { return b.added - a.added; }).slice(0, 15);
-      if (fresh.length >= 3 && fresh.length < all.length * 0.6) addRow("New on stream", fresh);
-
-      var seen = {}; watched.forEach(function (id) { seen[id] = 1; });
-      if (watched.length) {
-        var last = byId[watched[0]];
-        addRow("Because you watched " + last.title, all.filter(function (m) { return m.genre === last.genre && !seen[m.id]; }).slice(0, 15));
-        var score = {}; watched.forEach(function (id) { var g = byId[id].genre; score[g] = (score[g] || 0) + 1; });
-        Stream.mylist.ids().forEach(function (id) { var f = byId[id]; if (f) score[f.genre] = (score[f.genre] || 0) + 2; });
-        addRow("Recommended for you", all.filter(function (m) { return !seen[m.id]; })
-          .sort(function (a, b) { return (score[b.genre] || 0) - (score[a.genre] || 0) || a._i - b._i; }).slice(0, 15));
-      } else addRow("Popular on stream", all.slice(0, 15));
-
-      var counts = {}; all.forEach(function (m) { counts[m.genre] = (counts[m.genre] || 0) + 1; });
-      Object.keys(counts).filter(function (g) { return counts[g] >= 3; })
-        .sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 6)
-        .forEach(function (g) {
-          addRow(g === "Horror" ? "For horror fans" : "Popular in " + g, all.filter(function (m) { return m.genre === g; }).slice(0, 15));
-        });
-
-      // Poster-style ads inside the film rows (never on kids profiles)
-      if (window.StreamAds && !Stream.isKids()) {
-        var rowEls = document.querySelectorAll("#rows .cards");
-        StreamAds.placeNative("home", [{ c: rowEls[0], i: 2 }, { c: rowEls[2], i: 3 }]);
+      if (mode === "signup" && !name) {
+        $("authMsg").textContent = "Please enter your name.";
+        return;
+      }
+      $("authSubmit").disabled = true;
+      try {
+        await signInLocal({ name, email });
+        location.href = "./discover/";
+      } catch {
+        $("authMsg").textContent = "Could not complete sign in. Please try again.";
+        $("authSubmit").disabled = false;
       }
     });
-  }); });
   </script>
-  <script src="helper.js"></script>
-  <script src="pwa.js"></script>
-  <script src="intro.js"></script>
-  <script type="module" src="guard.js"></script>
+  <script src="./pwa.js"></script>
 </body>
 </html>

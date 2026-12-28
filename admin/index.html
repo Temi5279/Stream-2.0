@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#040a22">
-  <title>Admin · str▶eam</title>
+  <title>Admin · WatchStream</title>
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="stylesheet" href="../style.css">
   <style>
@@ -83,7 +83,7 @@
       stat(users.length, "Total members") + stat(newToday, "New today") + stat(new7, "New in 7 days") + stat(new30, "New in 30 days") +
       stat(active([today]), "Members seen today") + stat(active(d7), "Members seen in 7 days") +
       stat(sess(today), "Visits today", "all visitors") + stat(sum(d7, sess), "Visits in 7 days")));
-    if (noDate) app.appendChild(el("p", "sub", "<br>" + noDate + " member(s) have no join date yet. It fills in the next time they open stream."));
+    if (noDate) app.appendChild(el("p", "sub", "<br>" + noDate + " member(s) have no join date yet. It fills in the next time they open WatchStream."));
 
     function chart(title, key, cls) {
       const vals = d14.map(key), max = Math.max.apply(null, vals.concat(1));

@@ -1,0 +1,15 @@
+{
+  "name": "stream-2-0",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js && node --check app.js && node --check ads.js && node --check analytics.js && node --check firebase.js && node --check guard.js && node --check helper.js && node --check pwa.js && node --check sw.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
