@@ -59,7 +59,7 @@
     var b = document.createElement("div");
     b.className = "consent glass"; b.setAttribute("role", "dialog"); b.setAttribute("aria-label", "Cookie choices");
     var p = document.createElement("p");
-    p.appendChild(document.createTextNode("We use cookies for anonymous analytics to improve stream. "));
+    p.appendChild(document.createTextNode("We use cookies for anonymous analytics to improve WatchStream. "));
     var a = document.createElement("a"); a.textContent = "Cookie Policy"; a.href = here ? new URL("cookies/", here).href : "/cookies/";
     p.appendChild(a);
     var row = document.createElement("div"); row.className = "consent-row";

@@ -7,7 +7,7 @@
   <title>Profile · WatchStream</title>
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../icons/icon-192.png">
-  <link rel="stylesheet" href="../style.css?v=2027.01.02">
+  <link rel="stylesheet" href="../style.css?v=2027.01.03">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <script>try{if(localStorage.getItem("stream-kids")==="1")document.documentElement.classList.add("kids")}catch(e){}</script>
 </head>
@@ -179,7 +179,7 @@
     </ul>
   </nav>
 
-  <script src="../app.js?v=2027.01.02"></script>
+  <script src="../app.js?v=2027.01.03"></script>
   <script type="module">
     import { auth, onAuthStateChanged, signOut, signInLocal } from "../firebase.js";
 
@@ -349,7 +349,8 @@
 
     onAuthStateChanged(auth, renderUser);
   </script>
-  <script src="../pwa.js?v=2027.01.02"></script>
+  <script src="../pwa.js?v=2027.01.03"></script>
   <script type="module" src="../guard.js"></script>
+  <script src="../analytics.js?v=2027.01.03"></script>
 </body>
 </html>
