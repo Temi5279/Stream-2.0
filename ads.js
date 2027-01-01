@@ -3,10 +3,10 @@
 //  2) Poster-style "banner" ads: a card that sits inside the film rows on Home and Discover, labelled AD.
 // Ads live in ads.json (an empty list means no ads). Examples:
 //   Video:  { "id": "bakery-nov", "name": "Ada's Bakery", "src": "ads/bakery.mp4", "link": "https://example.com",
-//             "start": "2026-11-25", "end": "2026-12-01", "slots": ["pre", "mid"], "skipAfter": 5 }
+//             "start": "2027-01-01", "end": "2027-12-31", "slots": ["pre", "mid"], "skipAfter": 5 }
 //   Banner: { "type": "banner", "id": "bakery-card", "name": "Ada's Bakery", "headline": "Fresh bread every morning", "cta": "Order now",
 //             "color1": "#ff5d8f", "color2": "#ffb703", "image": "ads/bakery-card.jpg", "link": "https://example.com",
-//             "start": "2026-11-25", "end": "2026-12-01", "where": ["home", "discover"] }
+//             "start": "2027-01-01", "end": "2027-12-31", "where": ["home", "discover"] }
 //   ("image" is optional. Without it the card is built from the name, headline and colours.)
 // Test with no ad files: add &adtest=1 to a film's watch address, or to the Home or Discover address.
 // Kids profiles never see ads. An ad that fails to load never blocks anything.

@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#040a22">
+  <meta name="theme-color" content="#05091a">
   <title>Cookie Policy · WatchStream</title>
+  <meta name="description" content="Cookie and browser storage policy for WatchStream — detailing essential local storage, offline caching, third-party streams, and optional analytics.">
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../icons/icon-192.png">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=2027.01.01">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" href="../icons/icon-192.png" type="image/png" sizes="192x192">
 </head>
@@ -25,41 +26,55 @@
       <a class="ws-plus-link" href="https://plus.watchstream.app" target="_blank" rel="noopener">WatchStream Plus</a>
     </div>
   </header>
+
   <main class="doc">
     <article class="glass">
+      <span class="doc-kicker">Policies &amp; Transparency</span>
       <h1>Cookie Policy</h1>
-      <p class="meta">Last updated: December 28, 2026</p>
-      <p>Cookies are small files stored on your device. Similar technologies, such as browser local storage and app caches, do the same job. This page explains what WatchStream uses and why.</p>
+      <p class="meta">Last updated: January 1, 2027 · Effective immediately</p>
 
-      <h2>1. What we use</h2>
+      <nav class="doc-nav" aria-label="Policy documents">
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../terms/">Terms of Service</a>
+        <a href="../legal/">Legal Notice</a>
+        <a href="../cookies/" aria-current="page">Cookie Policy</a>
+      </nav>
+
+      <p>Cookies and similar browser technologies (such as local storage, IndexedDB, and service worker caches) help websites remember preferences and play media smoothly. This policy lists what WatchStream stores on your device, why each entry exists, and how you can control or remove it.</p>
+
+      <h2>1. Essential Storage &amp; Optional Cookies</h2>
       <div class="tbl"><table>
-        <thead><tr><th>Name or type</th><th>Purpose</th><th>Category</th><th>How long</th></tr></thead>
+        <thead><tr><th>Key or technology</th><th>Purpose</th><th>Category</th><th>Retention</th></tr></thead>
         <tbody>
-          <tr><td>Firebase sign-in data (browser storage)</td><td>Keeps you signed in</td><td>Essential</td><td>Until you sign out or clear data</td></tr>
-          <tr><td>stream-progress (local storage)</td><td>Remembers how far you got in each film</td><td>Essential</td><td>Until you clear browser data</td></tr>
-          <tr><td>Offline cache (service worker)</td><td>Loads the app faster and keeps pages available</td><td>Essential</td><td>Until we publish an update or you clear data</td></tr>
-          <tr><td>stream-ad-last (local storage)</td><td>Limits how often a pre-roll ad is shown</td><td>Essential</td><td>Until cleared; cooldown lasts 10 minutes</td></tr>
-          <tr><td>_ga, _ga_* (Google Analytics)</td><td>Counts visitors, pages viewed, and basic app usage</td><td>Analytics</td><td>Up to 2 years</td></tr>
+          <tr><td><code>hasVisitedWelcome</code></td><td>Remembers you dismissed the welcome screen so Home stays on the main catalog</td><td>Essential</td><td>Until browser data is cleared</td></tr>
+          <tr><td><code>stream-uid</code></td><td>Tracks whether you are browsing as a guest or signed-in profile</td><td>Essential</td><td>Until sign-out or cleared</td></tr>
+          <tr><td><code>stream-progress</code></td><td>Saves playback timestamps so films resume where you paused</td><td>Essential</td><td>Until cleared in Profile or browser</td></tr>
+          <tr><td><code>stream-list</code></td><td>Stores titles saved to My List across sessions</td><td>Essential</td><td>Until removed or cleared</td></tr>
+          <tr><td><code>stream-kids</code> &amp; <code>stream-pin</code></td><td>Remembers Kids Mode state and optional 4-digit Parent PIN lock</td><td>Essential</td><td>Until changed or cleared</td></tr>
+          <tr><td><code>stream-downloads</code> / cache</td><td>Stores offline-saved public-domain films and app shell files for faster loads</td><td>Essential</td><td>Until deleted or app updates</td></tr>
+          <tr><td><code>stream-ad-last</code></td><td>Enforces a 10-minute cooldown between pre-roll sponsor clips</td><td>Essential</td><td>Until cleared (10-min cap)</td></tr>
+          <tr><td>Firebase auth storage</td><td>Keeps signed-in account sessions active when sign-in is used</td><td>Essential</td><td>Until sign-out or cleared</td></tr>
+          <tr><td><code>_ga</code>, <code>_ga_*</code></td><td>Optional Google Analytics traffic counts (loaded only after consent)</td><td>Analytics</td><td>Up to 2 years</td></tr>
         </tbody>
       </table></div>
 
-      <h2>2. Media, donations and external hosts</h2>
-      <p>Ads on WatchStream are served through our own service rather than external ad networks. When you watch a film or channel, your browser connects to the Internet Archive or the channel’s provider, and may also load embedded players (such as YouTube embeds when used for a live channel) that set their own cookies. If you choose to donate on our <a href="../donate/">Support WatchStream</a> page, Paystack opens to process your donation and may set essential payment security cookies.</p>
+      <h2>2. Third-Party Streaming Hosts</h2>
+      <p>When you watch a public-domain movie on WatchStream, your browser fetches video streams, metadata, and fallback embed frames directly from the <strong>Internet Archive</strong> (<code>archive.org</code>). When you tune into Live TV, your browser connects to each broadcaster's public HLS stream. Those external hosts—and Paystack if you visit our <a href="../donate/">Support WatchStream</a> page—may use their own technical or security cookies under their separate policies. WatchStream does not control cookies set by external domains.</p>
 
-      <h2>3. Analytics</h2>
-      <p>We use Google Analytics to measure traffic and understand how people use WatchStream. Where the law requires, we ask for your consent before analytics cookies are set. You can also opt out using Google’s browser add-on at tools.google.com/dlpage/gaoptout or your browser’s cookie settings.</p>
+      <h2>3. Analytics Consent</h2>
+      <p>WatchStream uses optional Google Analytics solely to understand aggregate page views, popular genres, and playback reliability. Analytics cookies are not set until you choose <strong>Accept</strong> in our consent banner. You may also disable analytics using your browser's privacy controls or Google's opt-out add-on at <code>tools.google.com/dlpage/gaoptout</code>.</p>
 
-      <h2>4. Advertising</h2>
-      <p>WatchStream serves non-personalized sponsored placements from our service—such as banner ads on Home and a skippable pre-roll before some films. These ads do not set behavioural advertising cookies. A timestamp stored in local storage as <code>stream-ad-last</code> limits pre-rolls to one every 10 minutes and remains until you clear it. Kids profiles never see ads.</p>
+      <h2>4. First-Party Sponsorships (No Ad Tracking)</h2>
+      <p>WatchStream does not load third-party behavioural advertising networks or cross-site tracking pixels. Sponsored banners and skippable pre-rolls shown outside Kids Mode are served directly from our own platform, and only a single local timestamp (<code>stream-ad-last</code>) is stored to limit frequency. Kids Mode never displays sponsored placements.</p>
 
-      <h2>5. Managing cookies</h2>
-      <p>You can delete or block cookies and site data in your browser settings. If you clear site data for WatchStream, you will be signed out and your watch progress and offline cache will be removed. Blocking essential storage may stop WatchStream from working properly.</p>
+      <h2>5. Managing or Deleting Site Data</h2>
+      <p>You can clear My List, watch history, or offline downloads individually from the <a href="../profile/">Profile</a> page, or block and wipe cookies and site storage in your browser settings. Please note that disabling essential local storage will reset resume points, Kids Mode settings, and sign-in state, and will cause the welcome landing screen to appear again on your next visit to <code>/</code>.</p>
 
       <h2>6. Contact</h2>
-      <p>Questions about cookies? Email <a href="mailto:privacy@watchstream.app">privacy@watchstream.app</a>. Official emails from us always end with <strong>@watchstream.app</strong>. For more on how we handle your information, read our <a href="../privacy/">Privacy Policy</a>.</p>
-
+      <p>Questions about cookies or local storage? Email <a href="mailto:privacy@watchstream.app">privacy@watchstream.app</a>. Official emails from WatchStream always end with <strong>@watchstream.app</strong>. For broader information about how data is handled, read our <a href="../privacy/">Privacy Policy</a>.</p>
     </article>
   </main>
+
   <footer class="w-foot">
     <nav class="w-links" aria-label="Footer">
       <a href="../" onclick="try{localStorage.setItem('hasVisitedWelcome','true')}catch(e){}">Home</a>
@@ -76,7 +91,7 @@
       <a href="../donate/">Support WatchStream</a>
       <a href="../advertise/">Advertise</a>
     </nav>
-    <p>© 2026 WatchStream. All rights reserved.</p>
+    <p>© 2027 WatchStream. All rights reserved.</p>
   </footer>
 </body>
 </html>

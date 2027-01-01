@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#070b1e">
+  <meta name="theme-color" content="#05091a">
   <title>Privacy Policy · WatchStream</title>
-  <meta name="description" content="Privacy Policy for WatchStream, operated by Temiloluwa Durojaiye.">
+  <meta name="description" content="Privacy Policy for WatchStream, operated by Temiloluwa Durojaiye — a free public-domain movie and live TV streaming catalog.">
   <link rel="manifest" href="../manifest.json">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=2027.01.01">
   <link rel="icon" href="../favicon.ico" sizes="any">
 </head>
 <body class="plain">
@@ -27,32 +27,64 @@
 
   <main class="doc">
     <article class="glass">
+      <span class="doc-kicker">Policies &amp; Transparency</span>
       <h1>Privacy Policy</h1>
-      <p class="meta">Last updated: December 28, 2026</p>
-      <p>This Privacy Policy explains how WatchStream (operated by Temiloluwa Durojaiye) collects, uses, and protects your information when you use our streaming platform and websites.</p>
+      <p class="meta">Last updated: January 1, 2027 · Effective immediately</p>
 
-      <h2>1. Information you provide</h2>
-      <p>If you create an account or profile, we store your display name, email address (when provided), profile preferences, Kids Mode setting, My List, and watch progress. Guest viewers can browse WatchStream without creating an account; guest lists and watch history stay in your browser's local storage.</p>
+      <nav class="doc-nav" aria-label="Policy documents">
+        <a href="../privacy/" aria-current="page">Privacy Policy</a>
+        <a href="../terms/">Terms of Service</a>
+        <a href="../legal/">Legal Notice</a>
+        <a href="../cookies/">Cookie Policy</a>
+      </nav>
 
-      <h2>2. Cookies and local storage</h2>
-      <p>We use essential browser storage to keep your preferences, profiles, resume positions, offline downloads, and welcome visit state working smoothly. Optional analytics cookies load only after you choose Accept in our consent prompt. See our <a href="../cookies/">Cookie Policy</a> for details.</p>
+      <p>This Privacy Policy explains how WatchStream, operated by Temiloluwa Durojaiye, collects, uses, stores, and protects information when you browse our curated catalog of free public-domain films sourced from the Internet Archive, watch publicly available live TV broadcasts, or contact our team.</p>
 
-      <h2>3. Streaming sources and third-party services</h2>
-      <p>Public-domain films are streamed directly from the Internet Archive, and live TV broadcasts connect to their respective public stream providers. Your browser communicates with those hosts directly when playing media. Optional donations are processed by Paystack; WatchStream does not store your card details.</p>
+      <h2>1. Who We Are &amp; Scope</h2>
+      <p>WatchStream is a free streaming discovery interface that indexes public-domain motion pictures hosted by the Internet Archive (<code>archive.org</code>) alongside publicly accessible HLS live television streams. WatchStream does not sell your personal information, run behavioural ad networks, or require an account to watch movies.</p>
 
-      <h2>4. How we use information</h2>
+      <h2>2. Information We Collect</h2>
       <ul>
-        <li>To provide playback, resume progress, profiles, and My List features.</li>
-        <li>To protect kid-safe browsing and optional parent PIN locks.</li>
-        <li>To respond to support requests, film suggestions, or advertising inquiries.</li>
-        <li>To improve reliability and performance.</li>
+        <li><strong>Guest viewing:</strong> You can browse and stream as a guest without submitting a name or email address. Guest My List selections, resume positions, Kids Mode state, and welcome routing flags are stored solely in your browser on your device.</li>
+        <li><strong>Profiles &amp; optional sign-in:</strong> When you choose to create a profile or sign in, we store your display name, optional email address, avatar selection, Kids Mode preference, and optional Parent PIN hash so your viewing experience stays organized.</li>
+        <li><strong>Support &amp; inquiry messages:</strong> If you email us or submit a broken-stream report, film request, copyright inquiry, or advertising request, we keep your message and email address only as long as needed to respond and resolve the issue.</li>
+        <li><strong>Basic technical logs &amp; analytics:</strong> Standard server hosting logs may briefly record request metadata (such as browser type, referring URL, and IP address) for security and uptime. Optional traffic analytics only activate after you accept cookies in the consent banner.</li>
       </ul>
 
-      <h2>5. Your choices and data deletion</h2>
-      <p>You can clear local data anytime through your browser settings or the Profile page. Signed-in users can update or permanently delete their account data from the Account page.</p>
+      <h2>3. Local Storage &amp; Offline Downloads</h2>
+      <p>WatchStream relies on browser local storage and cache storage rather than invasive tracking cookies. Key items stored on your device include <code>hasVisitedWelcome</code> (so clicking Home never traps you on the welcome page), <code>stream-uid</code> (guest or signed-in profile ID), <code>stream-progress</code> (film resume timestamps), <code>stream-list</code> (My List), <code>stream-kids</code> and <code>stream-pin</code> (family safety preferences), <code>stream-ad-last</code> (pre-roll cooldown), and any films you save inside <code>stream-downloads</code> for offline viewing. Full details are listed in our <a href="../cookies/">Cookie Policy</a>.</p>
 
-      <h2>6. Contact</h2>
-      <p>For privacy requests or questions, email <a href="mailto:privacy@watchstream.app">privacy@watchstream.app</a>.</p>
+      <h2>4. Internet Archive &amp; Live TV Hosts</h2>
+      <p>WatchStream does not re-host the video files shown on the site. When you press Play, your browser connects directly to third-party infrastructure:</p>
+      <ul>
+        <li><strong>Internet Archive:</strong> Film metadata, poster thumbnails, direct MP4/WebM streams, and fallback embedded players load directly from <code>archive.org</code>. Their servers receive standard HTTP request information under the Internet Archive's own privacy policy.</li>
+        <li><strong>Live TV broadcasters:</strong> HLS streams (<code>.m3u8</code>) load directly from each broadcaster's public streaming servers. Channel availability and network logging are governed by those providers.</li>
+        <li><strong>WatchStream Plus &amp; Paystack:</strong> External links to <a href="https://plus.watchstream.app" target="_blank" rel="noopener">WatchStream Plus</a> and voluntary donations processed by Paystack are covered by those services' respective privacy policies. WatchStream never sees or stores payment card numbers.</li>
+      </ul>
+
+      <h2>5. How We Use Information</h2>
+      <ul>
+        <li>To deliver smooth video playback, resume progress, My List, and offline caching features.</li>
+        <li>To enforce Kids Mode content filtering and optional Parent PIN locks on shared devices.</li>
+        <li>To cap non-personalized sponsored placements so viewing remains respectful and clutter-free.</li>
+        <li>To troubleshoot broken Internet Archive files or offline live channels and answer support messages.</li>
+        <li>To maintain platform security, prevent abuse, and improve loading performance.</li>
+      </ul>
+
+      <h2>6. Children's Privacy &amp; Kids Mode</h2>
+      <p>WatchStream offers a dedicated Kids Mode that filters the catalog to family-friendly public-domain titles and disables all sponsored placements. Kids profiles never collect behavioural profiles or advertising identifiers. Parents or guardians can protect profile switching with a 4-digit PIN inside the <a href="../profile/">Profile</a> page. We do not knowingly collect personal contact details from children without parental consent.</p>
+
+      <h2>7. Advertising &amp; Non-Personalized Sponsorships</h2>
+      <p>Outside of Kids Mode, WatchStream may show first-party sponsored banners or skippable pre-rolls served directly from our own platform. These placements are strictly non-personalized and do not share browsing histories with third-party ad brokers.</p>
+
+      <h2>8. Data Retention, Deletion &amp; Your Rights</h2>
+      <p>You stay in control of your data. You may clear My List, watch history, offline downloads, and local preferences anytime from the <a href="../profile/">Profile</a> page or your browser settings. Signed-in users can update or remove account information from the <a href="../account/">Account</a> page. Depending on your region (such as under GDPR, UK GDPR, or CCPA), you may also request access, correction, or deletion of any personal information you sent us by emailing <a href="mailto:privacy@watchstream.app">privacy@watchstream.app</a>.</p>
+
+      <h2>9. Security &amp; Policy Updates</h2>
+      <p>We protect connections with HTTPS encryption and minimize the data WatchStream handles. No internet transmission is 100% immune from risk, so please keep any account passwords private. We may update this policy as WatchStream evolves; the date at the top of this page reflects the latest revision.</p>
+
+      <h2>10. Contact</h2>
+      <p>Questions or privacy requests? Email <a href="mailto:privacy@watchstream.app">privacy@watchstream.app</a>. Official emails from WatchStream always end with <strong>@watchstream.app</strong>.</p>
     </article>
   </main>
 
@@ -72,7 +104,7 @@
       <a href="../donate/">Support WatchStream</a>
       <a href="../advertise/">Advertise</a>
     </nav>
-    <p>© 2026 WatchStream. All rights reserved.</p>
+    <p>© 2027 WatchStream. All rights reserved.</p>
   </footer>
 </body>
 </html>

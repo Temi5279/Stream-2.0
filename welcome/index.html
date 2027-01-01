@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#070b1e">
+  <meta name="theme-color" content="#05091a">
   <title>Welcome to WatchStream — Free Movies &amp; Live TV</title>
   <meta name="description" content="Watch curated classic movies, indie films, and global live TV free on WatchStream.">
   <meta property="og:site_name" content="WatchStream">
@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../icons/icon-192.png">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=2027.01.01">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <style>
     .wl-wrap {
@@ -30,7 +30,7 @@
       align-items: flex-end;
       padding: clamp(30px, 6vw, 68px);
       margin-bottom: 44px;
-      background: #070b1e url("/src/assets/images/welcome_cinema_hero_1798491884152.jpg") center / cover no-repeat;
+      background: #05091a url("/src/assets/images/welcome_cinema_hero_1798491884152.jpg") center / cover no-repeat;
       border: 1px solid var(--glass-edge);
       box-shadow: var(--shadow-elev);
     }
@@ -39,8 +39,8 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(7, 11, 30, 0.94) 0%, rgba(7, 11, 30, 0.72) 52%, rgba(7, 11, 30, 0.25) 100%),
-        linear-gradient(0deg, rgba(7, 11, 30, 0.95) 0%, rgba(7, 11, 30, 0.2) 55%, transparent 100%);
+        linear-gradient(90deg, rgba(4, 8, 23, 0.94) 0%, rgba(4, 8, 23, 0.72) 52%, rgba(4, 8, 23, 0.25) 100%),
+        linear-gradient(0deg, rgba(4, 8, 23, 0.95) 0%, rgba(4, 8, 23, 0.2) 55%, transparent 100%);
     }
     .wl-hero-inner {
       position: relative;
@@ -121,7 +121,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(0deg, rgba(7, 11, 30, 0.94) 0%, rgba(7, 11, 30, 0.62) 60%, rgba(7, 11, 30, 0.35) 100%);
+      background: linear-gradient(0deg, rgba(4, 8, 23, 0.94) 0%, rgba(4, 8, 23, 0.62) 60%, rgba(4, 8, 23, 0.35) 100%);
     }
     .wl-span-7 > * {
       position: relative;
@@ -270,10 +270,10 @@
       <a href="../donate/">Support WatchStream</a>
       <a href="../advertise/">Advertise</a>
     </nav>
-    <p>© 2026 WatchStream. All rights reserved.</p>
+    <p>© 2027 WatchStream. All rights reserved.</p>
   </footer>
 
-  <script src="../app.js"></script>
+  <script src="../app.js?v=2027.01.01"></script>
   <script type="module">
     import { signInLocal } from "../firebase.js";
 
@@ -346,6 +346,6 @@
       }).catch(() => {});
     }
   </script>
-  <script src="../pwa.js"></script>
+  <script src="../pwa.js?v=2027.01.01"></script>
 </body>
 </html>

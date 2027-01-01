@@ -46,8 +46,12 @@ app.use(
     index: "index.html",
     extensions: ["html"],
     setHeaders: (res, filePath) => {
-      if (filePath.endsWith(".json") || filePath.endsWith("sw.js")) {
-        res.setHeader("Cache-Control", "no-store");
+      if (/\.(html|css|js|json)$/i.test(filePath) || filePath.endsWith("sw.js")) {
+        res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
+        res.setHeader("Pragma", "no-cache");
+        res.setHeader("Expires", "0");
+      } else if (/\.(jpg|jpeg|png|webp|svg|ico)$/i.test(filePath)) {
+        res.setHeader("Cache-Control", "public, max-age=604800");
       }
     },
   })
