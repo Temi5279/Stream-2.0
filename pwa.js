@@ -2,7 +2,7 @@
 (function () {
   if (!("serviceWorker" in navigator)) return;
 
-  var SW_URL = "/sw.js?v=2027.01.03";
+  var SW_URL = "/sw.js?v=2027.01.04";
   var hadController = !!navigator.serviceWorker.controller;
   var refreshing = false;
 

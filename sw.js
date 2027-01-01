@@ -1,5 +1,5 @@
 // Auto-updating network-first service worker for WatchStream.
-const CACHE_NAME = "watchstream-shell-2027-01-03";
+const CACHE_NAME = "watchstream-shell-2027-01-04";
 const DOWNLOAD_CACHE = "stream-downloads";
 
 self.addEventListener("install", () => {

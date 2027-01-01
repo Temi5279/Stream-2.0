@@ -7,7 +7,7 @@
   <title>Watch · WatchStream</title>
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../icons/icon-192.png">
-  <link rel="stylesheet" href="../style.css?v=2027.01.03">
+  <link rel="stylesheet" href="../style.css?v=2027.01.04">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <script>try{if(localStorage.getItem("stream-kids")==="1")document.documentElement.classList.add("kids")}catch(e){}</script>
 </head>
@@ -85,9 +85,9 @@
     </ul>
   </nav>
 
-  <script src="../app.js?v=2027.01.03"></script>
-  <script src="../ads.js?v=2027.01.03"></script>
-  <script src="../player.js?v=2027.01.03"></script>
+  <script src="../app.js?v=2027.01.04"></script>
+  <script src="../ads.js?v=2027.01.04"></script>
+  <script src="../player.js?v=2027.01.04"></script>
   <script>
     (function () {
       var params = new URLSearchParams(location.search);
@@ -121,6 +121,11 @@
           }
         }
       });
+
+      // Play animated pre-roll video ad immediately on every movie opened (hidden in Kids Mode)
+      if (window.StreamAds) {
+        StreamAds.attach(player, root, { kids: Stream.isKids(), startAt: startAt, autoplayAd: true });
+      }
 
       var embedBtn = document.getElementById("embedBtn");
       embedBtn.hidden = false;
@@ -205,10 +210,6 @@
           document.getElementById("upNextSec").hidden = false;
         }
 
-        if (window.StreamAds) {
-          StreamAds.attach(player, root, { kids: Stream.isKids(), startAt: startAt });
-        }
-
         if (isDownloaded) {
           player.load([{ label: "Offline copy", url: Stream.dl.url(id) }], { title: film.title, poster: Stream.thumb(id), startAt: startAt, autoplay: false });
           return;
@@ -230,8 +231,8 @@
       });
     })();
   </script>
-  <script src="../pwa.js?v=2027.01.03"></script>
+  <script src="../pwa.js?v=2027.01.04"></script>
   <script type="module" src="../guard.js"></script>
-  <script src="../analytics.js?v=2027.01.03"></script>
+  <script src="../analytics.js?v=2027.01.04"></script>
 </body>
 </html>
