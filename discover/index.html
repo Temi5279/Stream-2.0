@@ -7,7 +7,7 @@
   <title>Discover · WatchStream</title>
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../icons/icon-192.png">
-  <link rel="stylesheet" href="../style.css?v=2027.01.01">
+  <link rel="stylesheet" href="../style.css?v=2027.01.02">
   <script>document.documentElement.classList.add("auth-wait");try{if(localStorage.getItem("stream-kids")==="1")document.documentElement.classList.add("kids")}catch(e){}setTimeout(function(){document.documentElement.classList.remove("auth-wait")},6000)</script>
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" href="../icons/icon-192.png" type="image/png" sizes="192x192">
@@ -68,8 +68,8 @@
     </ul>
   </nav>
 
-  <script src="../app.js?v=2027.01.01"></script>
-  <script src="../ads.js?v=2027.01.01"></script>
+  <script src="../app.js?v=2027.01.02"></script>
+  <script src="../ads.js?v=2027.01.02"></script>
   <script>
   Stream.guardOnline(function () { Stream.movies().then(function (all) {
     var shown = 60, lastKey = "", more = document.getElementById("more"), genre = "All", q = document.getElementById("q"), grid = document.getElementById("grid"),
@@ -81,8 +81,16 @@
           (!t || (m.title + " " + m.year + " " + m.genre + " " + m.description).toLowerCase().indexOf(t) > -1);
       });
       var key = t + "|" + genre; if (key !== lastKey) { shown = 60; lastKey = key; }
-      grid.innerHTML = ""; list.slice(0, shown).forEach(function (m) { grid.appendChild(Stream.card(m)); });
-      if (!t && genre === "All" && window.StreamAds && !Stream.isKids()) StreamAds.placeNative("discover", [{ c: grid, i: 6 }, { c: grid, i: 19 }]);
+      var shownItems = list.slice(0, shown);
+      grid.innerHTML = "";
+      shownItems.forEach(function (m) { grid.appendChild(Stream.card(m)); });
+      if (shownItems.length >= 5 && window.StreamAds && !Stream.isKids()) {
+        var discoverSpots = [];
+        for (var p = 5; p <= shownItems.length; p += 5) {
+          discoverSpots.push({ c: grid, i: p });
+        }
+        StreamAds.placeNative("discover", discoverSpots);
+      }
       more.hidden = list.length <= shown;
       none.hidden = list.length > 0;
     }
@@ -104,7 +112,7 @@
   }); });
   </script>
   <script src="../helper.js"></script>
-  <script src="../pwa.js?v=2027.01.01"></script>
+  <script src="../pwa.js?v=2027.01.02"></script>
   <script type="module" src="../guard.js"></script>
 </body>
 </html>

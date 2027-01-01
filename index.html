@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./style.css?v=2027.01.01">
+  <link rel="stylesheet" href="./style.css?v=2027.01.02">
   <link rel="icon" href="./favicon.ico" sizes="any">
   <script>
     try {
@@ -94,8 +94,8 @@
     </ul>
   </nav>
 
-  <script src="./app.js?v=2027.01.01"></script>
-  <script src="./ads.js?v=2027.01.01"></script>
+  <script src="./app.js?v=2027.01.02"></script>
+  <script src="./ads.js?v=2027.01.02"></script>
   <script>
     (function () {
       function addRow(parent, title, list, linkHref, progMap) {
@@ -152,33 +152,45 @@
 
           var rowsEl = document.getElementById("rows");
           rowsEl.innerHTML = "";
+          var allRows = [];
+          function trackRow(title, list, linkHref, progMap) {
+            var r = addRow(rowsEl, title, list, linkHref, progMap);
+            if (r) allRows.push(r);
+            return r;
+          }
+
           var prog = Stream.progress();
           var cont = Object.keys(prog)
             .filter(function (id) { return byId[id] && prog[id].t > 5 && prog[id].t < prog[id].d - 30; })
             .sort(function (a, b) { return (prog[b].ts || 0) - (prog[a].ts || 0); })
             .map(function (id) { return byId[id]; });
-          addRow(rowsEl, "Continue watching", cont.slice(0, 14), null, prog);
+          trackRow("Continue watching", cont.slice(0, 14), null, prog);
 
           var myIds = Stream.mylist.ids().filter(function (id) { return byId[id]; });
-          addRow(rowsEl, "My List", myIds.map(function (id) { return byId[id]; }).slice(0, 14));
+          trackRow("My List", myIds.map(function (id) { return byId[id]; }).slice(0, 14));
 
           var topRated = all.filter(function (m) { return m.rating; }).slice(0, 18);
-          var firstRow = addRow(rowsEl, "Featured classics", topRated.length ? topRated : all.slice(0, 18), "./discover/");
+          trackRow("Featured classics", topRated.length ? topRated : all.slice(0, 18), "./discover/");
 
           var genres = ["Comedy", "Sci-Fi", "Horror", "Drama", "Adventure", "Documentary"];
           genres.forEach(function (g) {
             var list = all.filter(function (m) { return m.genre === g; }).slice(0, 14);
-            if (list.length >= 4) addRow(rowsEl, g, list, "./discover/");
+            if (list.length >= 4) trackRow(g, list, "./discover/");
           });
 
-          if (firstRow && window.StreamAds && !Stream.isKids()) {
-            StreamAds.placeNative("home", [{ c: firstRow, i: 4 }]);
+          if (allRows.length && window.StreamAds && !Stream.isKids()) {
+            var homeSpots = allRows.map(function (rowEl, idx) {
+              var count = rowEl.children.length;
+              var pos = Math.min(Math.max(1, count), 2 + (idx % 3));
+              return { c: rowEl, i: pos };
+            });
+            StreamAds.placeNative("home", homeSpots);
           }
         });
       });
     })();
   </script>
-  <script src="./pwa.js?v=2027.01.01"></script>
+  <script src="./pwa.js?v=2027.01.02"></script>
   <script type="module" src="./guard.js"></script>
 </body>
 </html>
